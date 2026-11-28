@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 11: Questions + Nouns L2 🌊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#3D3557;
+    --ink-soft:#6B6285;
+    --page-bg-1:#FFEFF6;
+    --page-bg-2:#FFF6FA;
+    --white:#FFFFFF;
+
+    --b1:#F6A6C6;  --b1-bg:#FFEAF3;  --b1-dark:#C1548A;
+    --b2:#F17FAE;  --b2-bg:#FFE3EF;  --b2-dark:#C2477E;
+    --b3:#F4779E;  --b3-bg:#FFE0EA;  --b3-dark:#C93F6B;
+    --b4:#E274C0;  --b4-bg:#FBE3F5;  --b4-dark:#A83F91;
+    --b5:#EF5DA6;  --b5-bg:#FFDFF0;  --b5-dark:#B8306F;
+    --b6:#C68FE6;  --b6-bg:#F1E6FC;  --b6-dark:#8B4FC7;
+    --b7:#8FA6E6;  --b7-bg:#E8ECFC;  --b7-dark:#4F63C7;
+    --b8:#5FC0B8;  --b8-bg:#E1F7F5;  --b8-dark:#237F78;
+    --b9:#F2B84B;  --b9-bg:#FFF3DE;  --b9-dark:#B5780B;
+
+    --ok:#3FB871;
+    --bad:#F16565;
+    --shadow: 0 10px 30px rgba(90, 70, 140, 0.14);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 8% 12%, #ffffffaa 0%, transparent 40%),
+      radial-gradient(circle at 92% 85%, #ffffffaa 0%, transparent 40%),
+      linear-gradient(160deg, var(--page-bg-1), var(--page-bg-2));
+    font-family:'Nunito', sans-serif;
+    color:var(--ink);
+    padding: 20px 16px 60px;
+  }
+
+  h1,h2,h3,.display{ font-family:'Baloo 2', cursive; }
+
+  .app-header{ max-width: 1300px; margin: 0 auto 22px; text-align:center; }
+  .app-header .title{
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight:800; margin: 6px 0 2px;
+    display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;
+  }
+  .app-header .subtitle{ color:var(--ink-soft); font-weight:700; font-size: 1.5rem; }
+  .clouds{ font-size:1.4rem; opacity:.8; letter-spacing:6px;}
+
+  .tabbar{
+    max-width: 1300px; margin: 0 auto 22px;
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:center;
+  }
+  .tab{
+    border:none; cursor:pointer;
+    font-family:'Baloo 2', cursive; font-weight:700; font-size: 1.4rem;
+    padding: 12px 22px; border-radius: 999px;
+    background: var(--white); color: var(--ink-soft);
+    box-shadow: 0 4px 12px rgba(90,70,140,.10);
+    transition: transform .15s ease, box-shadow .15s ease, background .2s, color .2s;
+    display:flex; align-items:center; gap:8px;
+  }
+  .tab:hover{ transform: translateY(-2px); }
+  .tab.active{ color:#fff; transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 18px rgba(90,70,140,.22);}
+  .tab[data-sec="1"].active{ background: var(--b1); }
+  .tab[data-sec="2"].active{ background: var(--b2); }
+  .tab[data-sec="3"].active{ background: var(--b3); }
+  .tab[data-sec="4"].active{ background: var(--b4); }
+  .tab[data-sec="5"].active{ background: var(--b5); }
+  .tab[data-sec="6"].active{ background: var(--b6); }
+  .tab[data-sec="7"].active{ background: var(--b7); }
+  .tab[data-sec="8"].active{ background: var(--b8); }
+  .tab[data-sec="9"].active{ background: var(--b9); }
+
+  .panel{
+    max-width: 1300px; margin: 0 auto;
+    background: var(--white); border-radius: 32px; box-shadow: var(--shadow);
+    padding: clamp(18px, 3vw, 40px);
+    position:relative; overflow:hidden;
+    border-top: 10px solid var(--accent, var(--b1));
+    display:none;
+  }
+  .panel.active{ display:block; animation: fadeIn .35s ease; }
+  @keyframes fadeIn{ from{opacity:0; transform: translateY(8px);} to{opacity:1; transform:none;} }
+
+  .panel-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; margin-bottom: 18px; }
+  .panel-head h2{ font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 0 0 4px; color: var(--accent-dark, var(--b1-dark)); }
+  .panel-head p{ margin:0; color:var(--ink-soft); font-weight:600; font-size:1.5rem; }
+
+  .badge-pill{
+    background: var(--accent-bg, var(--b1-bg)); color: var(--accent-dark, var(--b1-dark));
+    font-weight:800; font-family:'Baloo 2', cursive;
+    padding: 8px 18px; border-radius: 999px; font-size: 1.5rem; white-space:nowrap;
+  }
+
+  .mascot-wrap{ position:absolute; top:18px; right:22px; width:76px; height:76px; }
+  .mascot-wrap svg{ width:100%; height:100%; display:block; transition: transform .25s ease; }
+  .mascot-wrap.bounce svg{ animation: bounce .6s ease; }
+  .mascot-wrap.shake svg{ animation: shake .5s ease; }
+  @keyframes bounce{ 0%{transform:scale(1)} 30%{transform:scale(1.18) rotate(-4deg)} 60%{transform:scale(0.95) rotate(3deg)} 100%{transform:scale(1)} }
+  @keyframes shake{ 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px) rotate(-4deg)} 40%{transform:translateX(6px) rotate(4deg)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+  .spark{ position:absolute; font-size:1.1rem; opacity:0; pointer-events:none;}
+  .spark.show{ animation: pop 0.9s ease forwards; }
+  @keyframes pop{ 0%{opacity:0; transform: translateY(0) scale(.4);} 30%{opacity:1;} 100%{opacity:0; transform: translateY(-38px) scale(1.1);} }
+
+  .progress-row{ display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom: 8px; flex-wrap:wrap;}
+  .progress-pill{ font-family:'Baloo 2', cursive; font-weight:700; background: var(--accent-bg, var(--b1-bg)); color: var(--accent-dark, var(--b1-dark)); padding: 7px 20px; border-radius: 999px; font-size: 1.5rem; }
+  .progress-track{ flex:1; max-width: 340px; height:10px; border-radius:999px; background:#EEE9FA; overflow:hidden; }
+  .progress-fill{ height:100%; border-radius:999px; background: var(--accent, var(--b1)); transition: width .3s ease; }
+
+  .qcard{
+    background: var(--accent-bg, var(--b1-bg)); border-radius: 26px;
+    padding: clamp(22px, 4vw, 44px) clamp(18px, 4vw, 40px);
+    margin: 18px 0; text-align:center; min-height: 120px;
+  }
+  .qtext{
+    font-family:'Baloo 2', cursive; font-weight:700;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.5; color: var(--ink);
+  }
+  .qtext .blank{ display:inline-block; min-width: 60px; border-bottom: 4px solid var(--accent, var(--b1)); margin: 0 4px; }
+  .qtag{ display:inline-block; margin-top:10px; font-size: 1.2rem; font-weight:800; color: var(--accent-dark, var(--b1-dark)); background: #ffffffb0; padding: 4px 14px; border-radius: 999px; }
+
+  .wordbank{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin: 4px 0 18px; }
+  .word-chip{
+    font-family:'Baloo 2', cursive; font-weight:800;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    background:#fff; color: var(--accent-dark, var(--b1-dark));
+    border: 3px solid var(--accent-bg, var(--b1-bg)); border-radius: 16px;
+    padding: 10px 20px; box-shadow: 0 4px 10px rgba(90,70,140,.10);
+  }
+
+  .options-grid{ display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; width:100%; }
+  .opt-btn{
+    font-family:'Nunito', sans-serif; font-weight:800;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    background: #fff; border: 3px solid #fff; border-radius: 18px; padding: 14px 16px;
+    cursor:pointer; text-align:left; color: var(--ink);
+    box-shadow: 0 4px 10px rgba(90,70,140,.10);
+    transition: transform .12s ease, border-color .15s, background .15s;
+    display:flex; gap:10px; align-items:flex-start; min-width:0; width:100%;
+    overflow-wrap: break-word; word-break: break-word; line-height:1.25;
+  }
+  .opt-btn span:last-child{ min-width:0; overflow-wrap:break-word; word-break:break-word; }
+  .opt-btn:hover{ transform: translateY(-2px); border-color: var(--accent, var(--b1)); }
+  .opt-btn .opt-letter{
+    font-family:'Baloo 2', cursive; font-size: 1.7rem;
+    background: var(--accent-bg, var(--b1-bg)); color: var(--accent-dark, var(--b1-dark));
+    border-radius: 10px; min-width: 56px; height:56px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:4px;
+  }
+  .opt-btn.correct{ background: #E6FBEF; border-color: var(--ok); color:#1F8A4C; }
+  .opt-btn.correct .opt-letter{ background:var(--ok); color:#fff; }
+  .opt-btn.wrong{ background: #FFECEC; border-color: var(--bad); color:#B23A3A; }
+  .opt-btn.wrong .opt-letter{ background:var(--bad); color:#fff; }
+  .opt-btn.disabled{ cursor:default; }
+  .opt-btn.dim{ opacity:.55; }
+
+  .reveal-box{ display:none; margin-top: 20px; background: #fff; border: 3px dashed var(--accent, var(--b1)); border-radius: 20px; padding: 18px 22px; text-align:left; }
+  .reveal-box.show{ display:block; animation: fadeIn .3s ease; }
+  .reveal-answer{ font-family:'Baloo 2', cursive; font-weight:700; font-size: clamp(2.2rem, 5vw, 3.8rem); color: var(--accent-dark, var(--b1-dark)); margin: 0 0 8px; }
+  .reveal-explain{ margin:0; font-weight:600; color: var(--ink-soft); line-height:1.6; font-size: clamp(1.7rem, 3.6vw, 2.7rem); }
+  .reveal-explain b{ color:var(--ink); }
+
+  .notes-wrap{ margin-top: 20px; }
+  .notes-label{ display:flex; align-items:center; gap:8px; font-family:'Baloo 2', cursive; font-weight:700; font-size: 1.4rem; color: var(--accent-dark, var(--b1-dark)); margin-bottom: 8px; }
+  .notes-box{
+    width:100%; min-height: 100px; resize: vertical;
+    border: 3px solid var(--accent-bg, var(--b1-bg)); background: #fffdfe; border-radius: 20px;
+    padding: 16px 20px; font-family:'Baloo 2', cursive; font-weight:600;
+    font-size: clamp(1.6rem, 3vw, 2.2rem); line-height:1.5; color: var(--ink); outline:none;
+    transition: border-color .15s;
+  }
+  .notes-box::placeholder{ color: #C9BFDD; font-weight:600; }
+  .notes-box:focus{ border-color: var(--accent, var(--b1)); }
+
+  .controls{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top: 26px; }
+  .ctrl-btn{
+    font-family:'Baloo 2', cursive; font-weight:700; font-size: 1.5rem; border:none; border-radius: 16px;
+    padding: 15px 26px; cursor:pointer; display:flex; align-items:center; gap:8px;
+    box-shadow: 0 5px 14px rgba(90,70,140,.16); transition: transform .12s ease; color:#fff;
+  }
+  .ctrl-btn:hover{ transform: translateY(-2px); }
+  .ctrl-btn:active{ transform: translateY(0px) scale(.97); }
+  .ctrl-btn.primary{ background: var(--accent, var(--b1)); }
+  .ctrl-btn.ghost{ background: var(--ink); opacity:.78; }
+  .ctrl-btn.shuffle{ background: var(--accent-dark, var(--b1-dark)); }
+
+  footer{ text-align:center; color:var(--ink-soft); font-weight:700; font-size:1.1rem; margin-top: 30px; }
+
+  @media (max-width: 560px){
+    .options-grid{ grid-template-columns: 1fr; }
+    .mascot-wrap{ width:56px; height:56px; top:14px; right:14px; }
+  }
+
+  /* chỉnh cỡ chữ: khung từ nhỏ lại, câu hỏi to rõ */
+  .wordbank{ gap:8px; }
+  .word-chip{ font-size: clamp(1.3rem, 2.3vw, 1.9rem); padding: 6px 14px; border-radius: 12px; }
+  .qtext{ font-size: clamp(2.4rem, 5.5vw, 4rem); }
+  .reveal-answer{ font-size: clamp(2rem, 4vw, 3.2rem); }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="clouds">☁️ 🌊 ☁️</div>
+  <div class="title">🌊 Module 11: Questions + Nouns L2 🌊</div>
+  <div class="subtitle">Trung tâm tiếng Anh LIME · FCE – B2</div>
+</div>
+
+<div class="tabbar" id="tabbar"></div>
+<div id="panelsContainer"></div>
+
+<footer>Trung tâm tiếng Anh LIME 🍬</footer>
+
+<script>
+const S1 = [ // Ex1 Fill ONE word
+  {q:`She fell out ___ her best friend over a borrowed dress.`, ans:`with`, ex:`<b>fall out with sb over sth</b> = cãi nhau với ai vì điều gì.`},
+  {q:`I’ve always looked up ___ my older sister.`, ans:`to`, ex:`<b>look up to sb</b> = kính trọng, ngưỡng mộ ai. (<i>look up</i> = tra cứu → không hợp nghĩa)`},
+  {q:`He dropped ___ of college after only one term.`, ans:`out`, ex:`<b>drop out (of college)</b> = bỏ học giữa chừng.`},
+  {q:`I can’t put ___ with his constant complaining any longer.`, ans:`up`, ex:`<b>put up with sb/sth</b> = chịu đựng.`},
+  {q:`You can always count ___ Lan to help you.`, ans:`on`, ex:`<b>count on sb</b> = tin cậy, trông cậy vào ai.`},
+  {q:`He got in touch ___ the organisers by email to ask about tickets.`, ans:`with`, ex:`<b>get in touch with sb</b> = liên lạc với ai. (Ghi nhớ: <i>keep in touch with</i>, <i>lose touch with</i>.)`},
+  {q:`Despite the divorce, he remained ___ good terms with his ex-wife.`, ans:`on`, ex:`<b>be / remain on good terms with sb</b> = giữ quan hệ tốt với ai.`},
+  {q:`She ___ a crush on her maths teacher all through Year 9.`, ans:`had`, ex:`<b>have a crush on sb</b> = phải lòng, thích thầm ai. <i>all through Year 9</i> → quá khứ → <b>had</b>.`},
+  {q:`Don’t take people ___ granted: say thank you now and then.`, ans:`for`, ex:`<b>take sb/sth for granted</b> = coi là điều hiển nhiên (không trân trọng).`},
+  {q:`We have a lot ___ common, so we get on really well.`, ans:`in`, ex:`<b>have a lot in common</b> = có nhiều điểm chung.`},
+  {q:`He graduated ___ the National Economics University last year.`, ans:`from`, ex:`<b>graduate from + trường</b> = tốt nghiệp trường nào.`},
+  {q:`I’d rather ___ at home tonight than go to the get-together.`, ans:`stay`, ex:`<b>would rather + V nguyên mẫu (không to)</b> → <b>stay</b>.`},
+  {q:`She was ___ up by her aunt after her parents moved abroad.`, ans:`brought`, ex:`<b>be brought up by sb</b> = được ai nuôi dạy (bị động của <i>bring up</i>).`},
+  {q:`The two cousins haven’t spoken since they fell ___ over the family land.`, ans:`out`, ex:`<b>fall out (with sb) over sth</b> = cãi nhau, bất hòa.`},
+  {q:`The couple finally made ___ after weeks of silence.`, ans:`up`, ex:`<b>make up</b> = làm hòa.`},
+];
+
+const S2 = [ // Ex2 Key-word transformation
+  {q:`I find his constant humming really irritating. <b>NERVES</b><br>→ His constant humming really ___.`, ans:`gets on my nerves`, ex:`<b>get on sb’s nerves</b> = làm ai bực mình.`},
+  {q:`We rarely have the same opinion on politics. <b>EYE</b><br>→ We rarely ___ on politics.`, ans:`see eye to eye`, ex:`<b>see eye to eye (with sb)</b> = đồng quan điểm. (Phủ định: <i>not see eye to eye</i>.)`},
+  {q:`She looks like her mother in many ways. <b>AFTER</b><br>→ She ___ her mother in many ways.`, ans:`takes after`, ex:`<b>take after sb</b> = giống (người thân) về ngoại hình/tính cách. Chủ ngữ số ít → <i>takes</i>.`},
+  {q:`We stopped contacting each other after college. <b>TOUCH</b><br>→ We ___ after college.`, ans:`lost touch with each other`, ex:`<b>lose touch with sb</b> = mất liên lạc với ai. Quá khứ → <i>lost</i>.`},
+  {q:`The wedding will be held in a vineyard. <b>PLACE</b><br>→ The wedding ___ in a vineyard.`, ans:`will take place`, ex:`<b>take place</b> = diễn ra (chủ động, không dùng bị động).`},
+  {q:`I have great respect for my grandfather. <b>LOOK</b><br>→ I ___ my grandfather.`, ans:`look up to`, ex:`<b>look up to sb</b> = kính trọng, ngưỡng mộ ai.`},
+  {q:`Anna is the only person to whom I can tell all my secrets. <b>CONFIDE</b><br>→ Anna is the only person I ___.`, ans:`can confide in`, ex:`<b>confide in sb</b> = tâm sự với ai. Giới từ <i>in</i> đặt cuối mệnh đề quan hệ.`},
+  {q:`They got married last spring. <b>KNOT</b><br>→ They ___ last spring.`, ans:`tied the knot`, ex:`<b>tie the knot</b> = kết hôn (thân mật). Quá khứ → <i>tied</i>.`},
+  {q:`He decided to forget the quarrel and make peace with his brother. <b>HATCHET</b><br>→ He decided to ___ with his brother.`, ans:`bury the hatchet`, ex:`<b>bury the hatchet (with sb)</b> = giảng hòa.`},
+  {q:`My parents raised me in a small town. <b>BROUGHT</b><br>→ I ___ in a small town by my parents.`, ans:`was brought up`, ex:`<b>bring up</b> → bị động: <b>was brought up</b>.`},
+];
+
+const S3 = [ // Ex3 MCQ
+  {q:`Who do you think ___ the winning goal in the final?`, opts:[`did score`,`does score`,`scored`,`did scored`], ans:2, ex:`✅ <b>scored</b>: <i>Who</i> là chủ ngữ của “score” → không mượn trợ động từ.<br>❌ <b>did score</b>: chỉ dùng khi nhấn mạnh, không phải mặc định.<br>❌ <b>does score</b>: sai thì.<br>❌ <b>did scored</b>: sau <i>did</i> phải là V nguyên mẫu.`},
+  {q:`“___ your new flatmate like?” “Very tidy and quiet.”`, opts:[`What’s`,`How’s`,`What does`,`How does`], ans:0, ex:`✅ <b>What’s … like?</b> = hỏi về tính cách/đặc điểm (→ trả lời “Very tidy and quiet”).<br>❌ <b>How’s</b>: How is sb? = hỏi sức khỏe/tình hình, không đi với “like”.<br>❌ <b>What does … like?</b> = hỏi sở thích (người đó thích gì).<br>❌ <b>How does … like?</b>: sai cấu trúc.`},
+  {q:`“Wouldn’t you like another slice?” (Thật ra bạn đã no, không muốn ăn nữa.)`, opts:[`Yes, I wouldn’t.`,`Yes, thanks, I would not.`,`No, I would.`,`No, thanks, I wouldn’t.`], ans:3, ex:`✅ <b>No, thanks, I wouldn’t.</b>: “No” đi với câu phủ định → đúng ý “không muốn”.<br>❌ <b>Yes, I wouldn’t.</b>: Yes không đi với phủ định.<br>❌ <b>Yes, thanks, I would not.</b>: “Yes” = muốn, mâu thuẫn với “would not”.<br>❌ <b>No, I would.</b>: “No” đi với khẳng định → mâu thuẫn.`},
+  {q:`Few of the guests knew the couple, ___?`, opts:[`didn’t they`,`did they`,`weren’t they`,`hadn’t they`], ans:1, ex:`✅ <b>did they</b>: <i>Few</i> mang nghĩa phủ định → tag khẳng định, dùng <b>did</b> (knew).<br>❌ <b>didn’t they</b>: tag phủ định, sai vì mệnh đề đã phủ định.<br>❌ <b>weren’t they / hadn’t they</b>: sai trợ động từ (knew → did).`},
+  {q:`“I’ve never been to Greece.” “___”`, opts:[`So have I.`,`I have too.`,`Neither have I.`,`Neither haven’t I.`], ans:2, ex:`✅ <b>Neither have I.</b>: đồng tình với câu phủ định, cùng trợ động từ <i>have</i>.<br>❌ <b>So have I.</b>: dùng cho câu khẳng định.<br>❌ <b>I have too.</b>: sai nghĩa (nói rằng “tôi đã từng đến”).<br>❌ <b>Neither haven’t I.</b>: Neither đã phủ định, không thêm n’t.`},
+  {q:`I don’t think she’ll accept the offer, ___?`, opts:[`will she`,`won’t she`,`do I`,`don’t I`], ans:0, ex:`✅ <b>will she</b>: <i>I don’t think + mệnh đề</i> → tag theo mệnh đề sau (she’ll) và dùng tag <u>khẳng định</u>.<br>❌ <b>won’t she</b>: tag phủ định, sai.<br>❌ <b>do I / don’t I</b>: tag theo mệnh đề chính “I don’t think” → sai.`},
+  {q:`“___ did you move here?” “Three years ago.”`, opts:[`How long`,`How often`,`How far`,`How long ago`], ans:3, ex:`✅ <b>How long ago</b>: hỏi mốc thời gian đã xảy ra (“Three years ago”).<br>❌ <b>How long</b>: hỏi khoảng thời gian (for three years), không đi với “ago”.<br>❌ <b>How often</b>: hỏi tần suất.<br>❌ <b>How far</b>: hỏi khoảng cách.`},
+  {q:`“Do you mind if I sit here?” “___”`, opts:[`Yes, please do.`,`No, not at all.`,`Yes, go ahead.`,`Sure, I mind.`], ans:1, ex:`✅ <b>No, not at all.</b>: <i>Do you mind…?</i> → “No” = không phiền → đồng ý.<br>❌ <b>Yes, please do.</b> / <b>Yes, go ahead.</b>: “Yes” = có phiền, mâu thuẫn với nội dung cho phép.<br>❌ <b>Sure, I mind.</b>: nghĩa là phiền → từ chối (và không tự nhiên).`},
+  {q:`He used to play chess, ___?`, opts:[`wasn’t he`,`hadn’t he`,`didn’t he`,`doesn’t he`], ans:2, ex:`✅ <b>didn’t he</b>: <i>used to</i> → tag dùng <b>did</b>.<br>❌ <b>wasn’t he / hadn’t he</b>: sai trợ động từ.<br>❌ <b>doesn’t he</b>: sai thì (used to là quá khứ).`},
+  {q:`“Look, it’s started to rain!” “___” (xác nhận, ngạc nhiên)`, opts:[`So it has!`,`So has it!`,`So is it!`,`Neither has it!`], ans:0, ex:`✅ <b>So it has!</b>: xác nhận điều vừa nói (chủ ngữ đứng trước trợ động từ).<br>❌ <b>So has it!</b>: đảo ngữ = “… cũng vậy” (đồng tình thêm).<br>❌ <b>So is it!</b>: sai trợ động từ (it’s started = it has).<br>❌ <b>Neither has it!</b>: dùng cho câu phủ định.`},
+  {q:`Câu nào đúng?`, opts:[`How come did she leave early?`,`How come she did leave early?`,`How come left she early?`,`How come she left early?`], ans:3, ex:`✅ <b>How come she left early?</b>: How come + S + V (không đảo ngữ, không mượn did).<br>❌ <b>How come did she…</b>: không đảo ngữ sau How come.<br>❌ <b>How come she did leave…</b>: did chỉ dùng khi nhấn mạnh, không phải cấu trúc chuẩn.<br>❌ <b>How come left she…</b>: sai trật tự từ.`},
+  {q:`Everyone enjoyed the party, ___?`, opts:[`didn’t everyone`,`didn’t they`,`didn’t he`,`did they`], ans:1, ex:`✅ <b>didn’t they</b>: <i>Everyone</i> → chủ ngữ tag là <b>they</b>; câu khẳng định → tag phủ định.<br>❌ <b>didn’t everyone</b>: không dùng everyone trong tag.<br>❌ <b>didn’t he</b>: sai đại từ.<br>❌ <b>did they</b>: tag khẳng định, sai.`},
+  {q:`___ of the two sisters takes after their mother?`, opts:[`Which`,`Who`,`What`,`Whom`], ans:0, ex:`✅ <b>Which … of the two</b>: chọn một trong nhóm giới hạn (2 người).<br>❌ <b>Who</b>: không đi với “of the two sisters”.<br>❌ <b>What</b>: hỏi vật/chung chung.<br>❌ <b>Whom</b>: dạng tân ngữ, mà đây là chủ ngữ.`},
+  {q:`I am the oldest in the group, ___?`, opts:[`amn’t I`,`am I`,`aren’t I`,`isn’t I`], ans:2, ex:`✅ <b>aren’t I</b>: tag đặc biệt của <i>I am</i>.<br>❌ <b>amn’t I</b>: không dùng trong tiếng Anh chuẩn.<br>❌ <b>am I</b>: tag khẳng định, sai (câu khẳng định → tag phủ định).<br>❌ <b>isn’t I</b>: sai chia động từ.`},
+  {q:`He can’t have forgotten, ___?`, opts:[`can’t he`,`has he`,`hasn’t he`,`can he`], ans:3, ex:`✅ <b>can he</b>: câu phủ định → tag khẳng định, theo trợ động từ đầu tiên <b>can</b>.<br>❌ <b>can’t he</b>: tag phủ định, sai.<br>❌ <b>has he</b>: tag theo have (sai: trợ động từ đầu là can).<br>❌ <b>hasn’t he</b>: vừa sai trợ động từ vừa sai thể.`},
+];
+
+const S4 = [ // Ex4 So / Neither / Either / Too
+  {q:`“I used to be afraid of my older brother.” — “___.”`, opts:[`So was I`,`So did I`,`So used I`,`So would I`], ans:1, ex:`✅ <b>So did I</b>: <i>used to</i> → dùng <b>did</b>.<br>❌ <b>So was I</b>: đúng với “I was afraid”, không phải “used to be”.<br>❌ <b>So used I</b>: không tự nhiên/ít dùng.<br>❌ <b>So would I</b>: sai trợ động từ.`},
+  {q:`“Mai has got a lot in common with her cousin.” — “So ___ her sister.”`, opts:[`does`,`is`,`has`,`had`], ans:2, ex:`✅ <b>has</b>: <i>has got</i> → lặp lại trợ động từ <b>has</b> (So has her sister).<br>❌ <b>does</b>: dùng khi câu gốc là <i>has</i> (động từ thường) – ở đây là <i>has got</i>.<br>❌ <b>is</b> / <b>had</b>: sai trợ động từ/sai thì.`},
+  {q:`“My uncle must have felt left out at the reception.” — “So ___ my aunt.”`, opts:[`must`,`did`,`had`,`does`], ans:0, ex:`✅ <b>must</b>: lặp lại modal <b>must</b> (So must my aunt).<br>❌ <b>did</b>: dùng khi câu gốc là quá khứ đơn thường.<br>❌ <b>had</b>: không lặp lại modal.<br>❌ <b>does</b>: sai thì.`},
+  {q:`“The wedding photos were taken at the old church.” — “So ___ the family portraits.”`, opts:[`did`,`had`,`have`,`were`], ans:3, ex:`✅ <b>were</b>: câu bị động quá khứ → lặp lại <b>were</b>; chủ ngữ số nhiều.<br>❌ <b>did</b>: dùng cho động từ thường quá khứ.<br>❌ <b>had / have</b>: không phù hợp bị động.`},
+  {q:`“I’ve been bringing up my niece since she was three.” — “So ___ my sister.”`, opts:[`has`,`does`,`is`,`had`], ans:0, ex:`✅ <b>has</b>: <i>have been bringing</i> → trợ động từ đầu là <b>have</b> → chủ ngữ số ít “my sister” → <i>has</i>.<br>❌ <b>does</b>: dùng với hiện tại đơn.<br>❌ <b>is</b>: không phải trợ động từ đầu tiên ở câu gốc.<br>❌ <b>had</b>: sai thì.`},
+  {q:`“I don’t have a crush on anyone.” — “___.”`, opts:[`Me too`,`Neither don’t I`,`So don’t I`,`Me neither`], ans:3, ex:`✅ <b>Me neither</b> (= Neither do I): đồng tình với câu phủ định.<br>❌ <b>Me too</b>: dùng với câu khẳng định.<br>❌ <b>Neither don’t I</b>: Neither đã phủ định.<br>❌ <b>So don’t I</b>: sai cấu trúc.`},
+  {q:`Linh isn’t close to her in-laws, and her husband isn’t ___.`, opts:[`so`,`either`,`neither`,`too`], ans:1, ex:`✅ <b>either</b>: đứng cuối câu phủ định = cũng không.<br>❌ <b>so</b>: đứng đầu mệnh đề đảo ngữ với câu khẳng định.<br>❌ <b>neither</b>: đã mang nghĩa phủ định → “isn’t neither” sai (phủ định kép).<br>❌ <b>too</b>: dùng ở câu khẳng định.`},
+  {q:`Not a single guest dressed smartly for the reception, and ___ did the bride’s parents.`, opts:[`so`,`either`,`neither`,`nor didn’t`], ans:2, ex:`✅ <b>neither</b> + trợ động từ đảo ngữ: <i>and neither did…</i>.<br>❌ <b>so</b>: dùng cho câu khẳng định.<br>❌ <b>either</b>: không đảo ngữ trước trợ động từ.<br>❌ <b>nor didn’t</b>: <i>nor</i> đã phủ định, không thêm n’t.`},
+];
+
+const S5 = [ // Ex5 Fill ONE word
+  {q:`“My cousin can’t put up with noise.” — “Neither ___ my aunt.”`, ans:`can`, ex:`Câu gốc có modal <b>can’t</b> → <b>Neither can my aunt</b>.`},
+  {q:`“I’m not looking forward to the reunion.” — “I’m not ___.”`, ans:`either`, ex:`Rút gọn câu phủ định: <b>I’m not either</b> (= Neither am I).`},
+  {q:`“My brother would rather live abroad.” — “So ___ my sister.”`, ans:`would`, ex:`<b>would rather</b> → lặp lại modal: <b>So would my sister</b>.`},
+  {q:`“She’s never lost touch with her ancestors’ hometown.” — “Nor ___ her brother.”`, ans:`has`, ex:`<b>has never lost</b> → <b>Nor has her brother</b> (chủ ngữ số ít → has).`},
+  {q:`“I hardly ever see my great-aunt.” — “Neither ___ I.”`, ans:`do`, ex:`<b>hardly ever</b> mang nghĩa phủ định → hiện tại đơn → <b>Neither do I</b>.`},
+  {q:`The bride was dressed in white, and so ___ the bridesmaids.`, ans:`were`, ex:`<b>was dressed</b> (bị động) → <b>so were</b> (chủ ngữ số nhiều).`},
+  {q:`“I wish I could dress informally at work.” — “So ___ I.”`, ans:`do`, ex:`<b>wish</b> là động từ thường (hiện tại đơn) → <b>So do I</b>.`},
+];
+
+const S6 = [ // Ex6 Both / neither
+  {q:`___ of them wants to come to the concert. They hate this band.`, ans:`Neither`, ex:`Cả hai đều không muốn (hate) → <b>Neither</b>.`},
+  {q:`___ books were very interesting. You should read them.`, ans:`Both`, ex:`Cả hai cuốn đều thú vị → <b>Both + N số nhiều</b> (không có “of”).`},
+  {q:`___ of them were ill, so they stayed at home.`, ans:`Both`, ex:`Cả hai đều ốm → <b>Both of them</b>.`},
+  {q:`I’m sorry but ___ answer is right. Try again.`, ans:`neither`, ex:`Không câu nào đúng → <b>neither + N số ít</b>.`},
+  {q:`___ of these jackets are too expensive. I can’t buy them.`, ans:`Both`, ex:`Cả hai đều quá đắt → <b>Both</b>.`},
+  {q:`___ of them came to the party because they were busy.`, ans:`Neither`, ex:`Cả hai đều bận nên không đến → <b>Neither</b>.`},
+  {q:`___ of the films were good. They were really boring.`, ans:`Neither`, ex:`Cả hai đều chán → <b>Neither</b> (không phim nào hay).`},
+  {q:`We’ve got two computers but ___ of them are really old.`, ans:`both`, ex:`Cả hai máy đều cũ → <b>both of them</b>.`},
+];
+
+const S7 = [ // Ex7 Dialogue MCQ
+  {q:`Harry: The young man in the blue T-shirt is Beth’s cousin, ___?`, opts:[`is he`,`isn’t he`,`doesn’t he`], ans:1, ex:`✅ <b>isn’t he</b>: câu khẳng định với <i>is</i> → tag phủ định.<br>❌ <b>is he</b>: tag khẳng định, sai.<br>❌ <b>doesn’t he</b>: sai trợ động từ.`},
+  {q:`Peter: Yes, he is. You haven’t met him, ___?`, opts:[`have you`,`you have`,`haven’t you`], ans:0, ex:`✅ <b>have you</b>: câu phủ định → tag khẳng định.<br>❌ <b>you have</b>: không đảo ngữ.<br>❌ <b>haven’t you</b>: tag phủ định, sai.`},
+  {q:`Harry: No, I haven’t. He plays the electric guitar, ___?`, opts:[`doesn’t it`,`does he`,`doesn’t he`], ans:2, ex:`✅ <b>doesn’t he</b>: khẳng định + hiện tại đơn → <i>doesn’t he</i>.<br>❌ <b>doesn’t it</b>: sai đại từ (he).<br>❌ <b>does he</b>: tag khẳng định, sai.`},
+  {q:`Peter: … Hey, Beth. You’ll introduce us to your cousin, ___?`, opts:[`will you`,`you won’t`,`won’t you`], ans:2, ex:`✅ <b>won’t you</b>: <i>will</i> → tag phủ định <i>won’t you</i>.<br>❌ <b>will you</b>: tag khẳng định, sai.<br>❌ <b>you won’t</b>: không đảo ngữ.`},
+  {q:`Beth: … Peter loves music.<br>Harry: ___.`, opts:[`So do I`,`Neither do I`,`So I do`], ans:0, ex:`✅ <b>So do I</b>: đồng tình với câu khẳng định (loves music).<br>❌ <b>Neither do I</b>: dùng cho câu phủ định.<br>❌ <b>So I do</b>: nghĩa là “đúng vậy” (xác nhận), không phải “tôi cũng vậy”.`},
+  {q:`John: I really don’t like the CD you’re playing.<br>Peter: ___. It’s boring.`, opts:[`Neither I do`,`So I don’t`,`Neither do I`], ans:2, ex:`✅ <b>Neither do I</b>: đồng tình với câu phủ định.<br>❌ <b>Neither I do</b>: sai trật tự (phải đảo ngữ).<br>❌ <b>So I don’t</b>: sai cấu trúc.`},
+  {q:`Peter: You don’t like it, Harry, ___?`, opts:[`don’t you`,`do you`,`you do`], ans:1, ex:`✅ <b>do you</b>: câu phủ định → tag khẳng định.<br>❌ <b>don’t you</b>: tag phủ định, sai.<br>❌ <b>you do</b>: không đảo ngữ.`},
+  {q:`Beth: Actually, John is joking. We’re listening to his CD, ___?`, opts:[`aren’t we`,`are we`,`won’t we`], ans:0, ex:`✅ <b>aren’t we</b>: <i>we’re = we are</i> → tag phủ định.<br>❌ <b>are we</b>: tag khẳng định, sai.<br>❌ <b>won’t we</b>: sai trợ động từ.`},
+  {q:`Harry: We thought you were talking about another CD, ___?`, opts:[`did we`,`didn’t I`,`didn’t we`], ans:2, ex:`✅ <b>didn’t we</b>: <i>We thought</i> (quá khứ đơn) → tag theo mệnh đề chính, chủ ngữ <b>we</b>.<br>❌ <b>did we</b>: tag khẳng định, sai.<br>❌ <b>didn’t I</b>: sai chủ ngữ.`},
+  {q:`Peter: Well, erm… Let’s get something to eat, ___?`, opts:[`won’t we`,`shall we`,`don’t we`], ans:1, ex:`✅ <b>shall we</b>: <i>Let’s…</i> → luôn là <i>shall we?</i>.<br>❌ <b>won’t we</b> / <b>don’t we</b>: không dùng với Let’s.`},
+];
+
+const S8 = [ // Ex8 Complete
+  {q:`Has anyone booked the venue yet?<br>→ Has the venue ___?`, ans:`been booked yet`, ex:`Chuyển sang bị động hiện tại hoàn thành: <b>Has the venue been booked yet?</b>`},
+  {q:`What is the distance from your house to the station?<br>→ How ___?`, ans:`far is it from your house to the station`, ex:`<b>How far is it from A to B?</b> = khoảng cách từ A đến B.`},
+  {q:`Why did she quit her job?<br>→ How come ___?`, ans:`she quit her job`, ex:`<b>How come + S + V</b> (không đảo ngữ, không mượn did).`},
+  {q:`Is your brother taller than you?<br>→ Are you ___?`, ans:`shorter than your brother`, ex:`Đổi chủ ngữ, so sánh ngược nghĩa: <b>taller ↔ shorter</b>.`},
+  {q:`Where is the nearest bank?<br>→ Could you tell me ___?`, ans:`where the nearest bank is`, ex:`Câu hỏi gián tiếp → <b>trật tự câu khẳng định</b> (S + V).`},
+  {q:`Whose bag is this?<br>→ Who ___?`, ans:`does this bag belong to`, ex:`<b>Whose bag is this?</b> = <b>Who does this bag belong to?</b>`},
+  {q:`What was the last time you saw him?<br>→ When ___?`, ans:`did you last see him`, ex:`<b>When did you last see him?</b> = lần cuối bạn gặp anh ấy là khi nào.`},
+  {q:`Shall I carry your bags?<br>→ Would you like ___?`, ans:`me to carry your bags`, ex:`<b>Would you like + sb + to V?</b> = đề nghị làm gì giúp.`},
+];
+
+const S9 = [ // Ex9 Dialogue fill
+  {q:`Sophie: I’m really looking forward to the summer holidays!<br>Lucy: So ___ I.`, ans:`am`, ex:`<b>looking forward</b> (am looking) → <b>So am I</b>.`},
+  {q:`Sophie: I want to do something different this time, ___ you?`, ans:`don’t`, ex:`Khẳng định hiện tại đơn → tag phủ định: <b>don’t you?</b>`},
+  {q:`Sophie: …I don’t want to do the same things again and again.<br>Lucy: ___ do I.`, ans:`Neither`, ex:`Đồng tình với câu phủ định → <b>Neither do I</b>.`},
+  {q:`Sophie: I’d like to go to summer camp, ___ you?`, ans:`wouldn’t`, ex:`<b>I’d like = I would like</b> → tag <b>wouldn’t you?</b>`},
+  {q:`Lucy: No, we’ve been to summer camp, ___ we?`, ans:`haven’t`, ex:`<b>we’ve = we have</b> → tag phủ định: <b>haven’t we?</b>`},
+  {q:`Lucy: …I want to go on safari!<br>Sophie: Oh, yes, ___ do I.`, ans:`so`, ex:`Đồng tình với câu khẳng định → <b>So do I</b>.`},
+  {q:`Sophie: You’ve never been to Africa before, ___ you?`, ans:`have`, ex:`<b>never</b> mang nghĩa phủ định → tag khẳng định: <b>have you?</b>`},
+  {q:`Lucy: It looks so exciting, ___ it?`, ans:`doesn’t`, ex:`Khẳng định hiện tại đơn → <b>doesn’t it?</b>`},
+  {q:`Lucy: I’d love to go to Disneyland!<br>Sophie: So ___ I.`, ans:`would`, ex:`<b>I’d love</b> = I would love → <b>So would I</b>.`},
+  {q:`Lucy: Well, it doesn’t hurt to dream, ___ it?`, ans:`does`, ex:`Câu phủ định → tag khẳng định: <b>does it?</b>`},
+];
+
+const sections = [
+  {id:1, emoji:"🧩", title:"Bài 1 — Điền 1 từ", sub:"Ex1: Điền MỘT từ vào chỗ trống.", type:"free", data:S1},
+  {id:2, emoji:"🔁", title:"Bài 2 — Viết lại câu", sub:"Ex2: Viết lại câu với từ cho sẵn (2–5 từ).", type:"free", data:S2},
+  {id:3, emoji:"✅", title:"Bài 3 — Chọn đáp án", sub:"Ex3: Chọn đáp án đúng.", type:"mcq", data:S3},
+  {id:4, emoji:"🤝", title:"Bài 4 — So · Neither · Either · Too", sub:"Ex4: Chọn đáp án đúng.", type:"mcq", data:S4},
+  {id:5, emoji:"✏️", title:"Bài 5 — Điền 1 từ (So / Neither)", sub:"Ex5: Hoàn thành câu bằng MỘT từ.", type:"free", data:S5},
+  {id:6, emoji:"⚖️", title:"Bài 6 — Both / Neither", sub:"Ex6: Điền “both” hoặc “neither”.", type:"free", data:S6},
+  {id:7, emoji:"💬", title:"Bài 7 — Hội thoại (chọn)", sub:"Ex7: Chọn đáp án đúng cho đoạn hội thoại.", type:"mcq", data:S7},
+  {id:8, emoji:"🔀", title:"Bài 8 — Hoàn thành câu", sub:"Ex8: Hoàn thành câu sao cho nghĩa không đổi.", type:"free", data:S8},
+  {id:9, emoji:"🗣️", title:"Bài 9 — Hội thoại (điền)", sub:"Ex9: Đọc và hoàn thành đoạn hội thoại.", type:"free", data:S9},
+];
+
+/* =========================================================
+   BUILD TABS + PANELS
+========================================================= */
+const tabbar = document.getElementById("tabbar");
+const panelsContainer = document.getElementById("panelsContainer");
+
+sections.forEach(sec=>{
+  const tab = document.createElement("button");
+  tab.className = "tab";
+  tab.setAttribute("data-sec", sec.id);
+  tab.innerHTML = `${sec.emoji} ${sec.title.split("—")[0].trim()}`;
+  tabbar.appendChild(tab);
+
+  const panel = document.createElement("section");
+  panel.className = "panel";
+  panel.id = "panel-" + sec.id;
+  panel.style = `--accent:var(--b${sec.id}); --accent-bg:var(--b${sec.id}-bg); --accent-dark:var(--b${sec.id}-dark);`;
+  panel.innerHTML = `
+    <div class="mascot-wrap" id="mascot-${sec.id}"></div>
+    <div class="panel-head">
+      <div>
+        <h2>${sec.emoji} ${sec.title}</h2>
+        <p>${sec.sub}</p>
+      </div>
+      <span class="badge-pill">${sec.data.length} câu</span>
+    </div>
+    ${sec.wordBank ? `<div class="wordbank">${sec.wordBank.map(w=>`<span class="word-chip">${w}</span>`).join("")}</div>` : ""}
+    <div class="progress-row">
+      <div class="progress-pill" id="progress-${sec.id}">Câu 1/${sec.data.length}</div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill-${sec.id}" style="width:${100/sec.data.length}%"></div></div>
+    </div>
+    <div class="qcard">
+      <div class="qtext" id="qtext-${sec.id}"></div>
+      ${sec.type === "mcq" ? `<div class="options-grid" id="options-${sec.id}"></div>` : ""}
+    </div>
+    <div class="reveal-box" id="reveal-${sec.id}">
+      <p class="reveal-answer" id="revealAnswer-${sec.id}"></p>
+      <p class="reveal-explain" id="revealExplain-${sec.id}"></p>
+    </div>
+    <div class="notes-wrap">
+      <div class="notes-label">📝 Ghi chú của cô</div>
+      <textarea class="notes-box" placeholder="Viết ghi chú / giải thích thêm cho học sinh ở đây..."></textarea>
+    </div>
+    <div class="controls">
+      <button class="ctrl-btn ghost" data-nav="prev" data-sec="${sec.id}">◀ Câu trước</button>
+      <button class="ctrl-btn shuffle" data-nav="shuffle" data-sec="${sec.id}">🔀 Tráo câu</button>
+      <button class="ctrl-btn primary" data-nav="reveal" data-sec="${sec.id}">👁 Xem đáp án</button>
+      <button class="ctrl-btn ghost" data-nav="next" data-sec="${sec.id}">Câu tiếp theo ▶</button>
+    </div>
+  `;
+  panelsContainer.appendChild(panel);
+});
+
+/* =========================================================
+   MASCOT SVG
+========================================================= */
+function mascotSVG(color){
+  return `<svg viewBox="0 0 100 100">
+    <ellipse cx="50" cy="58" rx="38" ry="34" fill="${color}"/>
+    <circle cx="27" cy="30" r="9" fill="${color}"/>
+    <circle cx="73" cy="30" r="9" fill="${color}"/>
+    <g class="face">
+      <circle class="eye eyeL" cx="37" cy="54" r="4.5" fill="#3D3557"/>
+      <circle class="eye eyeR" cx="63" cy="54" r="4.5" fill="#3D3557"/>
+      <path class="mouth" d="M 38 68 Q 50 76 62 68" stroke="#3D3557" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <ellipse cx="27" cy="66" rx="6" ry="4" fill="#ffffff" opacity=".55"/>
+  </svg>`;
+}
+const secColors = {1:"#F6A6C6",2:"#F17FAE",3:"#F4779E",4:"#E274C0",5:"#EF5DA6",6:"#C68FE6",7:"#8FA6E6",8:"#5FC0B8",9:"#F2B84B"};
+sections.forEach(sec=>{
+  document.getElementById("mascot-"+sec.id).innerHTML = mascotSVG(secColors[sec.id]);
+});
+
+function setMascotMood(sec, mood){
+  const wrap = document.getElementById("mascot-"+sec);
+  const eyeL = wrap.querySelector(".eyeL");
+  const eyeR = wrap.querySelector(".eyeR");
+  const mouth = wrap.querySelector(".mouth");
+  wrap.classList.remove("bounce","shake");
+  void wrap.offsetWidth;
+  if(mood === "happy"){
+    mouth.setAttribute("d","M 36 66 Q 50 84 64 66");
+    eyeL.setAttribute("r","4.5"); eyeR.setAttribute("r","4.5");
+    wrap.classList.add("bounce");
+    spawnSpark(wrap, "✨");
+  } else if(mood === "oops"){
+    mouth.setAttribute("d","M 40 72 Q 50 64 60 72");
+    wrap.classList.add("shake");
+  } else if(mood === "think"){
+    mouth.setAttribute("d","M 40 70 Q 50 72 60 70");
+    wrap.classList.remove("shake");
+  } else {
+    mouth.setAttribute("d","M 38 68 Q 50 76 62 68");
+  }
+}
+function spawnSpark(wrap, emoji){
+  const s = document.createElement("div");
+  s.className = "spark show";
+  s.textContent = emoji;
+  s.style.left = "8px";
+  s.style.top = "-6px";
+  wrap.appendChild(s);
+  setTimeout(()=> s.remove(), 950);
+}
+
+/* =========================================================
+   GENERIC MCQ / FREE-RESPONSE ENGINE
+========================================================= */
+const store = {};
+sections.forEach(sec=>{ store[sec.id] = {data: sec.data, type: sec.type}; });
+
+const state = {};
+Object.keys(store).forEach(sec=>{
+  const n = store[sec].data.length;
+  state[sec] = { order: [...Array(n).keys()], pos: 0, revealed:false, selected:null };
+});
+
+function currentItem(sec){
+  const st = state[sec];
+  const idx = st.order[st.pos];
+  return store[sec].data[idx];
+}
+
+function renderQuestion(sec){
+  const st = state[sec];
+  const item = currentItem(sec);
+  const type = store[sec].type;
+  st.revealed = false;
+  st.selected = null;
+
+  document.getElementById("progress-"+sec).textContent = `Câu ${st.pos+1}/${st.order.length}`;
+  document.getElementById("progressFill-"+sec).style.width = ((st.pos+1)/st.order.length*100)+"%";
+
+  const qtextEl = document.getElementById("qtext-"+sec);
+  qtextEl.innerHTML = item.q.replace(/___/g, '<span class="blank">&nbsp;</span>');
+
+  const revealBox = document.getElementById("reveal-"+sec);
+  revealBox.classList.remove("show");
+  setMascotMood(sec, "neutral");
+
+  if(type === "mcq"){
+    const optsEl = document.getElementById("options-"+sec);
+    optsEl.innerHTML = "";
+    const letters = ["A","B","C","D","E"];
+    item.opts.forEach((optText, i)=>{
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${optText}</span>`;
+      btn.addEventListener("click", ()=> selectOption(sec, i));
+      optsEl.appendChild(btn);
+    });
+  }
+}
+
+function selectOption(sec, i){
+  const st = state[sec];
+  if(st.revealed) return;
+  const item = currentItem(sec);
+  st.selected = i;
+  st.revealed = true;
+  const optsEl = document.getElementById("options-"+sec);
+  const btns = optsEl.querySelectorAll(".opt-btn");
+  btns.forEach((b, idx)=>{
+    b.classList.add("disabled");
+    if(idx === item.ans) b.classList.add("correct");
+    else if(idx === i) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  setMascotMood(sec, i === item.ans ? "happy" : "oops");
+  showReveal(sec);
+}
+
+function showReveal(sec){
+  const st = state[sec];
+  const item = currentItem(sec);
+  st.revealed = true;
+  const type = store[sec].type;
+  const answerText = type === "mcq" ? item.opts[item.ans] : item.ans;
+  document.getElementById("revealAnswer-"+sec).innerHTML = "✅ Đáp án: " + answerText;
+  document.getElementById("revealExplain-"+sec).innerHTML = item.ex;
+  document.getElementById("reveal-"+sec).classList.add("show");
+
+  if(type === "mcq"){
+    const optsEl = document.getElementById("options-"+sec);
+    const btns = optsEl.querySelectorAll(".opt-btn");
+    btns.forEach((b, idx)=>{
+      b.classList.add("disabled");
+      if(idx === item.ans) b.classList.add("correct");
+      else b.classList.add("dim");
+    });
+    if(state[sec].selected === null) setMascotMood(sec, "think");
+  } else {
+    setMascotMood(sec, "happy");
+  }
+}
+
+function shuffleArray(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+panelsContainer.addEventListener("click", (e)=>{
+  const btn = e.target.closest("[data-nav]");
+  if(!btn) return;
+  const sec = btn.getAttribute("data-sec");
+  const nav = btn.getAttribute("data-nav");
+  const st = state[sec];
+  if(nav === "next"){
+    st.pos = (st.pos + 1) % st.order.length;
+    renderQuestion(sec);
+  } else if(nav === "prev"){
+    st.pos = (st.pos - 1 + st.order.length) % st.order.length;
+    renderQuestion(sec);
+  } else if(nav === "shuffle"){
+    st.order = shuffleArray(st.order);
+    st.pos = 0;
+    renderQuestion(sec);
+  } else if(nav === "reveal"){
+    showReveal(sec);
+  }
+});
+
+sections.forEach(sec=> renderQuestion(sec.id));
+
+/* =========================================================
+   TABS
+========================================================= */
+const tabs = document.querySelectorAll(".tab");
+const panels = document.querySelectorAll(".panel");
+function activateSection(sec){
+  tabs.forEach(t=> t.classList.toggle("active", t.getAttribute("data-sec") === sec));
+  panels.forEach(p=> p.classList.toggle("active", p.id === "panel-"+sec));
+}
+tabs.forEach(t=>{
+  t.addEventListener("click", ()=> activateSection(t.getAttribute("data-sec")));
+});
+activateSection("1");
+</script>
+</body>
+</html>

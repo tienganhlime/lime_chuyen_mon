@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="color-scheme" content="light">
+<title>Module 11: Questions + Nouns L3</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5A4020;--soft:#8C7350;--ok:#3FB871;--bad:#F16565;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:16px 14px 50px;font-family:'Nunito',sans-serif;color:var(--ink);background:linear-gradient(160deg,#FFFBE8,#FFFEF6 55%,#FFF8E8)}
+h1,h2,.d{font-family:'Baloo 2',cursive}
+.deco span{position:fixed;font-size:2.6rem;opacity:.55;pointer-events:none;z-index:-1;animation:fl 5s ease-in-out infinite}
+.deco span:nth-child(1){top:90px;left:10px}
+.deco span:nth-child(2){top:240px;right:10px;animation-delay:-1s}
+.deco span:nth-child(3){bottom:120px;left:12px;animation-delay:-2s}
+.deco span:nth-child(4){bottom:30px;right:14px;animation-delay:-3s}
+.deco span:nth-child(5){top:48%;left:6px;animation-delay:-4s}
+@keyframes fl{50%{transform:translateY(-12px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.deco span{animation:none}}
+@media(max-width:700px){.deco{display:none}}
+.hd{max-width:1300px;margin:0 auto 16px;text-align:center}
+.hd h1{font-size:clamp(1.7rem,5vw,3rem);margin:4px 0}
+.hd p{margin:0;color:var(--soft);font-weight:800;font-size:1.3rem}
+.tabbar{max-width:1300px;margin:0 auto 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tab{border:0;cursor:pointer;font:700 1.25rem 'Baloo 2',cursive;padding:9px 18px;border-radius:99px;background:#fff;color:var(--soft);box-shadow:0 4px 12px rgba(160,110,20,.13)}
+.tab.active{color:var(--ink);background:var(--accent);transform:translateY(-2px) scale(1.04)}
+.panel{display:none;max-width:1300px;margin:0 auto;background:#fff;border-radius:28px;box-shadow:0 10px 30px rgba(160,110,20,.16);padding:clamp(14px,3vw,32px);border-top:10px solid var(--accent);position:relative}
+.panel.active{display:block}
+.ph{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-right:70px}
+.ph h2{margin:0;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--dark)}
+.ph p{margin:0;color:var(--soft);font-weight:700;font-size:1.25rem}
+.pill{background:var(--bg);color:var(--dark);font:700 1.3rem 'Baloo 2',cursive;padding:6px 16px;border-radius:99px}
+.mas{position:absolute;top:16px;right:18px;font-size:2.8rem;line-height:1}
+.mas.b{animation:bn .6s}.mas.s{animation:sk .5s}
+@keyframes bn{30%{transform:scale(1.25) rotate(-6deg)}60%{transform:scale(.95)}}
+@keyframes sk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.wb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 10px}
+.chip{font:800 clamp(1.2rem,2.3vw,1.8rem) 'Baloo 2',cursive;background:#fff;color:var(--dark);border:3px solid var(--bg);border-radius:12px;padding:3px 12px}
+.pr{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.pp{font:700 1.3rem 'Baloo 2',cursive;background:var(--bg);color:var(--dark);padding:5px 18px;border-radius:99px}
+.tr{flex:1;max-width:320px;height:10px;border-radius:99px;background:#FBEFC8;overflow:hidden}
+.tf{height:100%;background:var(--dark);opacity:.6;transition:width .3s}
+.qc{background:var(--bg);border-radius:24px;padding:clamp(16px,3vw,32px);margin:12px 0;text-align:center}
+.qt{font:700 clamp(2rem,5.2vw,3.8rem)/1.4 'Baloo 2',cursive}
+.qt .bl{display:inline-block;min-width:110px;border-bottom:4px solid var(--dark);margin:0 4px}
+.qt b{background:var(--accent);color:var(--ink);border-radius:10px;padding:0 10px}
+.qt .kw{display:inline-block;background:#fff;color:var(--dark);border:3px solid var(--accent);border-radius:12px;padding:0 14px;margin:4px 0;font-size:.8em}
+.og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.ob{font:800 clamp(1.8rem,4.6vw,3.4rem)/1.2 'Nunito',sans-serif;background:#fff;border:3px solid #fff;border-radius:16px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--ink);box-shadow:0 4px 10px rgba(160,110,20,.12);display:flex;gap:10px;align-items:flex-start;min-width:0;overflow-wrap:anywhere}
+.ob:hover{border-color:var(--accent)}
+.ol{font:700 1.5rem 'Baloo 2',cursive;background:var(--bg);color:var(--dark);border-radius:10px;min-width:48px;height:48px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ob.c{background:#E6FBEF;border-color:var(--ok);color:#1F8A4C}.ob.c .ol{background:var(--ok);color:#fff}
+.ob.w{background:#FFECEC;border-color:var(--bad);color:#B23A3A}.ob.w .ol{background:var(--bad);color:#fff}
+.ob.x{opacity:.55;cursor:default}
+.rv{display:none;margin-top:14px;background:#fff;border:3px dashed var(--accent);border-radius:18px;padding:14px 18px;text-align:left}
+.rv.show{display:block}
+.ra{font:700 clamp(1.9rem,4vw,3rem) 'Baloo 2',cursive;color:var(--dark);margin:0 0 6px}
+.re{margin:0;font-weight:700;color:var(--soft);line-height:1.5;font-size:clamp(1.5rem,3.2vw,2.4rem)}
+.re b{color:var(--ink)}
+.nl{font:700 1.3rem 'Baloo 2',cursive;color:var(--dark);margin:14px 0 6px}
+.nb{width:100%;min-height:80px;resize:vertical;border:3px solid var(--bg);border-radius:16px;padding:12px 16px;font:600 1.5rem 'Baloo 2',cursive;color:var(--ink);outline:0}
+.nb:focus{border-color:var(--accent)}
+.ct{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.cb{font:700 1.4rem 'Baloo 2',cursive;border:0;border-radius:14px;padding:12px 22px;cursor:pointer;color:#fff;box-shadow:0 5px 14px rgba(160,110,20,.18)}
+.cb.p{background:var(--accent);color:var(--ink)}.cb.g{background:var(--ink);opacity:.78}.cb.sh{background:var(--dark)}
+.cb:focus-visible,.tab:focus-visible,.ob:focus-visible{outline:4px solid var(--dark);outline-offset:2px}
+footer{text-align:center;color:var(--soft);font-weight:800;margin-top:24px}
+@media(max-width:560px){.og{grid-template-columns:1fr}.mas{font-size:2.2rem}}
+</style>
+</head>
+<body>
+<div class="deco" aria-hidden="true"><span>🌼</span><span>🐝</span><span>🧸</span><span>🍯</span><span>🐣</span></div>
+<div class="hd"><div>🌼 🐝 🍯 🧸 🌻</div><h1>🐥 Module 11: Questions + Nouns L3</h1><p>Trung tâm tiếng Anh LIME · FCE – B2 · Mixed Practice</p></div>
+<div class="tabbar" id="tabbar"></div>
+<div id="pc"></div>
+<footer>Trung tâm tiếng Anh LIME 🐥🍯</footer>
+<script>
+/* ===== Ex1 ===== */
+const S1=[
+{q:`Passengers ___ use their phones during take-off; it interferes with the signals.`,opts:[`needn’t`,`don’t have to`,`mustn’t`,`aren’t able to`],ans:2,ex:`✅ <b>mustn’t</b> = cấm. ❌ needn’t / don’t have to = không cần (không bị cấm).`},
+{q:`It was ___ a long queue that we gave up and went home.`,opts:[`so`,`such`,`too`,`very`],ans:1,ex:`✅ <b>such a/an + adj + N + that</b>. ❌ so + adj (không có danh từ): so long that…`},
+{q:`___ the answer, Linh guessed.`,opts:[`Not knowing`,`Not known`,`Knowing not`,`Having not known to`],ans:0,ex:`✅ Phủ định đặt trước: <b>Not + V-ing</b>; chủ ngữ Linh là người “không biết”.`},
+{q:`The mayor is said ___ last night.`,opts:[`to resign`,`to have resigned`,`having resigned`,`that he resigned`],ans:1,ex:`✅ <b>S + be said + to have V3</b> (việc xảy ra trước thời điểm nói). ❌ to resign: hiện tại/tương lai.`},
+{q:`Her flat is ___ mine, so we split the rent unevenly.`,opts:[`twice as big as`,`as twice big as`,`twice bigger as`,`twice as bigger than`],ans:0,ex:`✅ <b>twice as + adj + as</b> (gấp đôi). Các phương án còn lại sai trật tự / trộn so sánh.`},
+{q:`He admitted ___ the vase, but refused to pay for it.`,opts:[`to break`,`breaking`,`break`,`to have break`],ans:1,ex:`✅ <b>admit + V-ing</b> (như deny, suggest, avoid, risk…).`},
+{q:`Tired ___ she was, Mai kept studying.`,opts:[`although`,`as`,`despite`,`however`],ans:1,ex:`✅ <b>Adj + as + S + V</b> = dù … (đảo tính từ lên đầu). ❌ although không đi sau tính từ đảo.`},
+{q:`Look at those clouds. It ___ rain this afternoon.`,opts:[`may well`,`can’t have`,`needn’t`,`mustn’t`],ans:0,ex:`✅ <b>may well + V</b> = khả năng cao ở tương lai. Các phương án khác sai nghĩa/dạng.`},
+{q:`There was ___ noise next door that I couldn’t sleep.`,opts:[`so many`,`so much`,`such lot of`,`too`],ans:1,ex:`✅ <b>so much + N không đếm được + that</b> (hoặc such a lot of noise that). ❌ so many + N đếm được số nhiều.`},
+{q:`___ from the top of the hill, the village looks like a toy town.`,opts:[`Seeing`,`Seen`,`Having seen`,`To see`],ans:1,ex:`✅ Chủ ngữ “the village” là thứ <b>được nhìn thấy</b> → V3 bị động: <b>Seen from…</b>. ❌ Seeing / Having seen: chủ động, ngôi làng không thể “nhìn”.`},
+{q:`The fire spread fast, but everyone ___ escape.`,opts:[`could`,`was able to`,`might`,`would`],ans:1,ex:`✅ Một lần cụ thể, khẳng định, thành công → <b>was able to</b> (could chỉ khả năng chung chung trong quá khứ).`},
+{q:`The tea wasn’t ___ for me to drink.`,opts:[`enough cool`,`cool enough`,`too cool`,`so cool`],ans:1,ex:`✅ <b>adj + enough (+ to V)</b>: enough đứng SAU tính từ (enough + N: đứng trước danh từ).`}];
+/* ===== Ex2 ===== */
+const S2=[
+{q:`It was so a lovely day that we stayed outside.`,opts:[`so`,`a lovely day`,`that`,`stayed outside`],ans:0,ex:`❌ so a lovely day. ✅ <b>such a lovely day that</b> (so + adj; such + a + adj + N).`},
+{q:`There are a lot of informations on the website.`,opts:[`There are`,`a lot of`,`informations`,`on the website`],ans:2,ex:`❌ informations. ✅ <b>information</b> là danh từ không đếm được → There is a lot of information.`},
+{q:`She apologised for to be late for the meeting.`,opts:[`apologised`,`for`,`to be`,`late`],ans:2,ex:`❌ for to be. ✅ Sau giới từ dùng V-ing: <b>for being late</b>.`},
+{q:`Of the two options, this one is the most suitable.`,opts:[`Of the two`,`options`,`this one`,`the most suitable`],ans:3,ex:`❌ the most. ✅ So sánh giữa <b>2</b> đối tượng → <b>more suitable</b> (the more suitable).`},
+{q:`The police has arrested two men yesterday.`,opts:[`The police`,`has`,`arrested`,`two men`],ans:1,ex:`❌ has. ✅ <b>the police</b> luôn đi với động từ số nhiều: <b>have arrested</b> (hoặc đổi sang quá khứ đơn vì có yesterday).`},
+{q:`I wonder where does she live.`,opts:[`I wonder`,`where`,`does`,`she live`],ans:2,ex:`❌ does. ✅ Câu hỏi gián tiếp giữ trật tự câu khẳng định: <b>where she lives</b>.`}];
+/* ===== Ex3 ===== */
+const S3=[
+{q:`People believe that the thief escaped through the window.<br><span class="kw">BELIEVED</span><br>→ The thief ___ through the window.`,ans:`is believed to have escaped`,ex:`✅ Bị động tường thuật: <b>is believed to have + V3</b> (hành động xảy ra trước).`},
+{q:`The water was so cold that we couldn’t swim in it.<br><span class="kw">ENOUGH</span><br>→ The water wasn’t ___ in.`,ans:`warm enough to swim`,ex:`✅ <b>so cold that…couldn’t = not warm enough to V</b> (đổi sang tính từ trái nghĩa).`},
+{q:`The game was so exciting that nobody wanted to leave.<br><span class="kw">SUCH</span><br>→ It was ___ nobody wanted to leave.`,ans:`such an exciting game that`,ex:`✅ <b>such + a/an + adj + N + that</b>.`},
+{q:`As he had lost his keys, Ken had to wait outside.<br><span class="kw">HAVING</span><br>→ ___ his keys, Ken had to wait outside.`,ans:`Having lost`,ex:`✅ Rút gọn mệnh đề lý do, hành động trước, cùng chủ ngữ: <b>Having + V3</b>.`},
+{q:`Although the exam was hard, most students passed.<br><span class="kw">HARD</span><br>→ ___ the exam was, most students passed.`,ans:`Hard as`,ex:`✅ <b>Adj + as + S + V</b> = although.`},
+{q:`It wasn’t necessary for you to bring food; we had plenty.<br><span class="kw">NEEDN’T</span><br>→ You ___ food; we had plenty.`,ans:`needn’t have brought`,ex:`✅ Đã làm nhưng không cần: <b>needn’t have + V3</b>.`},
+{q:`Nobody in the team runs as fast as Ben.<br><span class="kw">FASTEST</span><br>→ Ben ___ in the team.`,ans:`is the fastest runner`,ex:`✅ Chuyển sang so sánh nhất: <b>the fastest runner</b> (hoặc runs the fastest).`},
+{q:`Someone stole Lan’s bike last week.<br><span class="kw">GOT</span><br>→ Lan ___ last week.`,ans:`got her bike stolen`,ex:`✅ <b>get + sth + V3</b> dùng cả cho việc xui xẻo xảy ra với mình.`},
+{q:`“Where is the station?” he asked me.<br><span class="kw">WHERE</span><br>→ He asked me ___.`,ans:`where the station was`,ex:`✅ Câu hỏi gián tiếp: trật tự khẳng định + lùi thì (is → was).`}];
+/* ===== Ex4 ===== */
+const S4=[
+{q:`Ben’s bike is outside, so he (1) ___ be at home. He (2) ___ have gone far, because the door is unlocked. We (3) ___ wait long, as he is sure to return.`,ans:`(1) must · (2) can’t · (3) won’t have to / needn’t`,ex:`✅ (1) must be: suy luận chắc chắn hiện tại. (2) can’t have gone: chắc chắn không (quá khứ). (3) won’t have to wait: sẽ không cần.`},
+{q:`The concert was (1) ___ a success that they added another night. There were (2) ___ many fans that the street was blocked, and the singer was (3) ___ tired to sign autographs.`,ans:`(1) such · (2) so · (3) too`,ex:`✅ (1) such a + N + that. (2) so many + N đếm được + that. (3) too + adj + to V.`},
+{q:`(1) ___ in 1890, the hall is now being repaired. The workers had it (2) ___ with new paint, and they are very proud (3) ___ themselves.`,ans:`(1) Built · (2) painted · (3) of`,ex:`✅ (1) Built: V3 bị động, chủ ngữ the hall. (2) have sth + V3. (3) be proud of.`}];
+/* ===== Ex5 ===== */
+const S5=[
+{q:`Which sentence is correct?`,opts:[`She suggested to take a taxi.`,`She suggested taking a taxi.`,`She suggested me taking a taxi.`,`She suggested to taking a taxi.`],ans:1,ex:`✅ <b>suggest + V-ing</b> (hoặc suggest that S (should) V).`},
+{q:`Which sentence is correct?`,opts:[`You mustn’t to shout.`,`You didn’t must shout.`,`You must not shouting.`,`You needn’t have shouted; I could hear you.`],ans:3,ex:`✅ Modal + V nguyên mẫu; <b>needn’t have + V3</b> = làm thừa.`},
+{q:`Which sentence is correct?`,opts:[`She is by far most talented singer here.`,`She is by far the most talented singer here.`,`She is by far more talented singer here.`,`She is far the more talented singer.`],ans:1,ex:`✅ <b>by far + the + so sánh nhất</b>.`},
+{q:`Which sentence is correct?`,opts:[`The report is being written by the team now.`,`The report is writing by the team now.`,`The report is been written by the team.`,`The report is being wrote by the team.`],ans:0,ex:`✅ Bị động hiện tại tiếp diễn: <b>is being + V3</b>.`},
+{q:`Which sentence is correct?`,opts:[`Do you know where is the bank?`,`Do you know where the bank is?`,`Do you know where does the bank is?`,`Do you know where the bank does?`],ans:1,ex:`✅ Câu hỏi gián tiếp: trật tự khẳng định (the bank is).`},
+{q:`Which sentence is correct?`,opts:[`Despite of the rain, we went out.`,`Despite it rained, we went out.`,`Despite the rain, we went out.`,`Despite raining it, we went out.`],ans:2,ex:`✅ <b>Despite + N</b> (không có of). Hoặc Despite the fact that it rained.`}];
+/* ===== Ex6 ===== */
+const S6=[
+{q:`The news ___ better than we feared.`,opts:[`were`,`are`,`was`,`have been`],ans:2,ex:`✅ <b>news</b> không đếm được → động từ số ít: was.`},
+{q:`The two sisters looked at ___ and burst out laughing.`,opts:[`themselves`,`each other`,`them`,`one other`],ans:1,ex:`✅ <b>each other</b> = nhìn nhau (hai bên). ❌ themselves: mỗi người nhìn chính mình.`},
+{q:`We have very ___ money left, so we can’t go out.`,opts:[`few`,`a few`,`little`,`a little`],ans:2,ex:`✅ money không đếm được + nghĩa tiêu cực → <b>little</b>.`},
+{q:`It was a ___ flight, so we slept all the way.`,opts:[`ten-hours`,`ten-hour`,`ten hour’s`,`tens hours`],ans:1,ex:`✅ Danh từ ghép làm tính từ: số + danh từ SỐ ÍT có gạch nối: <b>ten-hour</b>.`},
+{q:`There’s ___ in the fridge. Let’s order a pizza.`,opts:[`nothing`,`anything`,`something`,`no`],ans:0,ex:`✅ <b>nothing</b> (không có gì). anything dùng với phủ định: There isn’t anything…`},
+{q:`Is this phone ___, or is it Mai’s?`,opts:[`your`,`yours`,`you’re`,`to you`],ans:1,ex:`✅ Đại từ sở hữu <b>yours</b> đứng một mình (đối chiếu với Mai’s).`}];
+/* ===== Ex7 ===== */
+const S7=[
+{q:`Let’s have a break, ___?`,ans:`shall we`,ex:`✅ <b>Let’s…</b> → shall we?`},
+{q:`<b>The postman</b> brought a parcel for you.`,ans:`Who brought a parcel for me?`,ex:`✅ Hỏi chủ ngữ → <b>Who + V</b> (không đảo, không trợ động từ).`},
+{q:`I’m late again, ___?`,ans:`aren’t I`,ex:`✅ <b>I am…</b> → aren’t I?`},
+{q:`They’ve lived here <b>since 2015</b>.`,ans:`How long have they lived here?`,ex:`✅ since + mốc → <b>How long + have + S + V3?</b>`},
+{q:`Nobody called while I was out, ___?`,ans:`did they`,ex:`✅ Nobody = nghĩa phủ định → tag khẳng định; đại từ <b>they</b>.`},
+{q:`I’m afraid of <b>spiders</b>.`,ans:`What are you afraid of?`,ex:`✅ Hỏi vật, giới từ đứng cuối: <b>What … afraid of?</b>`},
+{q:`Open the window, ___?`,ans:`will you / won’t you`,ex:`✅ Câu mệnh lệnh → will you? / won’t you? (Don’t… → will you?)`},
+{q:`That is <b>Mr Hung’s</b> car.`,ans:`Whose car is that?`,ex:`✅ Hỏi sở hữu → <b>Whose + N</b>.`},
+{q:`He hardly ever eats meat, ___?`,ans:`does he`,ex:`✅ <b>hardly ever</b> mang nghĩa phủ định → tag khẳng định.`},
+{q:`There’s some milk left, ___?`,ans:`isn’t there`,ex:`✅ Câu có <b>there</b> → tag dùng there.`}];
+const sections=[
+{tab:`Part 1`,e:`🐥`,t:`Part 1 — Choose the best answer`,sub:`Trắc nghiệm trộn nhiều điểm ngữ pháp.`,type:`mcq`,data:S1},
+{tab:`Part 2`,e:`🔍`,t:`Part 2 — Find the mistake`,sub:`Chọn phần SAI trong câu.`,type:`mcq`,data:S2},
+{tab:`Part 3`,e:`✏️`,t:`Part 3 — Key word transformation`,sub:`Hoàn thành câu thứ hai, dùng từ cho sẵn (không đổi dạng từ).`,type:`free`,data:S3},
+{tab:`Part 4`,e:`🧩`,t:`Part 4 — Open cloze`,sub:`Điền 1 từ (hoặc cụm ngắn) vào mỗi chỗ trống (1)(2)(3).`,type:`free`,data:S4},
+{tab:`Part 5`,e:`🌻`,t:`Part 5 — Which sentence is correct?`,sub:`Chọn câu đúng ngữ pháp.`,type:`mcq`,data:S5},
+{tab:`Nouns`,e:`🧸`,t:`Nouns & Pronouns`,sub:`Danh từ, lượng từ, đại từ.`,type:`mcq`,data:S6},
+{tab:`Questions`,e:`🐼`,t:`Question tags & Making questions`,sub:`Câu hỏi đuôi và đặt câu hỏi cho phần in đậm.`,type:`free`,data:S7}];
+const C=[[`#FCE9A8`,`#FFF8DC`,`#9A7410`],[`#FFD9B8`,`#FFF1E4`,`#A8601E`],[`#FDF0B0`,`#FFFAE0`,`#8A6D0A`],[`#CBEBD0`,`#EEF9F0`,`#3B7D4F`],[`#FAD0DA`,`#FFF0F3`,`#A8496A`],[`#C9E6EE`,`#EAF7FA`,`#2F7C8E`],[`#FBE3A0`,`#FFF6DA`,`#8F6A0C`]];
+const tb=document.getElementById('tabbar'),pc=document.getElementById('pc'),st={};
+sections.forEach((s,i)=>{
+ const c=C[i],sty=`--accent:${c[0]};--bg:${c[1]};--dark:${c[2]}`,n=s.data.length;
+ const b=document.createElement('button');b.className='tab';b.id='tab'+i;b.style=sty;b.textContent=s.e+' '+s.tab;b.onclick=()=>act(i);tb.appendChild(b);
+ const p=document.createElement('section');p.className='panel';p.id='p'+i;p.style=sty;
+ p.innerHTML=`<div class="mas" id="m${i}">🐥</div>
+ <div class="ph"><div><h2>${s.e} ${s.t}</h2><p>${s.sub}</p></div><span class="pill">${n} câu</span></div>
+ ${s.wb?`<div class="wb">${s.wb.map(w=>`<span class="chip">${w}</span>`).join('')}</div>`:''}
+ <div class="pr"><div class="pp" id="pp${i}">Câu 1/${n}</div><div class="tr"><div class="tf" id="tf${i}"></div></div></div>
+ <div class="qc"><div class="qt" id="q${i}"></div>${s.type=='mcq'?`<div class="og" id="o${i}"></div>`:''}</div>
+ <div class="rv" id="r${i}"><p class="ra" id="ra${i}"></p><p class="re" id="re${i}"></p></div>
+ <div class="nl">📝 Ghi chú</div><textarea class="nb" placeholder="Viết ghi chú ở đây..."></textarea>
+ <div class="ct"><button class="cb g" data-n="prev" data-i="${i}">◀ Câu trước</button><button class="cb sh" data-n="shuf" data-i="${i}">🔀 Tráo câu</button><button class="cb p" data-n="rev" data-i="${i}">👁 Xem đáp án</button><button class="cb g" data-n="next" data-i="${i}">Câu tiếp ▶</button></div>`;
+ pc.appendChild(p);
+ st[i]={order:[...Array(n).keys()],pos:0,done:false,sel:null};
+});
+const cur=i=>sections[i].data[st[i].order[st[i].pos]];
+function mood(i,m){const e=document.getElementById('m'+i);e.className='mas';void e.offsetWidth;if(m=='h'){e.textContent='🥳';e.classList.add('b')}else if(m=='o'){e.textContent='🙈';e.classList.add('s')}else e.textContent='🐥'}
+function render(i){
+ const s=st[i],it=cur(i),n=s.order.length;s.done=false;s.sel=null;
+ document.getElementById('pp'+i).textContent=`Câu ${s.pos+1}/${n}`;
+ document.getElementById('tf'+i).style.width=((s.pos+1)/n*100)+'%';
+ document.getElementById('q'+i).innerHTML=it.q.replace(/___/g,'<span class="bl">&nbsp;</span>');
+ document.getElementById('r'+i).classList.remove('show');mood(i,'n');
+ if(sections[i].type=='mcq'){const o=document.getElementById('o'+i);o.innerHTML='';
+  it.opts.forEach((t,k)=>{const x=document.createElement('button');x.className='ob';x.innerHTML=`<span class="ol">${'ABCD'[k]}</span><span>${t}</span>`;x.onclick=()=>pick(i,k);o.appendChild(x)})}
+}
+function pick(i,k){const s=st[i];if(s.done)return;s.sel=k;const it=cur(i);
+ document.querySelectorAll('#o'+i+' .ob').forEach((b,j)=>{b.classList.add('x');b.classList.add(j==it.ans?'c':j==k?'w':'x')});
+ mood(i,k==it.ans?'h':'o');reveal(i)}
+function reveal(i){const s=st[i],it=cur(i),m=sections[i].type=='mcq';s.done=true;
+ document.getElementById('ra'+i).innerHTML='✅ Đáp án: '+(m?'<span>'+'ABCD'[it.ans]+'. </span>'+it.opts[it.ans]:it.ans);
+ document.getElementById('re'+i).innerHTML=it.ex;document.getElementById('r'+i).classList.add('show');
+ if(m)document.querySelectorAll('#o'+i+' .ob').forEach((b,j)=>{b.classList.add('x');if(j==it.ans)b.classList.add('c')});
+ else mood(i,'h')}
+pc.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const i=+b.dataset.i,s=st[i],n=s.order.length;
+ if(b.dataset.n=='next'){s.pos=(s.pos+1)%n;render(i)}
+ else if(b.dataset.n=='prev'){s.pos=(s.pos-1+n)%n;render(i)}
+ else if(b.dataset.n=='shuf'){for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[s.order[k],s.order[j]]=[s.order[j],s.order[k]]}s.pos=0;render(i)}
+ else reveal(i)});
+function act(k){sections.forEach((_,i)=>{document.getElementById('tab'+i).classList.toggle('active',i==k);document.getElementById('p'+i).classList.toggle('active',i==k)})}
+sections.forEach((_,i)=>render(i));act(0);
+</script>
+</body>
+</html>
