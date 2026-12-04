@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>Yummy Vocabulary Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#4A3A1E;--soft:#7D6B45;--a:#FFE27A;--bg:#FFF8D6;--dk:#7A5A0F;--ok:#3FB871;--bad:#F16565;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:16px 12px 50px;background:linear-gradient(160deg,#FFFAD9,#FFFEF3);color:var(--ink);font-family:'Nunito',system-ui,sans-serif}
+h1,h2,.d{font-family:'Baloo 2',system-ui,sans-serif}
+header{max-width:none;margin:0 auto 14px;text-align:center}
+header h1{font-size:clamp(1.7rem,5vw,2.8rem);margin:4px 0}
+header p{margin:0;color:var(--soft);font-weight:700;font-size:1.3rem}
+#tabs{max-width:none;margin:0 auto 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tab{border:0;cursor:pointer;font:700 1.3rem 'Baloo 2',system-ui,sans-serif;padding:9px 18px;border-radius:999px;background:#fff;color:var(--soft);box-shadow:0 4px 12px rgba(90,70,140,.1)}
+.tab.on{color:var(--ink);background:var(--a);transform:translateY(-2px) scale(1.04)}
+#panel{max-width:none;margin:0 auto;background:#fff;border-radius:28px;box-shadow:0 10px 30px rgba(90,70,140,.14);padding:clamp(14px,3vw,34px);border-top:10px solid var(--a)}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.head h2{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;color:var(--dk)}
+.head p{margin:2px 0 0;color:var(--soft);font-weight:700;font-size:1.25rem}
+.pill{background:var(--bg);color:var(--dk);font:700 1.3rem 'Baloo 2',system-ui,sans-serif;padding:6px 16px;border-radius:999px}
+.prog{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 0}
+.bar{flex:1;max-width:320px;height:10px;border-radius:9px;background:#FFF1B0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--a);transition:width .3s}
+.q{position:relative;background:var(--bg);border-radius:24px;padding:clamp(16px,3.5vw,38px);margin:14px 0;text-align:center}
+#qt{font:700 clamp(2rem,5.6vw,4.2rem)/1.4 'Baloo 2',system-ui,sans-serif}
+.blank{display:inline-block;min-width:90px;border-bottom:5px solid var(--ink);margin:0 4px}
+.hint{display:inline-block;margin-top:6px;font-size:1.2rem;font-weight:800;color:var(--dk);background:#ffffffb0;padding:3px 14px;border-radius:999px}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.o{font:800 clamp(2rem,5.6vw,4.2rem)/1.3 'Nunito',system-ui,sans-serif;background:#fff;border:3px solid #fff;border-radius:18px;padding:10px 14px;cursor:pointer;text-align:left;color:var(--ink);box-shadow:0 4px 10px rgba(90,70,140,.1);display:flex;gap:10px;align-items:flex-start;overflow-wrap:anywhere}
+.o:hover{border-color:var(--a)}
+.o b{font:700 clamp(1.6rem,3.6vw,2.6rem) 'Baloo 2',system-ui,sans-serif;background:var(--bg);color:var(--dk);border-radius:12px;min-width:clamp(50px,7vw,76px);height:clamp(50px,7vw,76px);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:3px}
+.o.c{background:#E6FBEF;border-color:var(--ok);color:#1F8A4C}.o.c b{background:var(--ok);color:#fff}
+.o.w{background:#FFECEC;border-color:var(--bad);color:#B23A3A}.o.w b{background:var(--bad);color:#fff}
+.o.x{opacity:.55;cursor:default}
+#rv{display:none;margin-top:16px;background:#fff;border:3px dashed var(--a);border-radius:20px;padding:14px 20px}
+#rv.s{display:block}
+#ra{font:700 clamp(2rem,5.6vw,4.2rem)/1.35 'Baloo 2',system-ui,sans-serif;color:var(--dk);margin:0 0 6px}
+#re{margin:0;font-weight:700;color:var(--soft);line-height:1.5;font-size:clamp(1.7rem,3.6vw,2.8rem)}
+#re b{color:var(--ink)}
+.nl{display:flex;gap:8px;font:700 1.3rem 'Baloo 2',system-ui,sans-serif;color:var(--dk);margin:18px 0 6px}
+textarea{width:100%;min-height:80px;resize:vertical;border:3px solid var(--bg);border-radius:18px;padding:12px 16px;font:600 clamp(1.4rem,3vw,2rem)/1.5 'Baloo 2',system-ui,sans-serif;color:var(--ink);background:#fffdfe;outline:0}
+textarea:focus{border-color:var(--a)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.b{font:700 1.4rem 'Baloo 2',system-ui,sans-serif;border:0;border-radius:16px;padding:13px 22px;cursor:pointer;color:#fff;background:var(--ink);box-shadow:0 5px 14px rgba(90,70,140,.16)}
+.b.p{background:var(--a);color:var(--ink)}.b.s{background:var(--dk)}
+#gate{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#FFFAD9,#FFF8D6);display:flex;align-items:center;justify-content:center;padding:20px}
+.gb{background:#fff;border-radius:28px;box-shadow:0 10px 30px rgba(90,70,140,.14);padding:28px;max-width:560px;width:100%;text-align:center;border-top:10px solid #FFE27A}
+.gb h2{margin:6px 0 12px;font-size:2rem;color:#7A5A0F}#nm{width:100%;font:700 1.8rem 'Baloo 2',system-ui,sans-serif;border:3px solid #FFF8D6;border-radius:16px;padding:10px 16px;margin-bottom:14px;outline:0;color:var(--ink)}#ger{color:var(--bad);font-weight:800;min-height:1.4em;margin:8px 0 0}
+.gr{display:none;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.gl{font:700 1.3rem 'Baloo 2',system-ui,sans-serif;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}.rb{background:var(--bg);border-radius:24px;padding:20px;text-align:center}.rn{font:800 clamp(1.8rem,5vw,3rem) 'Baloo 2',system-ui,sans-serif;color:var(--dk,var(--dark))}.rs{font:800 clamp(4rem,14vw,8rem)/1 'Baloo 2',system-ui,sans-serif;color:var(--dk,var(--dark))}.rs span{font-size:.45em;color:var(--soft)}.rt{font:700 clamp(1.3rem,3vw,2rem) 'Baloo 2',system-ui,sans-serif;color:var(--ink)}
+.rl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;font-weight:800;font-size:1.25rem}.rl span{background:var(--bg);border-radius:99px;padding:4px 14px}
+.hi{font:700 1.4rem 'Baloo 2',system-ui,sans-serif;padding:6px 14px;border-radius:12px;margin:4px 0}.hi.now{background:var(--bg);color:var(--dk,var(--dark))}
+footer{text-align:center;color:var(--soft);font-weight:700;margin-top:24px}
+@media(max-width:560px){#opts{grid-template-columns:1fr}}
+header,#tabs,#panel,footer{position:relative;z-index:1}
+#deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#deco span{position:absolute;opacity:.22;font-size:clamp(28px,5vw,58px);animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(8deg)}}
+.em{font-size:clamp(1.8rem,5vw,3rem);letter-spacing:6px}
+.em span{display:inline-block;animation:bn 2s ease-in-out infinite}
+@keyframes bn{50%{transform:translateY(-8px)}}
+.stk{font-size:clamp(1.8rem,4vw,2.6rem);display:inline-block;animation:bn 2s ease-in-out infinite}
+.say{font:800 clamp(2rem,5vw,3.6rem) 'Baloo 2',sans-serif;border:0;border-radius:999px;padding:14px 34px;margin:6px;color:#fff;background:var(--dk);cursor:pointer;box-shadow:0 6px 16px rgba(120,90,10,.25)}
+.say.sl{background:var(--a);color:var(--ink)}.say:active{transform:scale(.96)}
+</style>
+</head>
+<body>
+<div id="gate"><div class="gb"><div style="font-size:3rem">🍬</div><h2>Nhập tên của em</h2><input id="nm" maxlength="40" placeholder="Họ và tên..." autocomplete="off"><br><button class="b p" id="go" >Bắt đầu làm bài ▶</button><p id="ger"></p></div></div>
+<div id="deco"></div>
+<header><div class="em"><span>🍓</span><span style="animation-delay:.2s">🧁</span><span style="animation-delay:.4s">🍳</span><span style="animation-delay:.6s">🥕</span><span style="animation-delay:.8s">🍪</span></div><h1>Yummy Vocabulary Practice</h1><p>LIME English Centre · Food, Taste &amp; Cooking</p></header>
+<div id="tabs"></div>
+<div id="panel"></div>
+<footer>LIME English Centre 🍬 🍰 🥄</footer>
+<script>
+const L=[ // listening [spoken, options, answerIndex, explanation]
+[`dessert`,[`delicious`,`desert`,`dessert`,`spice`],2,`<b>dessert</b> /dɪˈzɜːt/ = món tráng miệng (2 chữ s, trọng âm 2). desert /ˈdezət/ = sa mạc.`],
+[`sour`,[`sauce`,`salty`,`sour`,`spicy`],2,`<b>sour</b> /ˈsaʊə/ = chua. sauce /sɔːs/ = nước sốt; salty = mặn; spicy = cay.`],
+[`papaya`,[`papaya`,`cinnamon`,`spinach`,`salty`],0,`<b>papaya</b> /pəˈpaɪə/ = đu đủ (trọng âm 2).`],
+[`delicate`,[`delicate`,`delicious`,`dessert`,`desert`],0,`<b>delicate</b> /ˈdelɪkət/ = mỏng manh, tinh tế. delicious /dɪˈlɪʃəs/ = ngon.`],
+[`refrigerator`,[`categorize`,`delicate`,`refrigerator`,`classify`],2,`<b>refrigerator</b> /rɪˈfrɪdʒəreɪtə/ = tủ lạnh (4 âm tiết).`],
+[`spinach`,[`spice`,`spinach`,`spicy`,`sauce`],1,`<b>spinach</b> /ˈspɪnɪtʃ/ = rau chân vịt. spice /spaɪs/ = gia vị; spicy = cay.`],
+[`exotic`,[`foreign`,`spicy`,`exotic`,`classify`],2,`<b>exotic</b> /ɪɡˈzɒtɪk/ = ngoại lai, lạ mắt. foreign = thuộc nước ngoài.`],
+[`the desert`,[`dessert`,`delicate`,`sour`,`desert`],3,`<b>desert</b> /ˈdezət/ = sa mạc (trọng âm 1, 1 chữ s). dessert = món tráng miệng.`],
+[`allergic`,[`addicted`,`bitter`,`exotic`,`allergic`],3,`<b>allergic</b> /əˈlɜːdʒɪk/ = dị ứng (be allergic to). addicted /əˈdɪktɪd/ = nghiện.`],
+[`cinnamon`,[`spinach`,`cinnamon`,`spice`,`sauce`],1,`<b>cinnamon</b> /ˈsɪnəmən/ = quế. spinach = rau chân vịt; spice = gia vị.`],
+[`foreign`,[`faraway`,`exotic`,`refrigerator`,`foreign`],3,`<b>foreign</b> /ˈfɒrən/ = thuộc nước ngoài (g câm). faraway = xa xôi.`],
+[`delicious`,[`delicate`,`delicious`,`desert`,`spicy`],1,`<b>delicious</b> /dɪˈlɪʃəs/ = ngon (đuôi /ʃəs/). delicate đuôi /kət/.`],
+[`categorize`,[`classify`,`refrigerator`,`categorize`,`cinnamon`],2,`<b>categorize</b> /ˈkætəɡəraɪz/ = phân loại (vào nhóm). classify /ˈklæsɪfaɪ/ cũng là phân loại nhưng đọc khác.`],
+[`refrigerator`,[`refrigerator`,`cinnamon`,`categorize`,`delicious`],0,`<b>refrigerator</b> /rɪˈfrɪdʒəreɪtə/ = tủ lạnh.`],
+[`delicious`,[`dessert`,`delicate`,`spicy`,`delicious`],3,`<b>delicious</b> /dɪˈlɪʃəs/ = ngon. dessert /dɪˈzɜːt/ = món tráng miệng.`],
+[`allergic`,[`allergic`,`addicted`,`delicate`,`spicy`],0,`<b>allergic</b> /əˈlɜːdʒɪk/ = dị ứng. addicted = nghiện.`],
+[`a desert`,[`dessert`,`spicy`,`desert`,`delicious`],2,`<b>desert</b> /ˈdezət/ = sa mạc (trọng âm 1). dessert /dɪˈzɜːt/ (trọng âm 2).`],
+[`categorize`,[`classify`,`cinnamon`,`delicate`,`categorize`],3,`<b>categorize</b> = phân loại (vào các nhóm). classify = phân loại theo đặc điểm chung.`],
+[`sour`,[`sour`,`sauce`,`spinach`,`bitter`],0,`<b>sour</b> /ˈsaʊə/ = chua. sauce /sɔːs/ và spinach nghe khác hẳn: sour có nguyên âm đôi /aʊ/.`],
+[`dessert`,[`desert`,`spice`,`dessert`,`delicate`],2,`<b>dessert</b> /dɪˈzɜːt/ = món tráng miệng. desert /ˈdezət/ = sa mạc.`]];
+const C=[ // reading cloze (2 blanks are separated by " / ")
+[`After crossing the ___, we had a sweet ___ at the camp.`,[`desert / dessert`,`dessert / desert`,`dessert / dessert`,`desert / desert`],0,`<b>desert</b> = sa mạc (băng qua); <b>dessert</b> = món tráng miệng (2 chữ s: ăn thêm món ngọt).`],
+[`I put too much lemon in my tea, so it tastes very ___.`,[`bitter`,`salty`,`sour`,`spicy`],2,`<b>sour</b> = chua (chanh, giấm). bitter = đắng.`],
+[`Put the butter in the ___ or it will melt.`,[`sauce`,`dessert`,`refrigerator`,`spice`],2,`<b>refrigerator</b> = tủ lạnh.`],
+[`This curry is too ___ for me. The cook put in too much ___.`,[`spice / spicy`,`spicy / spice`,`spicy / spicy`,`spice / spice`],1,`<b>spicy</b> (adj) = cay, đứng sau “too”; <b>spice</b> (n) = gia vị, đứng sau “much”.`],
+[`Mum sprinkled ___, a sweet brown powder from tree bark, on the apple pie.`,[`spinach`,`cinnamon`,`papaya`,`sauce`],1,`<b>cinnamon</b> = quế.`],
+[`She polished the spoons until they were ___, and the kitchen looked ___ in the morning sun.`,[`shiny / bright`,`bright / shiny`,`shiny / shiny`,`bright / bright`],0,`<b>shiny</b> = bóng loáng (bề mặt); <b>bright</b> = sáng sủa, rực rỡ (ánh sáng).`],
+[`Scientists ___ animals according to shared features, such as bones, fur or feathers.`,[`categorize`,`classify`,`throw away`,`cut out`],1,`<b>classify</b> = phân loại theo đặc điểm chung. categorize = xếp vào các nhóm/thư mục.`],
+[`Dark chocolate with no sugar tastes quite ___.`,[`sour`,`bitter`,`salty`,`delicate`],1,`<b>bitter</b> = đắng. sour = chua.`],
+[`A ___ is a soft orange tropical fruit with small black seeds.`,[`spinach`,`cinnamon`,`papaya`,`refrigerator`],2,`<b>papaya</b> = đu đủ.`],
+[`The cake looked so ___, but the sugar flowers on it were too ___ to touch.`,[`delicate / delicious`,`delicious / delicate`,`delicious / delicious`,`delicate / delicate`],1,`<b>delicious</b> = ngon; <b>delicate</b> = mỏng manh, dễ vỡ.`],
+[`The soup is too ___ because I added too much soy ___.`,[`salty / sauce`,`sauce / salty`,`salty / salty`,`sauce / sauce`],0,`<b>salty</b> (adj) = mặn; <b>sauce</b> (n) = nước sốt.`],
+[`Once upon a time, a girl lived in a ___ village, ___ from the big city.`,[`far away / faraway`,`faraway / far away`,`faraway / faraway`,`far away / far away`],1,`<b>faraway</b> (adj) đứng trước danh từ; <b>far away</b> (adv) đứng sau động từ/cụm.`],
+[`Popeye eats ___ to get strong. It is a green leafy vegetable.`,[`papaya`,`spinach`,`cinnamon`,`sauce`],1,`<b>spinach</b> = rau chân vịt.`],
+[`The restaurant has an ___ atmosphere, with unusual lanterns, strange music and dishes you have never seen.`,[`foreign`,`exotic`,`bright`,`delicate`],1,`<b>exotic</b> = ngoại lai, lạ mắt, hấp dẫn.`],
+[`Please ___ these photos into three folders: Family, Friends and Travel.`,[`classify`,`categorize`,`throw away`,`put away`],1,`<b>categorize</b> = phân loại vào các nhóm/thư mục.`],
+[`Many tourists feel lost in a ___ country because they don’t speak the language.`,[`exotic`,`foreign`,`faraway`,`delicate`],1,`<b>foreign</b> = thuộc nước ngoài (xa lạ về ngôn ngữ).`],
+[`Be careful with these ___ glass cups. They break easily.`,[`delicious`,`delicate`,`shiny`,`bitter`],1,`<b>delicate</b> = mỏng manh, dễ vỡ.`],
+[`Camels can walk for days in the hot ___ without water.`,[`dessert`,`spice`,`desert`,`sauce`],2,`<b>desert</b> = sa mạc.`],
+[`The sun is so ___ today that I need sunglasses.`,[`shiny`,`bright`,`delicate`,`exotic`],1,`<b>bright</b> = chói, sáng rực. shiny chỉ bề mặt bóng.`],
+[`Thai tom yum soup is very ___. It makes my nose run.`,[`spice`,`spicy`,`salty`,`sauce`],1,`<b>spicy</b> (adj) = cay.`]];
+const P=[ // phrasal verbs
+[`Do you think this red scarf will ___ my green coat?`,[`go without`,`go with`,`try on`,`put on`],1,`<b>go with</b> = hợp với (màu sắc).`],
+[`My neighbour asked me to ___ her cat while she is on holiday.`,[`look for`,`look after`,`look up`,`look at`],1,`<b>look after</b> = chăm sóc. (ôn tập)`],
+[`I drink five cans of cola a day, so I’ll ___ fizzy drinks and have only one a week.`,[`cut out`,`cut down on`,`give up`,`go without`],1,`<b>cut down on</b> = giảm bớt (vẫn còn một ít). cut out = bỏ hẳn.`],
+[`Mum asked me to ___ the shoes to see if they fit before buying them.`,[`try out`,`try on`,`take off`,`put away`],1,`<b>try on</b> = mặc thử.`],
+[`It’s hot in here. Please ___ your jacket.`,[`put on`,`take off`,`turn off`,`try on`],1,`<b>take off</b> = cởi (áo). (ôn tập)`],
+[`The apples were rotten, so Mum decided to ___ the whole bag.`,[`put away`,`throw away`,`cut out`,`go without`],1,`<b>throw away</b> = vứt đi.`],
+[`We forgot to bring snacks, so we had to ___ lunch.`,[`go with`,`go without`,`cut out`,`give up`],1,`<b>go without</b> = nhịn, không có.`],
+[`Don’t ___ if you fail the first time. Try again!`,[`give away`,`give up`,`put off`,`cut out`],1,`<b>give up</b> = bỏ cuộc. (ôn tập)`],
+[`When you finish playing, ___ the toys in the box.`,[`put on`,`put away`,`put off`,`throw away`],1,`<b>put away</b> = cất đi. throw away = vứt đi.`],
+[`We have ___ sugar, so I can’t make the cake.`,[`run out of`,`run away`,`cut down on`,`throw away`],0,`<b>run out of</b> = hết (have run out of). (ôn tập)`],
+[`The chef wants to ___ a new sauce recipe at the restaurant.`,[`try on`,`try out`,`put away`,`look up`],1,`<b>try out</b> = thử nghiệm (công thức, món mới).`],
+[`My doctor told me to ___ sugar completely because it is bad for my teeth.`,[`cut down on`,`cut out`,`go with`,`take off`],1,`<b>cut out</b> = bỏ hẳn, loại bỏ.`],
+[`I don’t know what “bitter” means. Let’s ___ the word in the dictionary to find its meaning.`,[`look for`,`look up`,`look after`,`look at`],1,`<b>look up</b> = tra từ điển. (ôn tập)`],
+[`Our oven ___ in the middle of baking the cake.`,[`broke down`,`broke up`,`broke out`,`put off`],0,`<b>break down</b> = hỏng máy. (ôn tập)`],
+[`Cinnamon ___ apples very well.`,[`goes without`,`goes with`,`tries on`,`takes after`],1,`<b>go with</b> = hợp với, đi kèm với (món ăn).`],
+[`She ___ her mother. They have the same smile.`,[`looks after`,`takes after`,`takes off`,`gets on`],1,`<b>take after</b> = giống (người thân). (ôn tập)`],
+[`When I ___, I want to be a chef.`,[`get up`,`grow up`,`bring up`,`give up`],1,`<b>grow up</b> = lớn lên. (ôn tập)`],
+[`The cake is ready. Please ___ the oven.`,[`turn off`,`turn on`,`put off`,`take off`],0,`<b>turn off</b> = tắt (thiết bị). (ôn tập)`],
+[`It’s cold outside. ___ your hat!`,[`Take off`,`Put on`,`Try out`,`Put away`],1,`<b>put on</b> = mặc/đội vào. (ôn tập)`],
+[`The cooking class was ___ until Friday because the teacher was ill.`,[`put on`,`put off`,`put away`,`broken down`],1,`<b>put off</b> = hoãn lại. (ôn tập)`]];
+const V=[ // verb patterns
+[`Peanuts make Minh sneeze and itch. He is ___ them.`,[`addicted to`,`allergic to`,`famous for`,`known as`],1,`<b>be allergic to + N</b> = dị ứng với.`],
+[`She enjoys ___ comic books in her free time.`,[`to read`,`reading`,`read`,`reads`],1,`<b>enjoy + V-ing</b>. (ôn tập)`],
+[`This old photo reminds me ___ my first day at school.`,[`to`,`of`,`for`,`about`],1,`<b>remind sb of + N</b> = làm ai nhớ đến.`],
+[`The soup tastes plain. Why don’t you try ___ a little salt?`,[`to add`,`adding`,`add`,`added`],1,`<b>try + V-ing</b> = thử làm gì xem sao.`],
+[`Hoi An is ___ its beautiful lanterns.`,[`known as`,`famous for`,`made of`,`allergic to`],1,`<b>be famous for</b> = nổi tiếng vì (điều gì).`],
+[`My sister can’t stand ___ in a hot kitchen.`,[`cook`,`cooking`,`cooked`,`cooks`],1,`<b>can’t stand + V-ing</b> = không chịu nổi việc gì.`],
+[`This spoon is ___ wood. You can still see the grain.`,[`made from`,`made of`,`made by`,`made in`],1,`<b>be made of</b> = làm bằng (vẫn nhìn thấy chất liệu).`],
+[`We decided ___ pizza for dinner.`,[`ordering`,`to order`,`order`,`ordered`],1,`<b>decide + to V</b>. (ôn tập)`],
+[`Tom has difficulty ___ spicy food because his stomach is weak.`,[`to eat`,`eating`,`eat`,`ate`],1,`<b>have difficulty (in) + V-ing</b> = gặp khó khăn khi làm gì.`],
+[`He is addicted to ___ games at night.`,[`play`,`to play`,`playing`,`played`],2,`<b>be addicted to + N / V-ing</b> (to là giới từ).`],
+[`Mum reminded me ___ the oven before leaving.`,[`turn off`,`to turn off`,`turning off`,`of turning off`],1,`<b>remind sb to + V</b> = nhắc ai làm gì.`],
+[`Da Nang is also ___ “the city of bridges”.`,[`famous for`,`known as`,`made from`,`addicted to`],1,`<b>be known as</b> = được biết đến là (tên gọi, vai trò).`],
+[`Tom is very good at ___ English songs.`,[`sing`,`singing`,`to sing`,`sang`],1,`<b>be good at + V-ing</b>. (ôn tập)`],
+[`I tried ___ the jar for ten minutes, but I couldn’t.`,[`opening`,`to open`,`open`,`opened`],1,`<b>try to + V</b> = cố gắng làm gì (nhưng chưa được).`],
+[`Paper is ___ wood. It looks totally different now.`,[`made of`,`made from`,`made by`,`made in`],1,`<b>be made from</b> = làm từ (nguyên liệu đã biến đổi).`],
+[`My mother doesn’t let me ___ computer games on school nights.`,[`play`,`to play`,`playing`,`played`],0,`<b>let + sb + V</b> (nguyên mẫu, không to). (ôn tập)`],
+[`I don’t mind ___ for you if you are busy.`,[`to wait`,`waiting`,`wait`,`waited`],1,`<b>don’t mind + V-ing</b> = không phiền làm gì.`],
+[`I remember ___ this film with my dad when I was five.`,[`to see`,`see`,`seeing`,`saw`],2,`<b>remember + V-ing</b> = nhớ đã làm. (ôn tập)`],
+[`He had trouble ___ the recipe because it was in French.`,[`to follow`,`following`,`follow`,`followed`],1,`<b>have trouble + V-ing</b> = gặp rắc rối khi làm gì.`],
+[`Don’t forget ___ the door when you leave.`,[`locking`,`to lock`,`lock`,`locked`],1,`<b>forget + to V</b> = quên (chưa làm). (ôn tập)`]];
+const R=[ // rewriting [prompt, answer, explanation]
+[`Minh gets itchy when he eats shrimp. (allergic)<br>→ Minh ___`,`Minh is allergic to shrimp.`,`<b>be allergic to + N</b>.`],
+[`Nam walks to school in 20 minutes. (spends)<br>→ Nam ___`,`Nam spends 20 minutes walking to school.`,`<b>spend + time + V-ing</b>. (ôn tập)`],
+[`This photo makes me think of my school days. (reminds)<br>→ This photo ___`,`This photo reminds me of my school days.`,`<b>remind sb of + N</b>.`],
+[`Many people know Hanoi because of its pho. (famous)<br>→ Hanoi ___`,`Hanoi is famous for its pho.`,`<b>be famous for</b> = nổi tiếng vì.`],
+[`I hate washing dishes. (stand)<br>→ I ___`,`I can’t stand washing dishes.`,`<b>can’t stand + V-ing</b>.`],
+[`The soup is so hot that I can’t eat it. (too)<br>→ The soup ___`,`The soup is too hot for me to eat.`,`<b>too + adj + (for sb) + to V</b>, không thêm “it”. (ôn tập)`],
+[`It is hard for Nam to cook rice. (trouble)<br>→ Nam ___`,`Nam has trouble cooking rice.`,`<b>have trouble + V-ing</b>.`],
+[`People call Da Lat “the city of flowers”. (known)<br>→ Da Lat ___`,`Da Lat is known as “the city of flowers”.`,`<b>be known as</b> = được biết đến là.`],
+[`Mum said to me, “Don’t forget to buy milk.” (reminded)<br>→ Mum ___`,`Mum reminded me to buy milk.`,`<b>remind sb to + V</b>.`],
+[`The bowl is wooden. (made)<br>→ The bowl ___`,`The bowl is made of wood.`,`<b>be made of</b> = làm bằng (vẫn thấy chất liệu).`],
+[`People make cheese from milk. (made)<br>→ Cheese ___`,`Cheese is made from milk.`,`<b>be made from</b> = làm từ (nguyên liệu biến đổi).`],
+[`Washing the dishes is fine for Lan. (mind)<br>→ Lan ___`,`Lan doesn’t mind washing the dishes.`,`<b>don’t mind + V-ing</b>.`],
+[`Tom loves playing games so much that he can’t stop. (addicted)<br>→ Tom ___`,`Tom is addicted to playing games.`,`<b>be addicted to + V-ing</b>.`],
+[`Why don’t you add some lemon to the soup to see if it tastes better? (try)<br>→ Why don’t you ___`,`Why don’t you try adding some lemon to the soup?`,`<b>try + V-ing</b> = thử làm gì xem sao.`],
+[`I wanted to open the jar, but I couldn’t. (tried)<br>→ I ___`,`I tried to open the jar, but I couldn’t.`,`<b>try to + V</b> = cố gắng làm gì.`],
+[`Hurry up, or you will miss the bus. (unless)<br>→ ___`,`Unless you hurry up, you will miss the bus.`,`<b>Unless</b> = if … not. (ôn tập)`],
+[`Scientists put animals into groups by shared features. (classify)<br>→ Scientists ___`,`Scientists classify animals by shared features.`,`<b>classify</b> = phân loại theo đặc điểm chung.`],
+[`My grandparents don’t live near us. (far away)<br>→ My grandparents ___`,`My grandparents live far away.`,`<b>far away</b> (adv) đứng sau động từ.`],
+[`Dad eats less sugar than before. (cut down on)<br>→ Dad ___`,`Dad has cut down on sugar.`,`<b>cut down on</b> = giảm bớt.`],
+[`I like walking more than cycling. (prefer)<br>→ I ___`,`I prefer walking to cycling.`,`<b>prefer V-ing to V-ing</b>. (ôn tập)`]];
+const M=[ // find the mistake
+[`Choose the WRONG part:<br>I’m allergic with peanuts.`,[`I’m`,`allergic`,`with`,`peanuts`],2,`<b>be allergic to</b> → sửa <b>with → to</b>.`],
+[`Choose the WRONG part:<br>This soup is too spice for me.`,[`This soup is`,`too`,`spice`,`for me`],2,`<b>spice</b> (n) → sửa thành tính từ <b>spicy</b>.`],
+[`Choose the WRONG part:<br>The sunlight is so shiny that I can’t open my eyes.`,[`The sunlight is`,`so`,`shiny`,`that I can’t open my eyes`],2,`Ánh nắng thì <b>bright</b> (chói). shiny chỉ bề mặt bóng.`],
+[`Choose the WRONG part:<br>My grandparents live faraway from here.`,[`My grandparents`,`live`,`faraway`,`from here`],2,`Sau động từ dùng <b>far away</b> (adv), không dùng faraway.`],
+[`Choose the WRONG part:<br>He is addicted to play video games.`,[`He is`,`addicted to`,`play`,`video games`],2,`<b>be addicted to + V-ing</b> → sửa <b>play → playing</b>.`],
+[`Choose the WRONG part:<br>Dad is trying to cut down sugar this month.`,[`Dad is trying`,`to cut down`,`sugar`,`this month`],1,`<b>cut down on + N</b> → sửa <b>cut down → cut down on</b>.`],
+[`Choose the WRONG part:<br>This song reminds me to my school days.`,[`This song`,`reminds me`,`to`,`my school days`],2,`<b>remind sb of + N</b> → sửa <b>to → of</b>.`],
+[`Choose the WRONG part:<br>I want to try on this new cake recipe tonight.`,[`I want`,`to try on`,`this new cake recipe`,`tonight`],1,`<b>try out</b> = thử nghiệm công thức → sửa <b>try on → try out</b>.`],
+[`Choose the WRONG part:<br>Da Lat is famous as its cool weather.`,[`Da Lat is`,`famous as`,`its`,`cool weather`],1,`<b>be famous for</b> → sửa <b>famous as → famous for</b>.`],
+[`Choose the WRONG part:<br>There was no water, so we had to go with it all day.`,[`There was no water,`,`so we`,`had to go with`,`it all day`],2,`<b>go without</b> = nhịn, không có → sửa <b>go with → go without</b>.`],
+[`Choose the WRONG part:<br>We crossed the dessert on camels for three days.`,[`We crossed`,`the dessert`,`on camels`,`for three days`],1,`<b>desert</b> = sa mạc → sửa <b>dessert → desert</b>.`],
+[`Choose the WRONG part:<br>I don’t mind to wash the dishes.`,[`I`,`don’t mind`,`to wash`,`the dishes`],2,`<b>don’t mind + V-ing</b> → sửa <b>washing</b>.`],
+[`Choose the WRONG part:<br>I have difficulty to understand this word.`,[`I have`,`difficulty`,`to understand`,`this word`],2,`<b>have difficulty (in) + V-ing</b> → sửa <b>understanding</b>.`],
+[`Choose the WRONG part:<br>Despite it was raining, we went camping.`,[`Despite`,`it was raining`,`we`,`went camping`],0,`<b>Despite + N</b>; trước mệnh đề dùng <b>Although</b>. (ôn tập)`],
+[`Choose the WRONG part:<br>Can I try out this jacket in a bigger size?`,[`Can I`,`try out`,`this jacket`,`in a bigger size`],1,`<b>try on</b> = mặc thử → sửa <b>try out → try on</b>.`],
+[`Choose the WRONG part:<br>I can’t stand wait in long queues at the market.`,[`I`,`can’t stand`,`wait`,`in long queues`],2,`<b>can’t stand + V-ing</b> → sửa <b>waiting</b>.`],
+[`Choose the WRONG part:<br>The cake was so delicate that I ate three pieces.`,[`The cake was`,`so delicate`,`that I ate`,`three pieces`],1,`Bánh ngon = <b>delicious</b>. delicate = mỏng manh.`],
+[`Choose the WRONG part:<br>She had trouble to sleep last night.`,[`She`,`had trouble`,`to sleep`,`last night`],2,`<b>have trouble + V-ing</b> → sửa <b>sleeping</b>.`],
+[`Choose the WRONG part:<br>Linh studies exotic languages, such as French and Korean.`,[`Linh studies`,`exotic`,`languages,`,`such as French and Korean`],1,`<b>foreign languages</b> = ngoại ngữ → sửa <b>exotic → foreign</b>.`],
+[`Choose the WRONG part:<br>The kids kept on to play in the rain.`,[`The kids`,`kept on`,`to play`,`in the rain`],2,`<b>keep on + V-ing</b> → sửa <b>to play → playing</b>. (ôn tập)`]];
+const S=[
+{n:`Listening`,e:`🎧`,s:`Click 🔊 to listen, then choose the word you hear.`,k:`l`,d:L,c:[`#FFE27A`,`#FFF8D6`,`#7A5A0F`]},
+{n:`Reading Cloze`,e:`🍓`,s:`Choose the word(s) that best fit the context.`,k:`m`,d:C,c:[`#FCEB78`,`#FFF8D6`,`#7A5A0F`]},
+{n:`Phrasal Verbs`,e:`🍳`,s:`Choose the best phrasal verb.`,k:`m`,d:P,c:[`#FFDF8A`,`#FFF8D6`,`#7A5A0F`]},
+{n:`Verb Patterns`,e:`🥄`,s:`Choose the correct pattern or form.`,k:`m`,d:V,c:[`#F6E58D`,`#FFF8D6`,`#7A5A0F`]},
+{n:`Rewriting`,e:`🍰`,s:`Rewrite with the word in brackets. Show the answer when ready.`,k:`f`,d:R,c:[`#FFD97A`,`#FFF8D6`,`#7A5A0F`]},
+{n:`Find the Mistake`,e:`🥕`,s:`Choose the part that is wrong.`,k:`m`,d:M,c:[`#F9EA82`,`#FFF8D6`,`#7A5A0F`]}];
+S.forEach(x=>{x.o=x.d.map((_,i)=>i);x.p=0;x.r=false;x.nt=``});
+let cur=0;const $=id=>document.getElementById(id);
+const KA=`m5voc_attempts`,KP=`m5voc_progress`,KN=`m5voc_name`,RI=S.length;
+const SEC=S,LEN=x=>x.d.length,LAB=x=>x.n;
+const RK=()=>S[cur].o[S[cur].p];
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ld=()=>{try{return JSON.parse(localStorage.getItem(KA))||[]}catch(e){return[]}};
+const sa=A=>{try{localStorage.setItem(KA,JSON.stringify(A))}catch(e){}};
+let name='',res={},submitted=false,curId=null;
+SEC.forEach((_,i)=>res[i]={});
+const TOT=SEC.reduce((a,x)=>a+LEN(x),0);
+const cnt=()=>Object.values(res).reduce((a,o)=>a+Object.keys(o).length,0);
+function persist(){try{localStorage.setItem(KP,JSON.stringify({id:curId,n:name,res}));const A=ld(),x=A.find(y=>y.id==curId);if(x){x.done=cnt();sa(A)}}catch(e){}}
+const rec=(i,k,v)=>{if(!submitted&&!res[i][k]){res[i][k]=v;persist()}};
+
+const ST=[`🍓`,`🧁`,`🍳`,`🥕`,`🍪`,`🥄`,`🍋`,`🍞`,`🧀`,`🍩`];
+$(`deco`).innerHTML=[`🍓`,`🧁`,`🍳`,`🥕`,`🍪`,`🥄`,`🍋`,`🍩`,`🧀`,`🍞`,`🍒`,`🥐`].map((e,i)=>`<span style="${i%2?`right`:`left`}:${1+(i%3)*1.2}%;top:${(i*29+12)%80}%;animation-delay:${i*.5}s">${e}</span>`).join(``);
+function speak(t,rate){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=`en-GB`;u.rate=rate;
+ const v=speechSynthesis.getVoices(),f=v.find(a=>a.lang==`en-GB`)||v.find(a=>/^en/.test(a.lang));if(f)u.voice=f;speechSynthesis.speak(u)}
+function build(){
+ $(`tabs`).innerHTML=S.concat([{e:`🏁`,n:`Nộp bài`}]).map((x,i)=>`<button class="tab${i==cur?` on`:``}" data-t="${i}">${x.e} ${x.n}</button>`).join(``);
+ if(cur==RI){const r0=document.documentElement.style;r0.setProperty(`--a`,`#FFE27A`);r0.setProperty(`--bg`,`#FFF8D6`);r0.setProperty(`--dk`,`#7A5A0F`);renderRes();return}
+ const x=S[cur],r=document.documentElement.style;
+ r.setProperty(`--a`,x.c[0]);r.setProperty(`--bg`,x.c[1]);r.setProperty(`--dk`,x.c[2]);
+ $(`panel`).innerHTML=`<div class="head"><div><h2>${x.e} ${x.n}</h2><p>${x.s}</p></div><span class="pill">${x.d.length} questions</span></div>
+ <div class="prog"><span class="stk" id="sk"></span><span class="pill" id="pg"></span><div class="bar"><i id="bf"></i></div></div>
+ <div class="q"><div id="qt"></div>${x.k==`f`?``:`<div id="opts"></div>`}</div>
+ <div id="rv"><p id="ra"></p><p id="re"></p><div class="gr" id="gr"><span class="gl">Em tự chấm nhé:</span><button class="b" data-g="ok" style="background:var(--ok)">✅ Em làm đúng</button><button class="b" data-g="no" style="background:var(--bad)">❌ Em làm sai</button></div></div>
+ <div class="nl">📝 Teacher’s notes</div><textarea id="nt" placeholder="Write notes for students here..."></textarea>
+ <div class="ctl"><button class="b" data-a="prev">◀ Previous</button><button class="b s" data-a="shuf">🔀 Shuffle</button><button class="b p" data-a="rev">👁 Show answer</button><button class="b" data-a="next">Next ▶</button></div>`;
+ $(`nt`).value=x.nt;$(`nt`).oninput=e=>x.nt=e.target.value;show();
+}
+function show(){
+ const x=S[cur],it=x.d[x.o[x.p]];x.r=false;
+ $(`pg`).textContent=`Question ${x.p+1}/${x.d.length}`;$(`bf`).style.width=((x.p+1)/x.d.length*100)+`%`;
+ $(`sk`).textContent=ST[Math.floor(Math.random()*ST.length)];
+ $(`qt`).innerHTML=x.k==`l`?`<button class="say" data-say="1">🔊 Listen</button><button class="say sl" data-say="0.6">🐢 Slow</button>`:it[0].replace(/___/g,`<span class="blank">&nbsp;</span>`);
+ $(`rv`).classList.remove(`s`);
+ if(x.k!=`f`)$(`opts`).innerHTML=it[1].map((t,i)=>`<button class="o" data-i="${i}"><b>${`ABCD`[i]}</b><span>${t}</span></button>`).join(``);
+ const r=res[cur][RK()];if(r)reveal(r.sel);
+}
+function reveal(pick){
+ const x=S[cur],it=x.d[x.o[x.p]];x.r=true;if(x.k!=`f`)rec(cur,RK(),{ok:pick==it[2],sel:pick});
+ if(x.k!=`f`){document.querySelectorAll(`.o`).forEach((b,i)=>{b.classList.add(`x`);if(i==it[2]){b.classList.remove(`x`);b.classList.add(`c`)}else if(i==pick)b.classList.add(`w`)});
+  $(`ra`).innerHTML=`${pick==null||pick==it[2]?`✅`:`❌`} Answer: ${it[1][it[2]]}`;$(`re`).innerHTML=it[3]}
+ else{$(`ra`).innerHTML=`✅ ${it[1]}`;$(`re`).innerHTML=it[2]}
+ $(`rv`).classList.add(`s`);
+ $(`gr`).style.display=(x.k==`f`&&!res[cur][RK()]&&!submitted)?`flex`:`none`;
+}
+document.addEventListener(`click`,e=>{
+ const g=e.target.closest(`[data-g]`);if(g){const a=g.dataset.g;if(a==`sub`)submit();else if(a==`redo`)redo();else{rec(cur,RK(),{ok:a==`ok`});$(`gr`).style.display=`none`}return}
+ const sy=e.target.closest(`[data-say]`);if(sy){const x=S[cur];speak(x.d[x.o[x.p]][0],+sy.dataset.say);return}
+ const t=e.target.closest(`[data-t]`);if(t){cur=+t.dataset.t;build();return}
+ const o=e.target.closest(`.o`);if(o){if(!S[cur].r)reveal(+o.dataset.i);return}
+ const a=e.target.closest(`[data-a]`);if(!a)return;
+ const x=S[cur],n=x.d.length,k=a.dataset.a;
+ if(k==`next`)x.p=(x.p+1)%n;else if(k==`prev`)x.p=(x.p-1+n)%n;
+ else if(k==`shuf`){for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x.o[i],x.o[j]]=[x.o[j],x.o[i]]}x.p=0}
+ else{reveal(null);return}
+ show();
+});
+const tab0=()=>{cur=0};
+function resetUI(){S.forEach(x=>{x.o=x.d.map((_,i)=>i);x.p=0;x.r=false});cur=0;build()}
+
+const fmt=t=>new Date(t).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const sameName=a=>a.filter(x=>x.n.trim().toLowerCase()==name.trim().toLowerCase());
+function renderRes(){
+ let h=`<div class="head"><div><h2>🏁 Nộp bài & kết quả</h2></div></div>`;
+ if(!submitted)h+=`<div class="rb"><div class="rn">👩‍🎓 ${esc(name)}</div><p style="font-weight:700;font-size:1.3rem">Em đã làm <b>${cnt()}/${TOT}</b> câu. Làm xong tất cả các tab rồi bấm nộp bài nhé!</p><div class="ctl ct"><button class="b p" data-g="sub">🏁 Nộp bài</button></div></div>`;
+ else{const H=sameName(ld()),k=H.findIndex(y=>y.id==curId)+1,L=H[k-1];
+  h+=`<div class="rb"><div class="rn">👩‍🎓 ${esc(name)}</div><div class="rs">${L.sc}<span>/${L.tot}</span></div><div class="rt">Lần ${k} · Thang điểm 10: <b>${(L.sc/L.tot*10).toFixed(1)}</b> · ${fmt(L.t)}</div></div>
+  <div class="rl">${L.secs.map(x=>`<span>${x[0]}: <b>${x[1]}/${x[2]}</b></span>`).join('')}</div>
+  <div class="nl">📜 Các lần làm của ${esc(name)}</div>${H.map((x,j)=>`<div class="hi${j==k-1?' now':''}">${x.sub?`Lần ${j+1}: <b>${x.sc}/${x.tot}</b> (${(x.sc/x.tot*10).toFixed(1)})`:`Lần ${j+1}: <b>chưa nộp</b> (làm ${x.done||0}/${x.tot})`} · ${fmt(x.t)}</div>`).join('')}
+  <p style="font-weight:700;font-size:1.3rem">📸 Chụp màn hình trang này gửi cho giáo viên nhé!</p><div class="ctl ct"><button class="b s" data-g="redo">🔁 Làm lại</button></div>`}
+ $(`panel`).innerHTML=h}
+function submit(){const d=cnt();if(d<TOT&&!confirm(`Em mới làm ${d}/${TOT} câu. Vẫn nộp bài?`))return;
+ const secs=SEC.map((x,i)=>[LAB(x),Object.values(res[i]).filter(v=>v.ok).length,LEN(x)]);
+ const A=ld();let x=A.find(y=>y.id==curId);if(!x){x={id:curId||Date.now(),n:name,tot:TOT};A.push(x)}curId=x.id;
+ Object.assign(x,{sc:secs.reduce((a,v)=>a+v[1],0),t:Date.now(),secs,sub:true,done:d});sa(A);try{localStorage.removeItem(KP)}catch(e){}
+ submitted=true;renderRes()}
+function redo(){res={};SEC.forEach((_,i)=>res[i]={});submitted=false;curId=null;openGate()}
+const gate=document.getElementById('gate'),nm=document.getElementById('nm');
+function openGate(){let v=name;if(!v)try{v=localStorage.getItem(KN)||''}catch(e){}nm.value=v;document.getElementById('ger').textContent='';gate.style.display='flex';tab0()}
+function go(){const v=nm.value.trim();if(!v){document.getElementById('ger').textContent='Em hãy nhập tên trước nhé 😊';return}
+ name=v;try{localStorage.setItem(KN,v)}catch(e){}
+ let P=null;try{P=JSON.parse(localStorage.getItem(KP))}catch(e){}
+ if(P&&P.n&&P.n.trim().toLowerCase()==v.toLowerCase()&&ld().some(y=>y.id==P.id&&!y.sub)){res=P.res;curId=P.id}
+ else{res={};SEC.forEach((_,i)=>res[i]={});curId=Date.now();const A=ld();A.push({id:curId,n:v,tot:TOT,t:curId,sub:false,done:0});sa(A);persist()}
+ resetUI();gate.style.display='none'}
+document.getElementById('go').onclick=go;nm.onkeydown=e=>{if(e.key=='Enter')go()};
+
+resetUI();openGate();
+</script>
+</body>
+</html>
