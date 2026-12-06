@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 11: Questions + Nouns L1 🌊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#3D3557;
+    --ink-soft:#6B6285;
+    --page-bg-1:#FFEFF6;
+    --page-bg-2:#FFF6FA;
+    --white:#FFFFFF;
+
+    --b1:#F6A6C6;  --b1-bg:#FFEAF3;  --b1-dark:#C1548A;
+    --b2:#F17FAE;  --b2-bg:#FFE3EF;  --b2-dark:#C2477E;
+    --b3:#F4779E;  --b3-bg:#FFE0EA;  --b3-dark:#C93F6B;
+    --b4:#E274C0;  --b4-bg:#FBE3F5;  --b4-dark:#A83F91;
+    --b5:#EF5DA6;  --b5-bg:#FFDFF0;  --b5-dark:#B8306F;
+    --b6:#C68FE6;  --b6-bg:#F1E6FC;  --b6-dark:#8B4FC7;
+    --b7:#8FA6E6;  --b7-bg:#E8ECFC;  --b7-dark:#4F63C7;
+    --b8:#5FC0B8;  --b8-bg:#E1F7F5;  --b8-dark:#237F78;
+    --b9:#F2B84B;  --b9-bg:#FFF3DE;  --b9-dark:#B5780B;
+
+    --ok:#3FB871;
+    --bad:#F16565;
+    --shadow: 0 10px 30px rgba(90, 70, 140, 0.14);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 8% 12%, #ffffffaa 0%, transparent 40%),
+      radial-gradient(circle at 92% 85%, #ffffffaa 0%, transparent 40%),
+      linear-gradient(160deg, var(--page-bg-1), var(--page-bg-2));
+    font-family:'Nunito', sans-serif;
+    color:var(--ink);
+    padding: 20px 16px 60px;
+  }
+
+  h1,h2,h3,.display{ font-family:'Baloo 2', cursive; }
+
+  .app-header{ max-width: 1300px; margin: 0 auto 22px; text-align:center; }
+  .app-header .title{
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight:800; margin: 6px 0 2px;
+    display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;
+  }
+  .app-header .subtitle{ color:var(--ink-soft); font-weight:700; font-size: 1.5rem; }
+  .clouds{ font-size:1.4rem; opacity:.8; letter-spacing:6px;}
+
+  .tabbar{
+    max-width: 1300px; margin: 0 auto 22px;
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:center;
+  }
+  .tab{
+    border:none; cursor:pointer;
+    font-family:'Baloo 2', cursive; font-weight:700; font-size: 1.4rem;
+    padding: 12px 22px; border-radius: 999px;
+    background: var(--white); color: var(--ink-soft);
+    box-shadow: 0 4px 12px rgba(90,70,140,.10);
+    transition: transform .15s ease, box-shadow .15s ease, background .2s, color .2s;
+    display:flex; align-items:center; gap:8px;
+  }
+  .tab:hover{ transform: translateY(-2px); }
+  .tab.active{ color:#fff; transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 18px rgba(90,70,140,.22);}
+  .tab[data-sec="1"].active{ background: var(--b1); }
+  .tab[data-sec="2"].active{ background: var(--b2); }
+  .tab[data-sec="3"].active{ background: var(--b3); }
+  .tab[data-sec="4"].active{ background: var(--b4); }
+  .tab[data-sec="5"].active{ background: var(--b5); }
+  .tab[data-sec="6"].active{ background: var(--b6); }
+  .tab[data-sec="7"].active{ background: var(--b7); }
+  .tab[data-sec="8"].active{ background: var(--b8); }
+
+  .panel{
+    max-width: 1300px; margin: 0 auto;
+    background: var(--white); border-radius: 32px; box-shadow: var(--shadow);
+    padding: clamp(18px, 3vw, 40px);
+    position:relative; overflow:hidden;
+    border-top: 10px solid var(--accent, var(--b1));
+    display:none;
+  }
+  .panel.active{ display:block; animation: fadeIn .35s ease; }
+  @keyframes fadeIn{ from{opacity:0; transform: translateY(8px);} to{opacity:1; transform:none;} }
+
+  .panel-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; margin-bottom: 18px; }
+  .panel-head h2{ font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 0 0 4px; color: var(--accent-dark, var(--b1-dark)); }
+  .panel-head p{ margin:0; color:var(--ink-soft); font-weight:600; font-size:1.5rem; }
+
+  .badge-pill{
+    background: var(--accent-bg, var(--b1-bg)); color: var(--accent-dark, var(--b1-dark));
+    font-weight:800; font-family:'Baloo 2', cursive;
+    padding: 8px 18px; border-radius: 999px; font-size: 1.5rem; white-space:nowrap;
+  }
+
+  .mascot-wrap{ position:absolute; top:18px; right:22px; width:76px; height:76px; }
+  .mascot-wrap svg{ width:100%; height:100%; display:block; transition: transform .25s ease; }
+  .mascot-wrap.bounce svg{ animation: bounce .6s ease; }
+  .mascot-wrap.shake svg{ animation: shake .5s ease; }
+  @keyframes bounce{ 0%{transform:scale(1)} 30%{transform:scale(1.18) rotate(-4deg)} 60%{transform:scale(0.95) rotate(3deg)} 100%{transform:scale(1)} }
+  @keyframes shake{ 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px) rotate(-4deg)} 40%{transform:translateX(6px) rotate(4deg)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+  .spark{ position:absolute; font-size:1.1rem; opacity:0; pointer-events:none;}
+  .spark.show{ animation: pop 0.9s ease forwards; }
+  @keyframes pop{ 0%{opacity:0; transform: translateY(0) scale(.4);} 30%{opacity:1;} 100%{opacity:0; transform: translateY(-38px) scale(1.1);} }
+
+  .progress-row{ display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom: 8px; flex-wrap:wrap;}
+  .progress-pill{ font-family:'Baloo 2', cursive; font-weight:700; background: var(--accent-bg, var(--b1-bg)); color: var(--accent-dark, var(--b1-dark)); padding: 7px 20px; border-radius: 999px; font-size: 1.5rem; }
+  .progress-track{ flex:1; max-width: 340px; height:10px; border-radius:999px; background:#EEE9FA; overflow:hidden; }
+  .progress-fill{ height:100%; border-radius:999px; background: var(--accent, var(--b1)); transition: width .3s ease; }
+
+  .qcard{
+    background: var(--accent-bg, var(--b1-bg)); border-radius: 26px;
+    padding: clamp(22px, 4vw, 44px) clamp(18px, 4vw, 40px);
+    margin: 18px 0; text-align:center; min-height: 120px;
+  }
+  .qtext{
+    font-family:'Baloo 2', cursive; font-weight:700;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.5; color: var(--ink);
+  }
+  .qtext .blank{ display:inline-block; min-width: 60px; border-bottom: 4px solid var(--accent, var(--b1)); margin: 0 4px; }
+  .qtag{ display:inline-block; margin-top:10px; font-size: 1.2rem; font-weight:800; color: var(--accent-dark, var(--b1-dark)); background: #ffffffb0; padding: 4px 14px; border-radius: 999px; }
+
+  .wordbank{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin: 4px 0 18px; }
+  .word-chip{
+    font-family:'Baloo 2', cursive; font-weight:800;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    background:#fff; color: var(--accent-dark, var(--b1-dark));
+    border: 3px solid var(--accent-bg, var(--b1-bg)); border-radius: 16px;
+    padding: 10px 20px; box-shadow: 0 4px 10px rgba(90,70,140,.10);
+  }
+
+  .options-grid{ display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; width:100%; }
+  .opt-btn{
+    font-family:'Nunito', sans-serif; font-weight:800;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    background: #fff; border: 3px solid #fff; border-radius: 18px; padding: 14px 16px;
+    cursor:pointer; text-align:left; color: var(--ink);
+    box-shadow: 0 4px 10px rgba(90,70,140,.10);
+    transition: transform .12s ease, border-color .15s, background .15s;
+    display:flex; gap:10px; align-items:flex-start; min-width:0; width:100%;
+    overflow-wrap: break-word; word-break: break-word; line-height:1.25;
+  }
+  .opt-btn span:last-child{ min-width:0; overflow-wrap:break-word; word-break:break-word; }
+  .opt-btn:hover{ transform: translateY(-2px); border-color: var(--accent, var(--b1)); }
+  .opt-btn .opt-letter{
+    font-family:'Baloo 2', cursive; font-size: 1.7rem;
+    background: var(--accent-bg, var(--b1-bg)); color: var(--accent-dark, var(--b1-dark));
+    border-radius: 10px; min-width: 56px; height:56px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:4px;
+  }
+  .opt-btn.correct{ background: #E6FBEF; border-color: var(--ok); color:#1F8A4C; }
+  .opt-btn.correct .opt-letter{ background:var(--ok); color:#fff; }
+  .opt-btn.wrong{ background: #FFECEC; border-color: var(--bad); color:#B23A3A; }
+  .opt-btn.wrong .opt-letter{ background:var(--bad); color:#fff; }
+  .opt-btn.disabled{ cursor:default; }
+  .opt-btn.dim{ opacity:.55; }
+
+  .reveal-box{ display:none; margin-top: 20px; background: #fff; border: 3px dashed var(--accent, var(--b1)); border-radius: 20px; padding: 18px 22px; text-align:left; }
+  .reveal-box.show{ display:block; animation: fadeIn .3s ease; }
+  .reveal-answer{ font-family:'Baloo 2', cursive; font-weight:700; font-size: clamp(2.2rem, 5vw, 3.8rem); color: var(--accent-dark, var(--b1-dark)); margin: 0 0 8px; }
+  .reveal-explain{ margin:0; font-weight:600; color: var(--ink-soft); line-height:1.6; font-size: clamp(1.7rem, 3.6vw, 2.7rem); }
+  .reveal-explain b{ color:var(--ink); }
+
+  .notes-wrap{ margin-top: 20px; }
+  .notes-label{ display:flex; align-items:center; gap:8px; font-family:'Baloo 2', cursive; font-weight:700; font-size: 1.4rem; color: var(--accent-dark, var(--b1-dark)); margin-bottom: 8px; }
+  .notes-box{
+    width:100%; min-height: 100px; resize: vertical;
+    border: 3px solid var(--accent-bg, var(--b1-bg)); background: #fffdfe; border-radius: 20px;
+    padding: 16px 20px; font-family:'Baloo 2', cursive; font-weight:600;
+    font-size: clamp(1.6rem, 3vw, 2.2rem); line-height:1.5; color: var(--ink); outline:none;
+    transition: border-color .15s;
+  }
+  .notes-box::placeholder{ color: #C9BFDD; font-weight:600; }
+  .notes-box:focus{ border-color: var(--accent, var(--b1)); }
+
+  .controls{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top: 26px; }
+  .ctrl-btn{
+    font-family:'Baloo 2', cursive; font-weight:700; font-size: 1.5rem; border:none; border-radius: 16px;
+    padding: 15px 26px; cursor:pointer; display:flex; align-items:center; gap:8px;
+    box-shadow: 0 5px 14px rgba(90,70,140,.16); transition: transform .12s ease; color:#fff;
+  }
+  .ctrl-btn:hover{ transform: translateY(-2px); }
+  .ctrl-btn:active{ transform: translateY(0px) scale(.97); }
+  .ctrl-btn.primary{ background: var(--accent, var(--b1)); }
+  .ctrl-btn.ghost{ background: var(--ink); opacity:.78; }
+  .ctrl-btn.shuffle{ background: var(--accent-dark, var(--b1-dark)); }
+
+  footer{ text-align:center; color:var(--ink-soft); font-weight:700; font-size:1.1rem; margin-top: 30px; }
+
+  @media (max-width: 560px){
+    .options-grid{ grid-template-columns: 1fr; }
+    .mascot-wrap{ width:56px; height:56px; top:14px; right:14px; }
+  }
+
+  /* chỉnh cỡ chữ: khung từ nhỏ lại, câu hỏi to rõ */
+  .wordbank{ gap:8px; }
+  .word-chip{ font-size: clamp(1.3rem, 2.3vw, 1.9rem); padding: 6px 14px; border-radius: 12px; }
+  .qtext{ font-size: clamp(2.4rem, 5.5vw, 4rem); }
+  .reveal-answer{ font-size: clamp(2rem, 4vw, 3.2rem); }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="clouds">☁️ 🌊 ☁️</div>
+  <div class="title">🌊 Module 11: Questions + Nouns L1 🌊</div>
+  <div class="subtitle">Trung tâm tiếng Anh LIME · FCE – B2</div>
+</div>
+
+<div class="tabbar" id="tabbar"></div>
+<div id="panelsContainer"></div>
+
+<footer>Trung tâm tiếng Anh LIME 🍬</footer>
+
+<script>
+const S1 = [ // Ex1 Vocabulary MCQ
+  {q:`The charity concert is going to ___ at the city theatre next Saturday.`, opts:[`be taken place`,`take place`,`take the place`,`taken place`], ans:1, ex:`✅ <b>take place</b> = diễn ra (sự kiện đã lên kế hoạch, <u>không dùng bị động</u>).<br>❌ <b>be taken place</b>: take place không có dạng bị động.<br>❌ <b>take the place (of)</b> = thay thế vị trí của ai/cái gì.<br>❌ <b>taken place</b>: sau <i>going to</i> phải là V nguyên mẫu.`},
+  {q:`My brother has just had a baby girl, so I’ve become an aunt to a newborn ___.`, opts:[`nephew`,`cousin`,`niece`,`in-law`], ans:2, ex:`✅ <b>niece</b> = cháu gái (con của anh/chị/em).<br>❌ <b>nephew</b> = cháu <u>trai</u> (sai giới tính: baby girl).<br>❌ <b>cousin</b> = anh/chị/em họ (con của cô, dì, chú, bác).<br>❌ <b>in-law</b> = họ hàng bên vợ/chồng.`},
+  {q:`After the ceremony, there was a lavish ___ at a five-star hotel, with live music and dancing.`, opts:[`venue`,`anniversary`,`ceremony`,`reception`], ans:3, ex:`✅ <b>reception</b> = tiệc chiêu đãi (sau lễ cưới).<br>❌ <b>venue</b> = địa điểm tổ chức (không phải “bữa tiệc”).<br>❌ <b>anniversary</b> = lễ kỷ niệm.<br>❌ <b>ceremony</b> = buổi lễ (đã nhắc ở “After the ceremony”, không lặp lại).`},
+  {q:`Our landlord has refused to renew the ___, so we have to leave the flat in June.`, opts:[`lease`,`rent`,`venue`,`milestone`], ans:0, ex:`✅ <b>lease</b> = hợp đồng thuê chính thức, dài hạn → <i>renew the lease</i> = gia hạn hợp đồng thuê.<br>❌ <b>rent</b> = tiền thuê / thuê ngắn hạn, linh hoạt; “renew the rent” không tự nhiên.<br>❌ <b>venue</b> = địa điểm tổ chức sự kiện.<br>❌ <b>milestone</b> = cột mốc quan trọng.`},
+  {q:`Tom and Ella have been together for years, so everyone expects them to ___ soon.`, opts:[`bury the hatchet`,`burn out`,`tie the knot`,`drop out`], ans:2, ex:`✅ <b>tie the knot</b> = kết hôn (thân mật).<br>❌ <b>bury the hatchet</b> = giảng hòa, bỏ qua hiềm khích.<br>❌ <b>burn out</b> = kiệt sức (không có trong bài, bẫy do hình thức giống idiom).<br>❌ <b>drop out</b> = bỏ học giữa chừng.`},
+  {q:`I wouldn’t rely on him in a crisis: he’s a typical ___ who disappears when things get difficult.`, opts:[`role model`,`fair-weather friend`,`sibling rivalry`,`close-knit`], ans:1, ex:`✅ <b>fair-weather friend</b> = bạn chỉ chơi lúc thuận lợi, hoạn nạn thì bỏ.<br>❌ <b>role model</b> = hình mẫu, tấm gương (nghĩa tích cực).<br>❌ <b>sibling rivalry</b> = sự ganh đua giữa anh chị em ruột.<br>❌ <b>close-knit</b> = tính từ (gắn bó); sau <i>a typical</i> cần danh từ.`},
+  {q:`Many teenagers want expensive trainers simply because of ___.`, opts:[`quality time`,`gender roles`,`work-life balance`,`peer pressure`], ans:3, ex:`✅ <b>peer pressure</b> = áp lực từ bạn bè đồng trang lứa.<br>❌ <b>quality time</b> = thời gian chất lượng bên nhau.<br>❌ <b>gender roles</b> = vai trò giới.<br>❌ <b>work-life balance</b> = cân bằng công việc – cuộc sống.`},
+  {q:`My grandmother was ___ in a remote mountain village without electricity.`, opts:[`grown up`,`brought up`,`taken after`,`passed down`], ans:1, ex:`✅ <b>brought up</b> = được nuôi dạy (bring up → bị động: <i>was brought up</i>).<br>❌ <b>grown up</b>: grow up là nội động từ, không có bị động.<br>❌ <b>taken after</b>: take after sb = giống ai (ngoại hình/tính cách).<br>❌ <b>passed down</b> = truyền lại (đồ vật, truyền thống), không dùng cho người.`},
+  {q:`Since getting a full-time job, Mai has been completely ___ and no longer asks her parents for money.`, opts:[`overprotective`,`rebellious`,`close-knit`,`financially independent`], ans:3, ex:`✅ <b>financially independent</b> = độc lập về tài chính.<br>❌ <b>overprotective</b> = bảo bọc quá mức (tính từ miêu tả cha mẹ).<br>❌ <b>rebellious</b> = nổi loạn, ngỗ ngược.<br>❌ <b>close-knit</b> = gắn bó khăng khít (nói về gia đình/nhóm).`},
+  {q:`The two sisters hadn’t spoken for years, but at their father’s funeral they finally decided to ___.`, opts:[`look up to`,`take after`,`bury the hatchet`,`put up with`], ans:2, ex:`✅ <b>bury the hatchet</b> = giảng hòa, bỏ qua hiềm khích.<br>❌ <b>look up to</b> = kính trọng, ngưỡng mộ ai.<br>❌ <b>take after</b> = giống (người thân).<br>❌ <b>put up with</b> = chịu đựng (không có nghĩa “làm hòa”).`},
+];
+
+const S2 = [ // Ex2 Grammar MCQ
+  {q:`The bride’s dress is stunning. ___?`, opts:[`By who was it designed`,`Whom was it designed`,`Who was it designed by`,`Who it was designed by`], ans:2, ex:`✅ <b>Who was it designed by?</b> – câu hỏi (đảo trợ động từ), giới từ <i>by</i> đặt cuối câu (thân mật).<br>❌ <b>By who was it designed</b>: dùng giới từ đầu câu thì phải là <i>By whom</i>.<br>❌ <b>Whom was it designed</b>: thiếu giới từ <i>by</i>.<br>❌ <b>Who it was designed by</b>: không đảo ngữ → sai trật tự câu hỏi.`},
+  {q:`By the time my parents celebrate their anniversary next June, they ___ married for thirty years.`, opts:[`will be`,`have been`,`would have been`,`will have been`], ans:3, ex:`✅ <b>will have been</b>: <i>By the time + hiện tại đơn</i> (nói về tương lai) → tương lai hoàn thành.<br>❌ <b>will be</b>: không nhấn mạnh mốc hoàn thành trước thời điểm đó.<br>❌ <b>have been</b>: hiện tại hoàn thành, sai vì “next June”.<br>❌ <b>would have been</b>: câu điều kiện loại 3 / tương lai trong quá khứ.`},
+  {q:`The more she bonded with her in-laws, ___ she felt about moving in.`, opts:[`the less nervous`,`less nervous`,`the least nervous`,`the lesser nervous`], ans:0, ex:`✅ <b>the less nervous</b>: so sánh kép <i>The more …, the less …</i>.<br>❌ <b>less nervous</b>: thiếu <b>the</b>.<br>❌ <b>the least nervous</b>: so sánh nhất, không dùng trong so sánh kép.<br>❌ <b>the lesser nervous</b>: “lesser” không dùng như vậy.`},
+  {q:`You ___ have brought a gift, but it was kind of you.`, opts:[`mustn’t`,`needn’t`,`can’t`,`couldn’t`], ans:1, ex:`✅ <b>needn’t have + V3</b> = đã làm nhưng thật ra không cần thiết.<br>❌ <b>mustn’t</b>: = cấm đoán, không diễn tả “không cần thiết”.<br>❌ <b>can’t</b>: (can’t have + V3) = chắc chắn không thể đã xảy ra → sai nghĩa vì họ đã mang quà.<br>❌ <b>couldn’t</b>: (couldn’t have + V3) = không thể đã xảy ra → sai nghĩa.`},
+  {q:`Nobody has ever stood by you like your sister, ___?`, opts:[`hasn’t she`,`haven’t they`,`has she`,`have they`], ans:3, ex:`✅ <b>have they?</b>: <i>Nobody</i> → mệnh đề mang nghĩa phủ định → tag khẳng định; chủ ngữ tag là <b>they</b>.<br>❌ <b>hasn’t she / haven’t they</b>: tag phủ định → sai, vì mệnh đề chính đã mang nghĩa phủ định.<br>❌ <b>has she</b>: tag khẳng định đúng, nhưng chủ ngữ tag của <i>Nobody</i> phải là <b>they</b>, không phải <i>she</i> (your sister chỉ nằm trong phần so sánh).`},
+  {q:`Could you tell me ___ this Saturday?`, opts:[`where is the reception being held`,`where the reception being held`,`where the reception is being held`,`where is held the reception`], ans:2, ex:`✅ <b>where the reception is being held</b>: câu hỏi gián tiếp → trật tự câu khẳng định, hiện tại tiếp diễn bị động.<br>❌ <b>where is the reception being held</b>: vẫn đảo ngữ (sai trong câu hỏi gián tiếp).<br>❌ <b>where the reception being held</b>: thiếu <i>is</i>.<br>❌ <b>where is held the reception</b>: sai trật tự từ.`},
+  {q:`I hate ___ for granted by my colleagues.`, opts:[`being taken`,`to be taken`,`taking`,`having take`], ans:0, ex:`✅ <b>being taken</b>: hate + V-ing, dạng bị động (take sb for granted → bị động).<br>❌ <b>to be taken</b>: <i>hate + to V</i> thường chỉ một hành động cụ thể, còn ở đây là cảm giác chung/lặp lại nên dùng <i>hate + V-ing</i>.<br>❌ <b>taking</b>: chủ động, sai nghĩa (mình bị coi là hiển nhiên).<br>❌ <b>having take</b>: sai dạng V3.`},
+  {q:`“I’d rather not invite him.” — “___ my sister.”`, opts:[`So would`,`Neither would`,`Nor wouldn’t`,`Neither had`], ans:1, ex:`✅ <b>Neither would</b> (my sister): đồng tình với câu phủ định “I’d rather not”.<br>❌ <b>So would</b>: dùng để đồng tình với câu khẳng định.<br>❌ <b>Nor wouldn’t</b>: <i>nor</i> đã mang nghĩa phủ định, không thêm n’t.<br>❌ <b>Neither had</b>: “I’d” ở đây là <i>would</i>, không phải <i>had</i>.`},
+  {q:`What ___ at the wedding that made your aunt so angry?`, opts:[`happened`,`did happen`,`does happen`,`was happened`], ans:0, ex:`✅ <b>happened</b>: <i>What</i> là chủ ngữ → không cần trợ động từ <i>did</i>.<br>❌ <b>did happen</b>: dùng did khi what là tân ngữ hoặc để nhấn mạnh, không đúng ở câu hỏi chủ ngữ.<br>❌ <b>does happen</b>: sai thì (sự kiện đã xảy ra).<br>❌ <b>was happened</b>: happen là nội động từ, không có bị động.`},
+  {q:`I wish I ___ more time with my great-grandparents when they were alive.`, opts:[`spent`,`would spend`,`had spent`,`have spent`], ans:2, ex:`✅ <b>had spent</b>: <i>wish + quá khứ hoàn thành</i> = tiếc nuối về quá khứ.<br>❌ <b>spent</b>: wish + quá khứ đơn = tiếc về hiện tại.<br>❌ <b>would spend</b>: wish + would = than phiền / mong muốn thay đổi ở tương lai.<br>❌ <b>have spent</b>: không dùng sau wish.`},
+  {q:`He is said ___ a tough upbringing.`, opts:[`that he had`,`having had`,`to has had`,`to have had`], ans:3, ex:`✅ <b>to have had</b>: <i>be said + to have + V3</i> (nói về việc xảy ra trước hiện tại).<br>❌ <b>that he had</b>: He is said that… sai cấu trúc (đúng là <i>It is said that he had</i>).<br>❌ <b>having had</b>: không dùng sau <i>is said</i>.<br>❌ <b>to has had</b>: sau <i>to</i> phải là V nguyên mẫu.`},
+  {q:`By the time we got to the venue, the ceremony ___ for ten minutes.`, opts:[`has been going on`,`had been going on`,`was going on`,`went on`], ans:1, ex:`✅ <b>had been going on</b>: <i>By the time + quá khứ đơn</i> + <i>for ten minutes</i> → quá khứ hoàn thành tiếp diễn.<br>❌ <b>has been going on</b>: hiện tại hoàn thành tiếp diễn, sai thì.<br>❌ <b>was going on</b>: không diễn tả khoảng thời gian “for ten minutes” trước mốc đó.<br>❌ <b>went on</b>: quá khứ đơn, không hợp “by the time … for ten minutes”.`},
+  {q:`Which sentence is correct?`, opts:[`How come did you drop out of college?`,`Why did you dropped out of college?`,`How come you dropped out of college?`,`Why come you dropped out of college?`], ans:2, ex:`✅ <b>How come you dropped out of college?</b>: <i>How come</i> + mệnh đề khẳng định (KHÔNG đảo ngữ).<br>❌ <b>How come did you…</b>: How come không đảo ngữ.<br>❌ <b>Why did you dropped…</b>: sau <i>did</i> phải là V nguyên mẫu (drop).<br>❌ <b>Why come you…</b>: “Why come” không tồn tại.`},
+  {q:`Of all my cousins, Hoa keeps in touch ___.`, opts:[`the most regularly`,`more regularly`,`most regularly than`,`the more regularly`], ans:0, ex:`✅ <b>the most regularly</b>: so sánh nhất (Of all my cousins).<br>❌ <b>more regularly</b>: so sánh hơn (cần “than”, chỉ so sánh 2 đối tượng).<br>❌ <b>most regularly than</b>: sai cấu trúc.<br>❌ <b>the more regularly</b>: dùng trong so sánh kép hoặc khi chỉ có 2 đối tượng.`},
+  {q:`“Shouldn’t you have called your grandmother on her birthday?” — “___. I completely forgot.”`, opts:[`Yes, I shouldn’t`,`Yes, I should have`,`No, I should have`,`No, I shouldn’t have`], ans:1, ex:`✅ <b>Yes, I should have</b>: trả lời “Yes” = đồng ý lẽ ra phải gọi (rồi nhưng đã quên).<br>❌ <b>Yes, I shouldn’t</b>: Yes đi với khẳng định, không thể đi với shouldn’t.<br>❌ <b>No, I should have</b>: No đi với phủ định, mâu thuẫn.<br>❌ <b>No, I shouldn’t have</b>: nghĩa là “Không, lẽ ra tôi không nên gọi” → sai ý (vì “I completely forgot”).`},
+];
+
+const S3 = [ // Ex3 Question tags
+  {q:`You have to wear a suit to the ceremony, ___?`, ans:`don’t you`, ex:`<b>have to</b> (động từ thường) → mượn trợ động từ <b>do</b>: <i>don’t you?</i>`},
+  {q:`He must be your great-uncle, ___?`, ans:`isn’t he`, ex:`<b>must be</b> (suy luận hiện tại) → tag theo <b>be</b>: <i>isn’t he?</i>`},
+  {q:`They must have fallen out over money, ___?`, ans:`haven’t they`, ex:`<b>must have + V3</b> (suy luận quá khứ) → tag theo <b>have</b>: <i>haven’t they?</i>`},
+  {q:`There’s been a row in the family, ___?`, ans:`hasn’t there`, ex:`<b>There’s = There has</b> (been) → <i>hasn’t there?</i> Chủ ngữ tag là <b>there</b>.`},
+  {q:`I suppose you’ve patched things up by now, ___?`, ans:`haven’t you`, ex:`<b>I suppose + mệnh đề khẳng định</b> → tag theo mệnh đề sau: <i>you’ve</i> → <i>haven’t you?</i>`},
+  {q:`I don’t suppose your in-laws put up with the noise, ___?`, ans:`do they`, ex:`<b>I don’t suppose + mệnh đề</b> → tag theo mệnh đề sau, dùng tag <u>khẳng định</u>: <i>put up with</i> → <i>do they?</i>`},
+  {q:`Neither of your cousins takes after you, ___?`, ans:`do they`, ex:`<b>Neither of</b> mang nghĩa phủ định → tag khẳng định, chủ ngữ <b>they</b>: <i>do they?</i>`},
+  {q:`Not everyone looks up to their parents, ___?`, ans:`do they`, ex:`<b>Not everyone</b> = phủ định → tag khẳng định, chủ ngữ <b>they</b>: <i>do they?</i>`},
+  {q:`That was the first time you’d met your in-laws, ___?`, ans:`wasn’t it`, ex:`Tag theo mệnh đề chính <b>That was</b> (không phải <i>you’d</i>): <i>wasn’t it?</i>`},
+  {q:`Hardly anyone dressed up for the get-together, ___?`, ans:`did they`, ex:`<b>Hardly</b> mang nghĩa phủ định → tag khẳng định: <i>did they?</i>`},
+  {q:`You’d rather not discuss your upbringing, ___?`, ans:`would you`, ex:`<b>’d rather</b> = <i>would rather</i> (không phải had) → <i>would you?</i> (câu phủ định → tag khẳng định).`},
+  {q:`Your parents had the venue decorated, ___?`, ans:`didn’t they`, ex:`<b>have sth done</b> (nhờ làm), <i>had</i> là động từ chính → mượn <b>did</b>: <i>didn’t they?</i>`},
+  {q:`She ought to have patched things up earlier, ___?`, ans:`oughtn’t she / shouldn’t she`, ex:`<b>ought to</b> → <i>oughtn’t she?</i> (hoặc <i>shouldn’t she?</i> thông dụng hơn).`},
+  {q:`Let’s not take each other for granted, ___?`, ans:`shall we`, ex:`<b>Let’s (not) …</b> → tag luôn là <i>shall we?</i>`},
+  {q:`Somebody’s been using my laptop, ___?`, ans:`haven’t they`, ex:`<b>Somebody’s = Somebody has</b> (been) → chủ ngữ tag là <b>they</b>: <i>haven’t they?</i>`},
+];
+
+const S4 = [ // Ex4 Rewrite questions
+  {q:`“Why don’t we throw a surprise party for Mum?”<br>→ What about ___?`, ans:`throwing a surprise party for Mum`, ex:`<b>What about + V-ing?</b> = gợi ý (= Why don’t we…?).`},
+  {q:`“Do you mind if I open the window?”<br>→ Would you mind ___?`, ans:`if I opened the window`, ex:`<b>Would you mind if + S + V quá khứ đơn?</b> (lịch sự hơn Do you mind if + hiện tại).`},
+  {q:`“Did anyone tell you about the change of venue?”<br>→ Were ___?`, ans:`you told about the change of venue`, ex:`Chuyển sang bị động: <b>Were you told about…?</b> (tell sb sth → sb is told).`},
+  {q:`“Why did he drop out of college?”<br>→ How come ___?`, ans:`he dropped out of college`, ex:`<b>How come + S + V (không đảo ngữ)</b> = Tại sao…?`},
+  {q:`“Have they fixed the date for the ceremony yet?”<br>→ Has ___?`, ans:`the date for the ceremony been fixed yet`, ex:`Bị động hiện tại hoàn thành: <b>Has + S + been + V3?</b>`},
+  {q:`“I’d like to know how long you’ve been living with your in-laws.”<br>→ How long ___?`, ans:`have you been living with your in-laws`, ex:`Đổi câu hỏi gián tiếp → trực tiếp: <b>đảo trợ động từ lên trước chủ ngữ</b>.`},
+  {q:`“Shall I invite your cousins to the get-together?”<br>→ Would you like me ___?`, ans:`to invite your cousins to the get-together`, ex:`<b>Would you like + sb + to V?</b> = đề nghị làm gì giúp.`},
+  {q:`“Who does this veil belong to?”<br>→ Whose ___?`, ans:`veil is this`, ex:`<b>Whose + N + be + this?</b> = Cái… này của ai? (= Who does this … belong to?)`},
+  {q:`“Is your sister older than you?”<br>→ Are you ___?`, ans:`younger than your sister`, ex:`Đảo chủ ngữ + so sánh ngược nghĩa: <b>older ↔ younger</b>.`},
+  {q:`“What is the distance between your parents’ house and the venue?”<br>→ How far ___?`, ans:`is it from your parents’ house to the venue`, ex:`<b>How far is it from A to B?</b> = khoảng cách từ A đến B.`},
+];
+
+const sections = [
+  {id:1, emoji:"📚", title:"Bài 1 — Từ vựng", sub:"Ex1: Chọn đáp án đúng.", type:"mcq", data:S1},
+  {id:2, emoji:"🔤", title:"Bài 2 — Ngữ pháp & Questions", sub:"Ex2: Chọn đáp án đúng.", type:"mcq", data:S2},
+  {id:3, emoji:"❓", title:"Bài 3 — Question tags", sub:"Ex3: Điền câu hỏi đuôi thích hợp.", type:"free", data:S3},
+  {id:4, emoji:"🔁", title:"Bài 4 — Viết lại câu hỏi", sub:"Ex4: Hoàn thành câu hỏi sao cho nghĩa không đổi.", type:"free", data:S4},
+];
+
+/* =========================================================
+   BUILD TABS + PANELS
+========================================================= */
+const tabbar = document.getElementById("tabbar");
+const panelsContainer = document.getElementById("panelsContainer");
+
+sections.forEach(sec=>{
+  const tab = document.createElement("button");
+  tab.className = "tab";
+  tab.setAttribute("data-sec", sec.id);
+  tab.innerHTML = `${sec.emoji} ${sec.title.split("—")[0].trim()}`;
+  tabbar.appendChild(tab);
+
+  const panel = document.createElement("section");
+  panel.className = "panel";
+  panel.id = "panel-" + sec.id;
+  panel.style = `--accent:var(--b${sec.id}); --accent-bg:var(--b${sec.id}-bg); --accent-dark:var(--b${sec.id}-dark);`;
+  panel.innerHTML = `
+    <div class="mascot-wrap" id="mascot-${sec.id}"></div>
+    <div class="panel-head">
+      <div>
+        <h2>${sec.emoji} ${sec.title}</h2>
+        <p>${sec.sub}</p>
+      </div>
+      <span class="badge-pill">${sec.data.length} câu</span>
+    </div>
+    ${sec.wordBank ? `<div class="wordbank">${sec.wordBank.map(w=>`<span class="word-chip">${w}</span>`).join("")}</div>` : ""}
+    <div class="progress-row">
+      <div class="progress-pill" id="progress-${sec.id}">Câu 1/${sec.data.length}</div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill-${sec.id}" style="width:${100/sec.data.length}%"></div></div>
+    </div>
+    <div class="qcard">
+      <div class="qtext" id="qtext-${sec.id}"></div>
+      ${sec.type === "mcq" ? `<div class="options-grid" id="options-${sec.id}"></div>` : ""}
+    </div>
+    <div class="reveal-box" id="reveal-${sec.id}">
+      <p class="reveal-answer" id="revealAnswer-${sec.id}"></p>
+      <p class="reveal-explain" id="revealExplain-${sec.id}"></p>
+    </div>
+    <div class="notes-wrap">
+      <div class="notes-label">📝 Ghi chú của cô</div>
+      <textarea class="notes-box" placeholder="Viết ghi chú / giải thích thêm cho học sinh ở đây..."></textarea>
+    </div>
+    <div class="controls">
+      <button class="ctrl-btn ghost" data-nav="prev" data-sec="${sec.id}">◀ Câu trước</button>
+      <button class="ctrl-btn shuffle" data-nav="shuffle" data-sec="${sec.id}">🔀 Tráo câu</button>
+      <button class="ctrl-btn primary" data-nav="reveal" data-sec="${sec.id}">👁 Xem đáp án</button>
+      <button class="ctrl-btn ghost" data-nav="next" data-sec="${sec.id}">Câu tiếp theo ▶</button>
+    </div>
+  `;
+  panelsContainer.appendChild(panel);
+});
+
+/* =========================================================
+   MASCOT SVG
+========================================================= */
+function mascotSVG(color){
+  return `<svg viewBox="0 0 100 100">
+    <ellipse cx="50" cy="58" rx="38" ry="34" fill="${color}"/>
+    <circle cx="27" cy="30" r="9" fill="${color}"/>
+    <circle cx="73" cy="30" r="9" fill="${color}"/>
+    <g class="face">
+      <circle class="eye eyeL" cx="37" cy="54" r="4.5" fill="#3D3557"/>
+      <circle class="eye eyeR" cx="63" cy="54" r="4.5" fill="#3D3557"/>
+      <path class="mouth" d="M 38 68 Q 50 76 62 68" stroke="#3D3557" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <ellipse cx="27" cy="66" rx="6" ry="4" fill="#ffffff" opacity=".55"/>
+  </svg>`;
+}
+const secColors = {1:"#F6A6C6",2:"#F17FAE",3:"#F4779E",4:"#E274C0",5:"#EF5DA6",6:"#C68FE6",7:"#8FA6E6",8:"#5FC0B8"};
+sections.forEach(sec=>{
+  document.getElementById("mascot-"+sec.id).innerHTML = mascotSVG(secColors[sec.id]);
+});
+
+function setMascotMood(sec, mood){
+  const wrap = document.getElementById("mascot-"+sec);
+  const eyeL = wrap.querySelector(".eyeL");
+  const eyeR = wrap.querySelector(".eyeR");
+  const mouth = wrap.querySelector(".mouth");
+  wrap.classList.remove("bounce","shake");
+  void wrap.offsetWidth;
+  if(mood === "happy"){
+    mouth.setAttribute("d","M 36 66 Q 50 84 64 66");
+    eyeL.setAttribute("r","4.5"); eyeR.setAttribute("r","4.5");
+    wrap.classList.add("bounce");
+    spawnSpark(wrap, "✨");
+  } else if(mood === "oops"){
+    mouth.setAttribute("d","M 40 72 Q 50 64 60 72");
+    wrap.classList.add("shake");
+  } else if(mood === "think"){
+    mouth.setAttribute("d","M 40 70 Q 50 72 60 70");
+    wrap.classList.remove("shake");
+  } else {
+    mouth.setAttribute("d","M 38 68 Q 50 76 62 68");
+  }
+}
+function spawnSpark(wrap, emoji){
+  const s = document.createElement("div");
+  s.className = "spark show";
+  s.textContent = emoji;
+  s.style.left = "8px";
+  s.style.top = "-6px";
+  wrap.appendChild(s);
+  setTimeout(()=> s.remove(), 950);
+}
+
+/* =========================================================
+   GENERIC MCQ / FREE-RESPONSE ENGINE
+========================================================= */
+const store = {};
+sections.forEach(sec=>{ store[sec.id] = {data: sec.data, type: sec.type}; });
+
+const state = {};
+Object.keys(store).forEach(sec=>{
+  const n = store[sec].data.length;
+  state[sec] = { order: [...Array(n).keys()], pos: 0, revealed:false, selected:null };
+});
+
+function currentItem(sec){
+  const st = state[sec];
+  const idx = st.order[st.pos];
+  return store[sec].data[idx];
+}
+
+function renderQuestion(sec){
+  const st = state[sec];
+  const item = currentItem(sec);
+  const type = store[sec].type;
+  st.revealed = false;
+  st.selected = null;
+
+  document.getElementById("progress-"+sec).textContent = `Câu ${st.pos+1}/${st.order.length}`;
+  document.getElementById("progressFill-"+sec).style.width = ((st.pos+1)/st.order.length*100)+"%";
+
+  const qtextEl = document.getElementById("qtext-"+sec);
+  qtextEl.innerHTML = item.q.replace(/___/g, '<span class="blank">&nbsp;</span>');
+
+  const revealBox = document.getElementById("reveal-"+sec);
+  revealBox.classList.remove("show");
+  setMascotMood(sec, "neutral");
+
+  if(type === "mcq"){
+    const optsEl = document.getElementById("options-"+sec);
+    optsEl.innerHTML = "";
+    const letters = ["A","B","C","D","E"];
+    item.opts.forEach((optText, i)=>{
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${optText}</span>`;
+      btn.addEventListener("click", ()=> selectOption(sec, i));
+      optsEl.appendChild(btn);
+    });
+  }
+}
+
+function selectOption(sec, i){
+  const st = state[sec];
+  if(st.revealed) return;
+  const item = currentItem(sec);
+  st.selected = i;
+  st.revealed = true;
+  const optsEl = document.getElementById("options-"+sec);
+  const btns = optsEl.querySelectorAll(".opt-btn");
+  btns.forEach((b, idx)=>{
+    b.classList.add("disabled");
+    if(idx === item.ans) b.classList.add("correct");
+    else if(idx === i) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  setMascotMood(sec, i === item.ans ? "happy" : "oops");
+  showReveal(sec);
+}
+
+function showReveal(sec){
+  const st = state[sec];
+  const item = currentItem(sec);
+  st.revealed = true;
+  const type = store[sec].type;
+  const answerText = type === "mcq" ? item.opts[item.ans] : item.ans;
+  document.getElementById("revealAnswer-"+sec).innerHTML = "✅ Đáp án: " + answerText;
+  document.getElementById("revealExplain-"+sec).innerHTML = item.ex;
+  document.getElementById("reveal-"+sec).classList.add("show");
+
+  if(type === "mcq"){
+    const optsEl = document.getElementById("options-"+sec);
+    const btns = optsEl.querySelectorAll(".opt-btn");
+    btns.forEach((b, idx)=>{
+      b.classList.add("disabled");
+      if(idx === item.ans) b.classList.add("correct");
+      else b.classList.add("dim");
+    });
+    if(state[sec].selected === null) setMascotMood(sec, "think");
+  } else {
+    setMascotMood(sec, "happy");
+  }
+}
+
+function shuffleArray(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+panelsContainer.addEventListener("click", (e)=>{
+  const btn = e.target.closest("[data-nav]");
+  if(!btn) return;
+  const sec = btn.getAttribute("data-sec");
+  const nav = btn.getAttribute("data-nav");
+  const st = state[sec];
+  if(nav === "next"){
+    st.pos = (st.pos + 1) % st.order.length;
+    renderQuestion(sec);
+  } else if(nav === "prev"){
+    st.pos = (st.pos - 1 + st.order.length) % st.order.length;
+    renderQuestion(sec);
+  } else if(nav === "shuffle"){
+    st.order = shuffleArray(st.order);
+    st.pos = 0;
+    renderQuestion(sec);
+  } else if(nav === "reveal"){
+    showReveal(sec);
+  }
+});
+
+sections.forEach(sec=> renderQuestion(sec.id));
+
+/* =========================================================
+   TABS
+========================================================= */
+const tabs = document.querySelectorAll(".tab");
+const panels = document.querySelectorAll(".panel");
+function activateSection(sec){
+  tabs.forEach(t=> t.classList.toggle("active", t.getAttribute("data-sec") === sec));
+  panels.forEach(p=> p.classList.toggle("active", p.id === "panel-"+sec));
+}
+tabs.forEach(t=>{
+  t.addEventListener("click", ()=> activateSection(t.getAttribute("data-sec")));
+});
+activateSection("1");
+</script>
+</body>
+</html>
