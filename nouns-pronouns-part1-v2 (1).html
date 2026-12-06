@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LIME | Nouns & Pronouns · Part 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--co:#FF8C74;--cod:#E8664A;--mi:#6FCFB0;--mid:#3FA789;--la:#B39DE0;--lad:#8F6FD1;--ink:#3A3153;--so:#6B6280;--sh:0 6px 18px rgba(58,49,83,.10)}
+html{font-size:clamp(17px,2.1vw,40px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',sans-serif;line-height:1.2;background:radial-gradient(circle at 10% 10%,#FFF3E6,#FFF8F0 45%,#F3EEFF);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h2{font-family:'Baloo 2',cursive;line-height:1.1}
+.top{display:flex;align-items:center;gap:1rem;padding:.2rem 1.2rem;background:#fff;border-bottom:4px solid var(--co)}
+.logo{font-family:'Baloo 2';font-weight:800;font-size:1.3rem;color:var(--cod)}
+.ttl{font-family:'Baloo 2';font-size:1.1rem;font-weight:700;flex:1}
+.score{font-family:'Baloo 2';font-weight:800;font-size:1rem;background:#FFF3C4;border-radius:.8rem;padding:0 .8rem}
+.tabs{display:flex;gap:.3rem;padding:.35rem 1.2rem 0;flex-wrap:wrap}
+.tab{font-family:'Baloo 2';font-size:.9rem;font-weight:700;padding:.2rem .8rem;border:none;border-radius:.9rem .9rem 0 0;background:#EDE7FA;color:var(--so);cursor:pointer}
+.tab.on{background:#fff;color:var(--cod);box-shadow:var(--sh)}
+.main{flex:1;background:#fff;margin:0 .6rem .6rem;border-radius:0 0 1.2rem 1.2rem;box-shadow:0 14px 34px rgba(58,49,83,.16);display:flex;flex-direction:column}
+.dots{display:flex;justify-content:center;gap:.35rem;padding:.4rem 1rem 0;flex-wrap:wrap}
+.dot{width:.7rem;height:.7rem;border-radius:50%;background:#EDE7FA;border:2px solid #d9cff2;cursor:pointer}
+.dot.on{background:var(--co);border-color:var(--cod);transform:scale(1.3)}
+.view{flex:1;padding:.5rem 1.6rem}
+.slide{display:flex;flex-direction:column;gap:.55rem}
+.slide.an{animation:fi .35s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eb{font-family:'Baloo 2';font-weight:700;font-size:1.1rem;color:var(--mid);letter-spacing:1px;text-transform:uppercase}
+.big{font-size:1.9rem;margin:0}
+.tt{min-height:60vh;align-items:center;justify-content:center;text-align:center}
+.tt .n{font-size:4rem}.tt h2{font-size:3.6rem;margin:.1rem 0;color:var(--cod)}.tt p{font-size:1.7rem;font-weight:800;color:var(--so);margin:0}
+.box{background:linear-gradient(135deg,#FFE7DA,#FFF3EC);border:3px solid var(--co);border-radius:1.1rem;padding:.6rem 1rem;font-size:1.55rem;font-weight:700;line-height:1.3}
+.box ul{margin:.2rem 0;padding-left:1.4rem}.box li{margin-bottom:.2rem}
+.nt{display:block;margin-top:.3rem;padding-top:.3rem;border-top:2px dashed var(--co);font-size:1.1rem;font-style:italic;color:var(--so);font-weight:600}
+.r,.g,.p{font-weight:800;padding:0 .25em;border-radius:.35em}
+.r{color:#D4432A;background:#FFE0D6}.g{color:#237A60;background:#D9F4EA}.p{color:#6B45C0;background:#EAE0FA}
+small{display:block;font-size:.72em;font-weight:700;color:var(--so);line-height:1.15}
+.pr{font-size:2.2rem;font-weight:800;text-align:center;line-height:1.2}
+.hp{display:table;margin:0 auto;background:#FFE08A;color:#7a4b00;border-radius:1rem;padding:0 1.1rem;font-size:1.5rem;font-weight:800}
+.hint{text-align:center;font-style:italic;color:var(--so);font-size:1.2rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.opt{background:#F7F4FF;border:3px solid #d9cff2;border-radius:1rem;padding:.4rem .8rem;cursor:pointer;box-shadow:var(--sh);font-family:'Baloo 2';font-weight:800;font-size:2.1rem;line-height:1.1;color:var(--lad);display:flex;gap:.6rem;align-items:center}
+.opt b{background:var(--la);color:#fff;border-radius:50%;min-width:2.4rem;height:2.4rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.opt:hover{background:#EDE7FA}
+.opt.c{background:#EAF7F1;border-color:var(--mi);color:var(--mid)}.opt.c::after{content:" ✅"}
+.opt.w{background:#FFF0EC;border-color:var(--co);color:var(--cod)}.opt.w::after{content:" ❌"}
+.opt.d{opacity:.55;cursor:default}.opt.c.d,.opt.w.d{opacity:1}
+.ex{display:none;margin:0 auto;text-align:left;font-size:1.6rem;font-weight:700;line-height:1.28;background:#FFF8E1;border-radius:1rem;padding:.45rem 1rem;width:100%}
+.ex.show{display:block}
+.fi{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.fi input{font:800 2.1rem 'Baloo 2';width:80%;text-align:center;border:3px solid var(--la);border-radius:1rem;padding:.3rem;outline:none}
+.fi input.good{background:#EAF7F1;border-color:var(--mi)}.fi input.bad{background:#FFF0EC;border-color:var(--co)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:.4rem 1.6rem .7rem}
+.btn{font-family:'Baloo 2';font-weight:700;font-size:1.25rem;padding:.35rem 1.4rem;border-radius:1rem;border:none;cursor:pointer;box-shadow:var(--sh)}
+.btn:active{transform:scale(.96)}.btn:disabled{opacity:.5}
+.mint{background:var(--mi);color:#fff}.ghost{background:#EDE7FA;color:var(--ink)}.cor{background:var(--co);color:#fff}.lav{background:var(--la);color:#fff}
+.info{font-family:'Baloo 2';font-weight:700;color:var(--so);font-size:1.1rem}
+.fin{text-align:center;font-family:'Baloo 2';font-size:3rem;font-weight:800;color:var(--cod);margin-top:2rem}
+.stp>div{animation:fi .35s;margin-bottom:.5rem}
+.stp .box{font-size:1.5rem}
+.cen{text-align:center}
+.c2{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:.6rem}
+.c2>div{border-radius:1.1rem;padding:.5rem .8rem;font-size:1.5rem;font-weight:700;line-height:1.25}
+.cl{background:#EAF7F1;border:3px solid var(--mi)}.cr{background:#FFF0EC;border:3px solid var(--co)}.cp{background:#F3EEFF;border:3px solid var(--la)}
+.ch{font-family:'Baloo 2';font-weight:800;font-size:1.7rem;text-align:center;line-height:1.1}
+.rw{background:#fff;border-radius:.9rem;padding:.35rem .7rem;box-shadow:0 2px 8px rgba(0,0,0,.08);text-align:center}
+.pcs{margin-bottom:.45rem}.pcs:last-child{margin-bottom:0}
+.hid{visibility:hidden}
+.fcard{perspective:900px;height:clamp(9.5rem,calc((100vh - 15rem)/3),16rem);cursor:pointer}
+.stage{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+#gst{width:94%;min-height:5rem;background:#FFF8E1;border:3px dashed var(--co);border-radius:1.1rem;padding:.4rem 1rem;font-size:1.9rem;font-weight:800;text-align:center;font-family:'Baloo 2';line-height:1.15;display:flex;flex-direction:column;justify-content:center}
+#gst.em{color:#b5acc9;font-size:1.4rem;font-family:'Nunito'}
+#gst small{font-family:'Nunito';font-size:.65em}
+.bins{display:grid;gap:.6rem}
+.bin{border:3px solid var(--la);background:#F7F4FF;border-radius:1.1rem;padding:.4rem .6rem;min-height:7rem;transition:transform .3s}
+.bin.pulse{transform:scale(1.04)}
+.bin:nth-child(2){background:#EAF7F1;border-color:var(--mi)}
+.bl{font-family:'Baloo 2';font-weight:800;font-size:1.6rem;text-align:center;line-height:1.1;margin-bottom:.3rem}
+.chip{background:#fff;border-radius:.8rem;padding:.25rem .6rem;margin:.25rem 0;font-weight:800;font-size:1.3rem;box-shadow:0 2px 6px rgba(0,0,0,.1);text-align:center;line-height:1.15}
+.chip.nw{animation:fi .4s}
+.fc{position:fixed;z-index:99;background:#fff;border-radius:1rem;padding:.5rem .8rem;font-weight:800;font-size:1.2rem;box-shadow:0 14px 28px rgba(0,0,0,.28);pointer-events:none;text-align:center}
+.pc{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.2rem}
+.gans{display:none;text-align:center;font-size:2.1rem;font-weight:800}
+.gans.show{display:block}
+.gans .tg{display:inline-block;background:#EAF7F1;border:3px solid var(--mi);border-radius:1rem;padding:0 1.2rem;font-family:'Baloo 2';font-size:2.6rem;color:var(--mid)}
+.wcols{display:grid;gap:.6rem}
+.wc{border:3px solid var(--la);background:#F7F4FF;border-radius:1.1rem;padding:.4rem .7rem;min-height:5rem}
+.wc.w0{background:#F3EEFF;border-color:var(--la)}.wc.w1{background:#FFF0EC;border-color:var(--co)}.wc.w2{background:#EAF7F1;border-color:var(--mi)}
+.wch{font-family:'Baloo 2';font-weight:800;font-size:1.7rem;text-align:center;line-height:1.1}
+.wdef{font-size:1.3rem;font-weight:700;color:var(--so);line-height:1.2;text-align:center;margin-top:.3rem;animation:fi .4s}
+.pool{text-align:center;margin:.3rem 0;animation:fi .4s}
+.wchip{display:inline-block;background:#fff;border:2px solid var(--la);border-radius:.8rem;padding:0 .7rem;margin:.2rem;font-weight:800;font-size:1.7rem;line-height:1.3;animation:fi .4s}
+.wchip.both{background:#FFE08A;border-color:#E8A700;color:#7a4b00}
+.wwords{text-align:center}
+.wbg{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.wbi{position:relative;background:#F7F4FF;border:3px solid #d9cff2;border-radius:1rem;padding:.3rem .6rem .3rem 2.4rem;font-family:'Baloo 2';font-weight:800;font-size:1.9rem;line-height:1.1;display:flex;flex-direction:column;justify-content:center;min-height:3.2rem}
+.wbi .wn{position:absolute;left:.5rem;top:50%;transform:translateY(-50%);background:var(--la);color:#fff;border-radius:50%;width:1.7rem;height:1.7rem;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+.wbi.n{background:#FFF0EC;border-color:var(--co)}.wbi.p{background:#EAF7F1;border-color:var(--mi)}
+.wbi small{font-size:.55em;font-family:'Nunito';letter-spacing:1px}
+.wbi.n small{color:var(--cod)}.wbi.p small{color:var(--mid)}
+table.tb{width:100%;border-collapse:collapse;font-size:1.45rem;font-weight:700;line-height:1.15}
+table.tb th{background:#B39DE0;color:#fff;font-family:'Baloo 2';padding:.25rem .6rem;font-size:1.3rem}
+table.tb td{padding:.3rem .6rem;border-bottom:2px solid #EDE7FA}
+table.tb td.t0{font-family:'Baloo 2';font-weight:800;color:var(--cod);font-size:1.6rem}
+table.tb tr.hid{display:none}
+table.tb th small{color:#fff;opacity:.9}
+table.tb th.hu{background:#F4A99A}
+table.tb.ct td{text-align:center;font-size:1.1rem;vertical-align:middle}
+table.tb.ct th{font-size:1.2rem}
+table.tb.sm td{font-size:1.15rem}table.tb.sm td.t0{font-size:1.3rem}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;position:sticky;top:0;z-index:5;background:#fff;padding:.2rem 0}
+.hbtn{flex:none;padding-top:.5rem}
+.hbtn .btn{white-space:nowrap;font-size:1.2rem}
+.bl small{font-size:.6em;font-family:'Nunito';margin-top:.2rem}
+.mp{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.mroot{background:#B39DE0;color:#fff;font-family:'Baloo 2';font-weight:800;font-size:1.9rem;border-radius:1rem;padding:.1rem 1.4rem;text-align:center}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;width:100%}
+.mc{border:3px solid #E5DEF7;border-radius:1rem;padding:.4rem .7rem;background:#FAF9FF}
+.mh{font-family:'Baloo 2';font-weight:800;font-size:1.6rem;text-align:center;border-radius:.8rem;padding:0}
+.mh.a{background:#FFE0D6;color:#D4432A}.mh.b{background:#D9F4EA;color:#237A60}
+.mn{background:#fff;border:2px solid var(--la);border-radius:.7rem;padding:.1rem .7rem;margin:.25rem 0;font-weight:800;font-size:1.25rem;line-height:1.15;animation:fi .4s}
+.mp.hs .mn:not(.hl){opacity:.4}
+.mn.hl{background:#FFE08A;border-color:#E8A700;box-shadow:0 0 0 4px rgba(255,200,0,.35);font-size:1.4rem}
+@media(max-width:800px){.view{padding:.5rem .7rem}.nav{padding:.4rem .7rem .8rem}.opts,.c2,.wbg{grid-template-columns:1fr}.wcols{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">● lime</div><div class="ttl">NOUNS &amp; PRONOUNS · Part 1: Nouns</div><div class="score" id="score"></div></div>
+<div class="tabs" id="tabs"></div>
+<div class="main">
+<div class="dots" id="dots"></div>
+<div class="view" id="view"></div>
+<div class="nav"><button class="btn ghost" onclick="go(-1)">◀ Quay lại</button><span class="info" id="info"></span><button class="btn mint" onclick="go(1)">Tiếp theo ▶</button></div>
+</div>
+<script>
+const R=t=>`<b class="r">${t}</b>`,G=t=>`<b class="g">${t}</b>`,P=t=>`<b class="p">${t}</b>`;
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const C=(q,o,x,h)=>({t:'choice',q,o,x,h}),F=(q,a,x,h)=>({t:'fill',q,a:[].concat(a),x,h}),Gs=(q,a,x)=>({t:'guess',q,a,x});
+/* article multiple choice: options fixed in the same order so students remember all 4 choices */
+const ART=['a','an','the','Ø (no article)'];
+const A=(q,ans,x,h)=>({t:'choice',q,o:ART,c:ans,x,h,fx:1});
+function prac(lbl,items,shuf=true){const a=(shuf?sh(items):items.slice()).map(s=>{s=Object.assign({},s);if(s.t=='choice'&&!s.fx){const m=sh(s.o.map((o,j)=>[o,j==0]));s.o=m.map(z=>z[0]);s.c=m.findIndex(z=>z[1])}return s});return [{t:'prac',e:lbl,items:a}]}
+const title=(n,t,s)=>({t:'title',n,title:t,sub:s});
+const MAP=(lv,hl)=>{const H=(hl||'').split(' ');const n=(k,t)=>`<div class="mn ${H.includes(k)?'hl':''}">${t}</div>`;
+ return `<div class="mp ${hl?'hs':''}"><div class="mroot">NOUNS &amp; PRONOUNS</div><div class="mcols"><div class="mc"><div class="mh a">① NOUNS · Danh từ</div>`+(lv>=2?n('count','Countable · đếm được')+n('uncount','Uncountable · không đếm được')+n('quant','Quantifiers: some · any · many · much · few · little…')+n('art','Articles: a / an · the · Ø')+n('poss','Sở hữu cách: \'s · of'):'')+`</div><div class="mc"><div class="mh b">② PRONOUNS · Đại từ</div>`+(lv>=3?n('p1','Subject (I, he…) · Object (me, him…)')+n('p2','Possessive: my / mine · own')+n('p3','Reflexive (myself…) · each other')+n('p4','Indefinite: someone, anywhere…')+n('p5','There / It')+n('p6','All · each · both · either · none'):'')+`</div></div></div>`};
+const MP=(hl)=>({t:'map',e:'📍 Bản đồ — chúng ta đang ở đây',hl,lv:3});
+/* two-column example card for "đổi nghĩa" theory */
+const PX=(w,a1,m1,w2,a2,m2)=>`<div class="c2"><div class="cl"><div class="ch">${w} · KHÔNG ĐẾM ĐƯỢC</div><div class="rw">${a1}<small>${m1}</small></div></div><div class="cr"><div class="ch">${w2} · ĐẾM ĐƯỢC</div><div class="rw">${a2}<small>${m2}</small></div></div></div>`;
+const T=[
+/* ===== 0. BẢN ĐỒ ===== */
+{label:"📍 Bản đồ",s:[
+ title("📍","NOUNS & PRONOUNS","Bản đồ tổng quát"),
+ {t:"game",e:"So sánh",title:"Noun ⇄ Pronoun",intro:1,cols:2,btn:"▶ Hiện 2 cột NOUN · PRONOUN",
+  bins:[{k:"n",l:"NOUN · Danh từ"},{k:"p",l:"PRONOUN · Đại từ"}],
+  cards:[
+   [`Gọi tên ${R("người, vật, nơi chốn, ý niệm")}<small>teacher · Hanoi · advice</small>`,"n"],
+   [`${R("Thay thế")} cho danh từ để khỏi lặp<small>she · them · mine · myself · someone</small>`,"p"],
+   [`Đi với ${R("mạo từ, tính từ, số lượng")}<small>a nice teacher · some advice</small>`,"n"],
+   [`${R("Không")} đi với a / the / tính từ<small>Mai loves Mai's dog → Mai loves her dog</small>`,"p"]]},
+ {t:"map",e:"Bản đồ tổng quát",title:"Bấm để mở từng nhánh",prog:1,lv:1},
+ {t:"wb",e:"Kiểm tra đầu vào · Viết bảng con",title:"Noun hay Pronoun?",
+  items:[["she","p"],["advice","n"],["myself","p"],["furniture","n"],["Hanoi","n"],["nobody","p"],["theirs","p"],["happiness","n"],["them","p"],["news","n"],["teacher","n"],["everything","p"],["honesty","n"],["each other","p"]]}
+]},
+/* ===== 1. COUNTABLE ===== */
+{label:"① Countable",s:[
+ title("①","COUNTABLE & UNCOUNTABLE","Danh từ đếm được và không đếm được"),
+ MP('count uncount'),
+ {t:"wlist",e:"Hoạt động: chép 2 cột vào vở",title:"Mỗi từ thuộc nhóm nào?",
+  cols:[{h:"COUNTABLE NOUNS",n:"Countable",def:"<b>Đếm được</b>: có số ít / số nhiều (a book · books). Dùng a / an, many, few. Động từ chia theo số."},{h:"UNCOUNTABLE NOUNS",n:"Uncountable",def:"<b>Không đếm được</b>: không có số nhiều, không a / an, động từ số ít. 6 nhóm: trừu tượng (happiness) · chất liệu (gold) · chất lỏng/khí (milk, air) · tập hợp (jewellery) · thời tiết (snow) · hoạt động (swimming)"}],
+  words:[{w:"apple",c:[0]},{w:"advice",c:[1]},{w:"student",c:[0]},{w:"furniture",c:[1]},{w:"information",c:[1]},{w:"bottle",c:[0]},{w:"money",c:[1]},{w:"news",c:[1]},{w:"traveller",c:[0]},{w:"luggage",c:[1]},{w:"homework",c:[1]},{w:"suggestion",c:[0]},{w:"rice",c:[1]},{w:"weather",c:[1]},{w:"idea",c:[0]},{w:"paper",c:[0,1]}]},
+ {t:"steps",e:"Lý thuyết · Danh từ đổi nghĩa",title:"Một từ, hai nghĩa, hai nhóm",items:[
+  `<div class="box">Nhiều danh từ <b>đổi nghĩa ⇒ đổi nhóm</b>.<br>${G("Nghĩa chung / chất liệu / trừu tượng")} ⇒ không đếm được (some, much, không a/an)<br>${R("Nghĩa cụ thể: một vật / một trường hợp")} ⇒ đếm được (a/an, số nhiều)</div>`,
+  PX("paper","I need <b>some paper</b> to wrap this present.","paper = giấy (chất liệu)","a paper","He's reading <b>a paper</b> on the train.","a paper = tờ báo, bài luận · papers = giấy tờ"),
+  PX("hair","My dog leaves <b>some hair</b> on the sofa.","hair = tóc / lông (nói chung)","a hair","I found <b>a hair</b> in my soup!","a hair = một sợi tóc"),
+  PX("chicken","We're having <b>some chicken</b> with rice.","chicken = thịt gà","a chicken","There's <b>a chicken</b> running in our garden!","a chicken = con gà"),
+  PX("experience","He has <b>some experience</b> in teaching.","experience = kinh nghiệm","an experience","Studying abroad was <b>an experience</b> I'll never forget.","an experience = một trải nghiệm"),
+  `<div class="box">💡 <b>Mẹo:</b> trước khi chọn a / some, hãy tự hỏi: <b>trong câu này từ đó mang nghĩa gì?</b></div>`]},
+ ...prac("Thực hành · a hay some?",[
+  C("He's reading ___ on the train.",["a paper","some paper"],"<b>paper</b> = tờ báo ⇒ đếm được ⇒ <b>a paper</b>.<br>(paper = giấy ⇒ không đếm được ⇒ some paper)","Chọn A hoặc B"),
+  C("I need ___ to wrap this present.",["some paper","a paper"],"Gói quà cần <b>giấy</b> (chất liệu) ⇒ không đếm được ⇒ <b>some paper</b>.<br>(a paper = tờ báo, bài luận)","Chọn A hoặc B"),
+  C("I found ___ in my soup!",["a hair","some hair"],"Tìm thấy trong súp ⇒ <b>một sợi</b> tóc ⇒ đếm được ⇒ <b>a hair</b>.<br>(hair = tóc nói chung ⇒ không đếm được)","Chọn A hoặc B"),
+  C("My dog leaves ___ all over the sofa.",["some hair","a hair"],"Lông rụng khắp ghế ⇒ <b>lông nói chung</b> ⇒ không đếm được ⇒ <b>some hair</b>.<br>(a hair = chỉ một sợi)","Chọn A hoặc B"),
+  C("Could I have ___ of water, please?",["a glass","some glass"],"<b>a glass of water</b> = một ly nước ⇒ glass = cái ly ⇒ đếm được.<br>(glass = thủy tinh ⇒ không đếm được)","Chọn A hoặc B"),
+  C("Be careful! There's broken ___ on the floor.",["some glass","a glass"],"Mảnh vỡ = <b>thủy tinh</b> (chất liệu) ⇒ không đếm được ⇒ <b>some glass</b>.<br>(a glass = cái ly)","Chọn A hoặc B"),
+  C("We're having ___ with rice for dinner.",["some chicken","a chicken"],"Món ăn ⇒ <b>thịt gà</b> ⇒ không đếm được ⇒ <b>some chicken</b>.<br>(a chicken = nguyên một con gà)","Chọn A hoặc B"),
+  C("Look! There's ___ running in our garden!",["a chicken","some chicken"],"Đang chạy ⇒ <b>con gà</b> còn sống ⇒ đếm được ⇒ <b>a chicken</b>.<br>(chicken = thịt ⇒ không đếm được)","Chọn A hoặc B"),
+  C("Studying abroad was ___ I'll never forget.",["an experience","some experience"],"<b>Một trải nghiệm</b> cụ thể ⇒ đếm được ⇒ <b>an experience</b>.<br>(experience = kinh nghiệm ⇒ không đếm được)","Chọn A hoặc B"),
+  C("He has ___ in teaching.",["some experience","an experience"],"Có <b>kinh nghiệm</b> làm nghề ⇒ không đếm được ⇒ <b>some experience</b>.<br>(an experience = một trải nghiệm)","Chọn A hoặc B"),
+  C("There's ___ for one more person on the bus.",["some room","a room"],"room = <b>chỗ trống</b> ⇒ không đếm được ⇒ <b>some room</b>.<br>(a room = căn phòng)","Chọn A hoặc B"),
+  C("We booked ___ at a small hotel.",["a room","some room"],"Đặt khách sạn ⇒ <b>căn phòng</b> ⇒ đếm được ⇒ <b>a room</b>.<br>(room = chỗ trống ⇒ không đếm được)","Chọn A hoặc B"),
+  C("Please turn on ___. I can't see.",["a light","some light"],"Bật lên ⇒ <b>cái đèn</b> ⇒ đếm được ⇒ <b>a light</b>.<br>(light = ánh sáng ⇒ không đếm được)","Chọn A hoặc B"),
+  C("Open the curtains and let in ___.",["some light","a light"],"Mở rèm để đón vào <b>ánh sáng</b> ⇒ không đếm được ⇒ <b>some light</b>.<br>(a light = cái đèn)","Chọn A hoặc B")]),
+ {t:"tbl",e:"Danh từ đổi nghĩa (1/5) · Vật liệu → vật cụ thể",title:"Bảng tổng hợp",h:["Danh từ","Không đếm được","Đếm được"],rows:[["paper","giấy","a paper = tờ báo, bài luận · papers = giấy tờ"],["glass","thủy tinh","a glass = cái ly · glasses = kính"],["iron","sắt","an iron = bàn ủi"],["hair","tóc (nói chung)","a hair = một sợi tóc"],["wood","gỗ","a wood = khu rừng nhỏ · woods"],["stone","đá (chất liệu)","a stone = hòn đá"]]},
+ {t:"tbl",e:"Danh từ đổi nghĩa (2/5) · Đồ ăn thức uống",title:"Bảng tổng hợp",h:["Danh từ","Không đếm được","Đếm được"],rows:[["chicken","thịt gà","a chicken = con gà"],["fish","cá (món ăn)","a fish = con cá"],["cheese","phô mai","cheeses = các loại phô mai"],["coffee / tea","thức uống","a coffee = một tách cà phê"],["cake","bánh (nói chung)","a cake = một cái bánh"],["fruit","quả (nói chung)","fruits = các loại quả"],["wine","rượu","wines = các loại rượu"],["water","nước","waters = vùng biển"]]},
+ {t:"tbl",e:"Danh từ đổi nghĩa (3/5) · Trừu tượng → cụ thể (1)",title:"Bảng tổng hợp",h:["Danh từ","Không đếm được","Đếm được"],rows:[["experience","kinh nghiệm","an experience = một trải nghiệm"],["time","thời gian","three times = ba lần · times = thời kỳ"],["room","chỗ, không gian","a room = căn phòng"],["space","khoảng không","a space = một chỗ trống"],["light","ánh sáng","a light = cái đèn"],["noise","tiếng ồn","a noise = một tiếng động"]]},
+ {t:"tbl",e:"Danh từ đổi nghĩa (4/5) · Trừu tượng → cụ thể (2)",title:"Bảng tổng hợp",h:["Danh từ","Không đếm được","Đếm được"],rows:[["sight","thị lực","a sight = cảnh tượng · sights = danh lam"],["business","việc kinh doanh","a business = một công ty"],["art","nghệ thuật","the arts = các môn nghệ thuật"],["youth","tuổi trẻ","a youth = một thanh niên"],["chance","cơ hội nói chung","a chance = một cơ hội"],["pleasure","sự vui thích","a pleasure = một niềm vui"]]},
+ {t:"tbl",e:"Danh từ đổi nghĩa (5/5) · Dạng số nhiều đổi nghĩa",title:"Bảng tổng hợp",h:["Danh từ","Nghĩa gốc","Số nhiều đổi nghĩa"],rows:[["work","công việc (không đếm được)","works = tác phẩm, nhà máy"],["damage","thiệt hại","damages = tiền bồi thường"],["custom","phong tục (a custom)","customs = hải quan"],["good","(tính từ)","goods = hàng hóa"],["authority","quyền lực","the authorities = nhà chức trách"],["people","người ta","a people = dân tộc (peoples)"],["power","sức mạnh","powers = quyền hạn"]]},
+ {t:"tbl",step:1,cls:"ct",e:"Cấu trúc ngữ pháp · Cùng xây dựng bài",title:"Danh từ + từ đi kèm + động từ",
+  head:`<tr><th colspan="2">Danh từ ĐẾM ĐƯỢC</th><th rowspan="2" class="hu">Danh từ KHÔNG ĐẾM ĐƯỢC<small>advice · furniture · news</small></th></tr><tr><th>Số ít<small>book</small></th><th>Số nhiều<small>books</small></th></tr>`,
+  rows:[
+  [`a / an + N<small>a book</small>`,`N + s / es<small>books</small>`,`🚫 a / an · 🚫 -s<small>advice</small>`],
+  [`—`,`(+) some + N<b>s</b><br>(−) (?) any + N<b>s</b>`,`(+) some + N<br>(−) (?) any + N`],
+  [`one · each · this + N`,`many + N<b>s</b><small>a few · several · these</small>`,`much + N<small>a little · little</small>`],
+  [`V số ít<small>is · was · has · V-s</small>`,`V số nhiều<small>are · were · have · V</small>`,`V số ít<small>is · was · has · V-s</small>`],
+  [`A student <b>is</b> late.`,`Many students <b>are</b> late.`,`Some advice <b>is</b> useful.`]]},
+ {t:"tbl",step:1,cls:"sm",e:"Cấu trúc ngữ pháp · Trường hợp đặc biệt",title:"Những nhóm cần nhớ riêng",h:["Nhóm","Từ đi kèm","Động từ","Ví dụ"],rows:[
+  ["Dùng chung nhiều nhóm","the (cả 3 nhóm) · a lot of · plenty of · enough (số nhiều & KĐĐ)","theo danh từ chính","The advice <b>is</b> useful. · A lot of students <b>are</b> late."],
+  ["Đếm bằng đơn vị<small>a piece of …</small>","a piece of · a bottle of · two cups of","theo đơn vị<small>a piece → is · two pieces → are</small>","Two pieces of advice <b>are</b> enough."],
+  ["Số nhiều bất quy tắc","police · people · trousers · scissors · glasses","V số nhiều","The police <b>are</b> here."],
+  ["Có -s nhưng số ít","news · mathematics · physics · economics · the United States","V số ít","The news <b>is</b> good."]]},
+ {t:"prac",e:"🎯 Đoán: số ít hay số nhiều?",items:[
+  Gs("The police ___ looking for the thief. (be)","are","police luôn số nhiều ⇒ are."),
+  Gs("Mathematics ___ a lot of practice. (need)","needs","Tên môn học có -s vẫn số ít ⇒ needs."),
+  Gs("My trousers ___ a hole in them. (have)","have","trousers / scissors / glasses luôn số nhiều ⇒ have."),
+  Gs("A pair of trousers ___ on the bed. (lie)","lies","a pair (số ít) ⇒ lies. Trung tâm cụm là pair, không phải trousers."),
+  Gs("The people in this town ___ very friendly. (seem)","seem","people số nhiều ⇒ seem."),
+  Gs("Ten thousand dong ___ not enough for lunch. (be)","is","Số tiền xem như một lượng ⇒ is."),
+  Gs("Economics ___ at nine o'clock tomorrow. (start)","starts","Môn học có -s ⇒ số ít ⇒ starts."),
+  Gs("My savings ___ stolen last year. (be)","were","savings luôn số nhiều ⇒ were."),
+  Gs("The United States ___ many different climates. (have)","has","Tên nước ⇒ số ít ⇒ has."),
+  Gs("The news from Hue ___ everyone worried. (make)","makes","news có -s nhưng số ít ⇒ makes."),
+  Gs("The police ___ arrested two men. (have)","have","police số nhiều ⇒ have."),
+  Gs("The luggage ___ very heavy. (feel)","feels","luggage không đếm được ⇒ số ít ⇒ feels.")]},
+ ...prac("Luyện tập 1",[
+  C("He gave me ___ useful advice about the exam.",["some","an","many","a few"],"advice không đếm được ⇒ some.","Chọn từ đúng"),
+  C("I'd like to buy ___ for my new flat.",["a piece of furniture","a furniture","two furnitures","a few furniture"],"furniture không đếm được ⇒ dùng đơn vị: a piece of.","Chọn cụm đúng"),
+  C("What ___ weather we had on holiday!",["lovely","a lovely","the lovely","some lovely"],"weather không đếm được ⇒ không có a.","Chọn từ đúng"),
+  C("There were two ___ by Picasso in the gallery.",["works","work","a work","some work"],"Tác phẩm ⇒ works (đếm được).","Chọn từ đúng"),
+  C("I have ___ homework to finish tonight.",["a lot of","many","a","several"],"homework không đếm được ⇒ a lot of.","Chọn từ đúng"),
+  C("The traffic ___ terrible this morning.",["was","were","are","have been"],"traffic số ít ⇒ was.","Chọn động từ đúng"),
+  C("Is there ___ room for my luggage? — Yes, plenty.",["any","many","a few","one"],"room = chỗ (không đếm được), câu hỏi ⇒ any.","Chọn từ đúng"),
+  F("Studying abroad was ___ unforgettable experience. (a / an)",["an"],"unforgettable bắt đầu nguyên âm; experience = một trải nghiệm.","Điền a / an"),
+  C("Tom has lots of ___ in marketing.",["experience","experiences","an experience","the experiences"],"Kinh nghiệm ⇒ không đếm được.","Chọn từ đúng"),
+  F("I need two ___ of paper. (sheets / pieces)",["sheets","pieces"],"Đếm bằng đơn vị: two sheets of paper.","Điền 1 từ"),
+  C("Which sentence is correct?",["I bought some new equipment for the lab.","I bought a new equipment for the lab.","I bought some new equipments for the lab.","I bought many new equipment for the lab."],"equipment không đếm được.","Chọn câu đúng"),
+  C(`"What's the news?" — "___ good."`,["It's","They're","There're","Those are"],"news số ít ⇒ It's.","Chọn từ đúng"),
+  C("He didn't give me ___ about the project.",["any information","an information","many informations","some informations"],"Phủ định + uncountable ⇒ any information.","Chọn cụm đúng"),
+  C("Which noun CANNOT take -s?",["progress","suggestion","bottle","student"],"progress không đếm được.","Chọn đáp án đúng")])
+]},
+/* ===== 2. QUANTIFIERS ===== */
+{label:"② Quantifiers",s:[
+ title("②","QUANTIFIERS","Từ chỉ lượng đi kèm danh từ"),
+ MP('quant'),
+ {t:"wlist",e:"Hoạt động: chép 3 cột vào vở",title:"Từ chỉ lượng nào đi với danh từ nào?",
+  cols:[{h:"CHỈ ĐẾM ĐƯỢC",n:"Chỉ đếm được",def:"đi với danh từ số nhiều"},{h:"CHỈ KHÔNG ĐẾM ĐƯỢC",n:"Chỉ không đếm được",def:"đi với danh từ không đếm được"},{h:"CẢ HAI",n:"Cả hai",def:"dùng được với cả hai nhóm"}],
+  words:[{w:"many",c:[0]},{w:"much",c:[1]},{w:"few",c:[0]},{w:"little",c:[1]},{w:"a few",c:[0]},{w:"a little",c:[1]},{w:"several",c:[0]},{w:"fewer",c:[0]},{w:"less",c:[1]},{w:"a number of",c:[0]},{w:"plenty of",c:[2]},{w:"a lot of",c:[2]},{w:"some",c:[2]},{w:"any",c:[2]},{w:"enough",c:[2]}]},
+ {t:"cols",e:"Đối chiếu (1/3)",title:"few / a few ⇄ little / a little",
+  cs:[[`${R("few · little")}: ít, gần như không có`,`Few people came.<small>(trống trải, tiêu cực)</small>`,`There's little hope.<small>(little + không đếm được)</small>`,`Few + đếm được · little + không đếm được<small>có thể nghĩa: "không đủ"</small>`],
+      [`${G("a few · a little")}: một vài, đủ dùng`,`A few people came.<small>(cũng được, tích cực)</small>`,`I have a little money.<small>(a little + không đếm được)</small>`,`a few + đếm được · a little + không đếm được<small>nghĩa: "đủ để làm gì đó"</small>`]]},
+ {t:"cols",e:"Đối chiếu (2/3)",title:"much / many ⇄ a lot of / plenty of",
+  cs:[[`${R("much · many")}`,`Dùng chủ yếu ở <b>phủ định, nghi vấn</b><small>I haven't got much money. · How many?</small>`,`too much / too many / so much / as many as`],
+      [`${G("a lot of · plenty of")}`,`Dùng ở câu <b>khẳng định</b><small>I have a lot of work. · plenty of time</small>`,`a great deal of (KĐĐ) · a large number of (đếm được) · an amount of (KĐĐ)`]]},
+ {t:"cols",e:"Đối chiếu (3/3)",title:"fewer ⇄ less · a number of ⇄ the number of",
+  cs:[[`${R("fewer")} + đếm được<br>${G("less")} + không đếm được`,`fewer people · less money`,`⚠️ less than ten minutes / less than £5<small>(thời gian, tiền = một lượng)</small>`],
+      [`${R("A number of")} + số nhiều ⇒ V số nhiều`,`A number of students <b>are</b> late.`,`${G("The number of")} ⇒ V số ít`,`The number of students <b>has</b> risen.`]]},
+ ...prac("Luyện tập 2",[
+  C("There's ___ sugar left, so we can't bake the cake.",["little","a little","few","a few"],"sugar không đếm được ⇒ little / a little. Không đủ để làm bánh ⇒ nghĩa tiêu cực ⇒ <b>little</b>. (a little = vẫn đủ dùng; few / a few chỉ đi với đếm được.)","Chọn từ đúng"),
+  C("I've got ___ friends in Hue, so I'm never lonely there.",["a few","few","a little","little"],"friends đếm được. 'Never lonely' ⇒ có bạn ⇒ tích cực ⇒ <b>a few</b>. (few = gần như không có bạn, mâu thuẫn với 'never lonely'.)","Chọn từ đúng"),
+  C("___ students passed the test, so the teacher was disappointed.",["Few","A few","Little","A little"],"students đếm được. Giáo viên thất vọng ⇒ nghĩa tiêu cực ⇒ <b>Few</b>. (A few = vài em, giáo viên đã không thất vọng.)","Chọn từ đúng"),
+  C("Quite ___ tourists visit this village in summer; it's always crowded.",["a few","few","little","a little"],"<b>quite a few</b> = khá nhiều (cụm cố định, nghĩa tích cực). Không nói 'quite few'.","Chọn từ đúng"),
+  C("Very ___ tourists visit this village; most shops are closed.",["few","a few","little","a little"],"<b>very few</b> = rất ít, gần như không có. Sau very dùng few (không dùng 'very a few'). tourists đếm được ⇒ few, không phải little.","Chọn từ đúng"),
+  C("___ is known about the island's early history.",["Little","Few","A few","Many"],"history không đếm được ⇒ little / a little. Nghĩa 'gần như không ai biết' ⇒ <b>Little</b>. (Few / A few / Many chỉ đi với đếm được.)","Chọn từ đúng"),
+  C("I have ___ time, so I can't join you. Sorry!",["little","a little","a few","few"],"time không đếm được. Không thể tham gia ⇒ không đủ thời gian ⇒ <b>little</b>. (a little time = còn chút thời gian ⇒ đi được.)","Chọn câu hợp lý"),
+  C("We still have ___ time, so let's have a coffee.",["a little","little","a few","few"],"Còn thời gian để đi uống cà phê ⇒ đủ dùng ⇒ <b>a little</b>.","Chọn từ đúng"),
+  C("There are ___ people in the hall than I expected.",["fewer","less","little","fewest"],"people đếm được ⇒ <b>fewer</b>. (less + không đếm được: less money.)","Chọn từ đúng"),
+  C("It took me ___ than ten minutes to get there.",["less","fewer","few","a few"],"Dù minutes đếm được, <b>less than + khoảng thời gian / tiền / khoảng cách</b> vì coi là MỘT lượng. (cũng: less than £5.)","Chọn từ đúng"),
+  C("___ students are late for class today.",["A number of","The number of","A lot","Much"],"students số nhiều ⇒ <b>A number of</b> + số nhiều + V số nhiều. (The number of đi với V số ít; A lot phải là A lot of; Much không đi với số nhiều.)","Chọn cụm đúng"),
+  C("The number of students in my class ___ risen this year.",["has","have","are","were"],"<b>The number of</b> ⇒ chủ ngữ chính là 'number' (số ít) ⇒ has. Khác với 'A number of students are …'.","Chọn động từ đúng"),
+  C("I haven't got ___ money with me.",["much","many","a few","several"],"money không đếm được + phủ định ⇒ <b>much</b>. (many / a few / several chỉ đi với đếm được.)","Chọn từ đúng"),
+  C("We've got ___ time; the train doesn't leave until nine.",["plenty of","many","a few","few"],"time không đếm được; khẳng định ⇒ <b>plenty of</b> (dùng cho cả hai nhóm). Many / a few / few chỉ đi với đếm được.","Chọn từ đúng"),
+  C(`"Would you like ___ tea?" — "Yes, please."`,["some","any","many","few"],"Lời mời / lời đề nghị lịch sự dù là câu hỏi vẫn dùng <b>some</b> (kỳ vọng câu trả lời là Yes).","Chọn từ đúng"),
+  C("There's hardly ___ milk left.",["any","some","no","a little"],"<b>hardly</b> mang nghĩa phủ định ⇒ dùng <b>any</b>, giống 'there isn't any milk'. (Không dùng 'hardly no' vì thành phủ định kép.)","Chọn từ đúng"),
+  C("I have ___ doubt that she will win.",["no","any","none","not a"],"<b>no</b> + danh từ = not any. 'I have no doubt' = 'I don't have any doubt'. (none đứng một mình, không đi trước danh từ.)","Chọn từ đúng"),
+  C("How ___ luggage did you bring?",["much","many","few","a few"],"luggage không đếm được (dù có -age) ⇒ How <b>much</b>. Tương tự: furniture, equipment, information.","Chọn từ đúng"),
+  C("I made very ___ mistakes in the test, so I got a high mark.",["few","a few","little","a little"],"mistakes đếm được. 'Very few' = rất ít lỗi ⇒ điểm cao hợp lý ⇒ <b>few</b>.","Chọn từ đúng"),
+  C("A large ___ of money was spent on the project.",["amount","number","many","few"],"money không đếm được ⇒ <b>amount</b>. (a large number of + đếm được số nhiều.)","Chọn từ đúng"),
+  F("She isn't tall ___ to reach the top shelf.",["enough"],"enough đứng SAU tính từ / trạng từ; nhưng đứng TRƯỚC danh từ (enough money).","Điền 1 từ"),
+  F("We've got only ___ days left. (a few / a little)",["a few"],"days đếm được ⇒ a few. 'only a few' = chỉ vài ngày.","Điền cụm")])
+]},
+/* ===== 3. ARTICLES ===== */
+{label:"③ Mạo từ",s:[
+ title("③","ARTICLES","a / an · the · Ø (không mạo từ)"),
+ MP('art'),
+ {t:"cols",e:"Đối chiếu (1/4)",title:"a / an ⇄ the ⇄ Ø",cls:['cr','cl','cp'],
+  cs:[[`${R("a / an")}`,`<b>Đếm được SỐ ÍT</b>, chưa xác định (một trong nhiều)`,`I saw <b>a</b> dog.<small>She's <b>a</b> doctor · twice <b>a</b> week</small>`],
+      [`${G("the")}`,`<b>Đã xác định</b>: cả hai người cùng biết (nhắc lại, duy nhất)`,`A dog came in. <b>The</b> dog was big.<small>the sun · đếm được và KĐĐ</small>`],
+      [`${P("Ø")}`,`<b>Nói CHUNG</b>: danh từ số nhiều & không đếm được`,`<b>Dogs</b> are loyal.<small><b>Advice</b> is useful.</small>`]]},
+ {t:"cols",e:"Đối chiếu (2/4)",title:"a ⇄ an: dựa vào ÂM, không dựa vào chữ cái",
+  cs:[[`${R("an")} + âm nguyên âm`,`Nhìn vào cách <b>ĐỌC</b> chữ đầu tiên`,`an <b>h</b>our · an <b>h</b>onest man<small>(h câm)</small>`,`an <b>M</b>BA /em/ · an <b>u</b>mbrella · an <b>S</b>MS`],
+      [`${G("a")} + âm phụ âm`,`Dù chữ cái là u, e, o nhưng đọc như phụ âm`,`a <b>u</b>niversity /juː/ · a <b>E</b>uropean<small>(đọc /j/)</small>`,`a <b>o</b>ne-day trip /w/ · a <b>u</b>seful tip`]]},
+ {t:"steps",e:"Lý thuyết (3/4)",title:"the: dùng khi nào?",items:[
+  `<div class="box">${G("①")} <b>Đã nhắc / người nghe biết:</b> I bought <b>a</b> shirt. <b>The</b> shirt is blue.</div>`,
+  `<div class="box">${G("②")} <b>Duy nhất:</b> the sun · the moon · the Internet · the world · the president</div>`,
+  `<div class="box">${G("③")} <b>Được xác định bằng cụm / mệnh đề:</b> the book on the table · the girl who lives next door</div>`,
+  `<div class="box">${G("④")} <b>So sánh nhất, first, only, same:</b> the best · the only way · the first day · the same</div>`,
+  `<div class="box">${G("⑤")} <b>the + tính từ = nhóm người:</b> the rich · the poor · the young</div>`,
+  `<div class="box">${G("⑥")} <b>Nhạc cụ & cụm cố định:</b> play the guitar · go to the cinema / theatre · listen to the radio<small class="nt">⚠️ nhưng: watch television (không the)</small></div>`]},
+ {t:"steps",e:"Lý thuyết (4/4)",title:"Ø: khi nào KHÔNG dùng mạo từ?",items:[
+  `<div class="box">${P("①")} <b>Số nhiều / không đếm được nói CHUNG:</b> Dogs are loyal. · I love music.</div>`,
+  `<div class="box">${P("②")} <b>Bữa ăn:</b> have breakfast / lunch / dinner<small class="nt">cụ thể thì có the: The lunch we had yesterday was awful.</small></div>`,
+  `<div class="box">${P("③")} <b>Môn học · thể thao:</b> study maths · play tennis · play chess</div>`,
+  `<div class="box">${P("④")} <b>by + phương tiện:</b> by bus · by train · by air</div>`,
+  `<div class="box">${P("⑤")} <b>Tên riêng:</b> Tom · Hanoi · Vietnam · Lake Garda · Mount Everest · Oxford Street</div>`,
+  `<div class="box">${P("⑥")} <b>Nơi chốn dùng đúng mục đích:</b> at school · in hospital · in prison · at work · in bed</div>`]},
+ {t:"tbl",step:1,e:"Lý thuyết · Địa danh",title:"the hay không the?",h:["Loại địa danh","the + tên","Không the"],rows:[
+  ["Sông","the Mekong · the Red River","—"],
+  ["Biển, đại dương","the Pacific Ocean · the Black Sea","—"],
+  ["Dãy núi, quần đảo","the Alps · the Philippines","—"],
+  ["Nước số nhiều / có Kingdom, States…","the Netherlands · the UK · the USA","—"],
+  ["Nước, thành phố, bang","—","Vietnam · Hanoi · Florida"],
+  ["Hồ, núi đơn","—","Hoan Kiem Lake · Lake Garda · Mount Everest"],
+  ["Trường đại học","the University of Durham<small>(có of ⇒ có the)</small>","Durham University<small>(tên + University ⇒ Ø)</small>"]]},
+ ...prac("Thực hành · at school ⇄ at the school",[
+  C("The children are at ___ school. (học sinh đang đi học)",["Ø (no article)","the"],"Đi HỌC = dùng đúng chức năng của trường ⇒ <b>Ø</b> (at school)."),
+  C("My father is at ___ school. (bố đến họp phụ huynh)",["the","Ø (no article)"],"Bố không đi học, chỉ đến toà nhà ⇒ nơi chốn cụ thể ⇒ <b>the</b> school."),
+  C("Peter broke his leg. He's in ___ hospital. (đang nằm viện)",["Ø (no article)","the"],"Là BỆNH NHÂN, dùng đúng mục đích của bệnh viện ⇒ <b>Ø</b> (in hospital)."),
+  C("Dr Dibble works in ___ hospital. (là bác sĩ)",["the","Ø (no article)"],"Làm việc, không phải chữa bệnh ⇒ nói về toà nhà ⇒ <b>the</b> hospital."),
+  C("She goes to ___ church every Sunday. (đi lễ)",["Ø (no article)","the"],"Đi CẦU NGUYỆN = đúng mục đích ⇒ <b>Ø</b> (go to church)."),
+  C("He's meeting a friend at ___ church. (chỉ hẹn gặp)",["the","Ø (no article)"],"Không đi lễ, chỉ lấy làm điểm hẹn ⇒ toà nhà cụ thể ⇒ <b>the</b> church."),
+  C("He's in ___ prison. (đang ngồi tù)",["Ø (no article)","the"],"Là TÙ NHÂN ⇒ đúng mục đích ⇒ <b>Ø</b> (in prison)."),
+  C("The journalist visited ___ prison. (phóng viên đến thăm)",["the","Ø (no article)"],"Không phải tù nhân, chỉ đến thăm ⇒ toà nhà cụ thể ⇒ <b>the</b> prison.")]),
+ {t:"wlist",e:"Hoạt động: chép 3 cột vào vở",title:"Điền mạo từ cho các danh từ",
+  cols:[{h:"a / an",def:""},{h:"the",def:""},{h:"Ø (không mạo từ)",def:""}],
+  words:[{w:"hour",c:[0]},{w:"university",c:[0]},{w:"honest man",c:[0]},{w:"European",c:[0]},{w:"sun",c:[1]},{w:"Mekong",c:[1]},{w:"guitar (play …)",c:[1]},{w:"Alps",c:[1]},{w:"Vietnam",c:[2]},{w:"breakfast",c:[2]},{w:"tennis",c:[2]},{w:"Lake Garda",c:[2]}]},
+ ...prac("Thực hành · a / an / the / Ø",[
+  A("Mai works in ___ department store in Hanoi.",0,"Một cửa hàng (chưa xác định, nhắc lần đầu) ⇒ <b>a</b>. department bắt đầu bằng phụ âm /d/. Không dùng 'the' vì người nghe chưa biết cửa hàng nào; không dùng Ø vì department store đếm được số ít.","Cơ bản"),
+  A("I'm ___ doctor.",0,"Nghề nghiệp: doctor đếm được số ít ⇒ cần a / an. doctor bắt đầu phụ âm /d/ ⇒ <b>a</b>.","Cơ bản"),
+  A("What ___ exciting film!",1,"Công thức: <b>What + a / an + adj + N đếm được số ít</b>. 'What' đã đứng ở vị trí từ hạn định (giống 'the') nên không đi cùng 'the'; danh từ số ít cần a / an. Chọn a / an theo từ ngay sau: exciting /ɪk/ nguyên âm ⇒ <b>an</b>.","Câu cảm thán"),
+  A("What ___ lovely weather!",3,"Công thức: <b>What + adj + N không đếm được</b> ⇒ <b>Ø</b>. weather không đếm được nên không có a / an, và 'What' đã giữ chỗ của từ hạn định nên không thêm 'the'. (Muốn nói rõ thời tiết đang nói tới: How lovely the weather is!)","Câu cảm thán"),
+  A("What ___ beautiful flowers!",3,"Công thức: <b>What + adj + N số nhiều</b> ⇒ <b>Ø</b>. flowers số nhiều nên không dùng a / an. Dù những bông hoa là cụ thể, đang ở ngay trước mắt, vẫn KHÔNG dùng the: trong câu cảm thán 'What' đã là từ hạn định, không đứng cạnh 'the' (không nói 'What the beautiful flowers'). Muốn nhấn vào đúng những bông hoa đó: What beautiful flowers these are! · How beautiful the flowers are!","Câu cảm thán"),
+  A("She is ___ honest woman.",1,"honest đọc /ˈɒnɪst/ — chữ h câm, âm đầu là nguyên âm ⇒ <b>an</b>. Chọn a / an dựa vào ÂM, không phải chữ cái.","a hay an?"),
+  A("He studies at ___ university in Hanoi.",0,"university đọc /juːnɪˈvɜːsəti/ bắt đầu bằng âm /j/ (phụ âm) ⇒ <b>a</b>, dù chữ cái đầu là u. Chưa xác định nên không dùng the.","a hay an?"),
+  A("We go to ___ cinema twice a month.",2,"<b>go to the cinema / theatre</b> là cụm cố định. Khác với school, hospital, church (dùng đúng mục đích thì Ø).","Cụm cố định"),
+  A("They have ___ dinner at seven.",3,"Tên bữa ăn (breakfast / lunch / dinner) ⇒ <b>Ø</b>. Chỉ dùng the khi cụ thể: the dinner we had yesterday.","Bữa ăn"),
+  A("He plays ___ guitar very well.",2,"Nhạc cụ ⇒ play <b>the</b> guitar / piano / violin.","Nhạc cụ & thể thao"),
+  A("She plays ___ tennis every weekend.",3,"Thể thao, trò chơi ⇒ play <b>Ø</b> tennis / football / chess.","Nhạc cụ & thể thao"),
+  A("The ship sailed across ___ Pacific Ocean.",2,"Đại dương, biển ⇒ <b>the</b> Pacific Ocean, the Atlantic, the Black Sea.","Địa danh"),
+  A("We walked around ___ Hoan Kiem Lake.",3,"Hồ đơn lẻ ⇒ <b>Ø</b>: Hoan Kiem Lake, Lake Garda.","Địa danh"),
+  A("I took a boat trip along ___ Mekong.",2,"Sông ⇒ <b>the</b> Mekong, the Red River, the Thames.","Địa danh"),
+  A("They climbed ___ Mount Everest.",3,"Núi đơn lẻ ⇒ <b>Ø</b>: Mount Everest, Mount Fuji. (Dãy núi thì có the: the Alps.)","Địa danh"),
+  A("Have you ever been to ___ Philippines?",2,"Quần đảo / tên nước số nhiều ⇒ <b>the</b> Philippines, the Netherlands, the Maldives.","Địa danh"),
+  A("He lives in ___ Florida.",3,"Bang, thành phố, đa số quốc gia ⇒ <b>Ø</b>: Florida, Hanoi, Vietnam.","Địa danh"),
+  A("We went skiing in ___ Alps last winter.",2,"Dãy núi ⇒ <b>the</b> Alps, the Himalayas, the Andes.","Địa danh"),
+  A("She studies at ___ Durham University.",3,"Tên riêng + University ⇒ <b>Ø</b>. Nhưng khi có of thì có the: the University of Durham.","Địa danh"),
+  A("The children are at ___ school now. They'll be home at four.",3,"Học sinh đang học ⇒ dùng ĐÚNG MỤC ĐÍCH của nơi đó ⇒ <b>Ø</b> (at school).","Cặp đổi nghĩa"),
+  A("My father is at ___ school now. He's talking to my teacher.",2,"Bố đến trường họp, không đi học ⇒ nói về TOÀ NHÀ cụ thể ⇒ <b>the</b> school.","Cặp đổi nghĩa"),
+  A("Peter broke his leg and spent two weeks in ___ hospital.",3,"Là bệnh nhân (nằm viện) ⇒ dùng đúng mục đích ⇒ <b>Ø</b> (in hospital).","Cặp đổi nghĩa"),
+  A("Dr Dibble has an office in ___ hospital.",2,"Làm việc ở đó, không phải bệnh nhân ⇒ toà nhà cụ thể ⇒ <b>the</b> hospital.","Cặp đổi nghĩa"),
+  A("She goes to ___ church every Sunday.",3,"Đi lễ (mục đích cầu nguyện) ⇒ <b>Ø</b> (go to church).","Cặp đổi nghĩa"),
+  A("He's meeting a friend at ___ church.",2,"Chỉ hẹn gặp ở đó, không đi lễ ⇒ toà nhà cụ thể ⇒ <b>the</b> church.","Cặp đổi nghĩa"),
+  A("My mother is at ___ work.",3,"at work = đang đi làm (nói chung) ⇒ <b>Ø</b>. (at the office = ở một văn phòng cụ thể.)","Cặp đổi nghĩa"),
+  A("The journalist visited ___ prison to interview the guards.",2,"Đến thăm, không phải tù nhân ⇒ toà nhà cụ thể ⇒ <b>the</b> prison. (He's in prison = anh ấy đang ngồi tù.)","Cặp đổi nghĩa")],false),
+ ...prac("Luyện tập 3 · Tổng hợp",[
+  C("She works as ___ engineer in Da Nang.",["an","a","the","some"],"Nghề nghiệp + đếm được số ít ⇒ a / an. engineer bắt đầu nguyên âm /e/ ⇒ <b>an</b>.","Chọn mạo từ"),
+  C("___ rich should help ___ poor.",["The / the","A / a","Ø / the","The / a"],"<b>the + tính từ</b> = nhóm người nói chung: the rich, the poor. Động từ 'should help' (không -s) ⇒ số nhiều.","Chọn cặp đúng"),
+  C("We visited ___ Netherlands and then ___ Hague.",["the / the","Ø / the","the / Ø","Ø / Ø"],"<b>the Netherlands</b> (tên nước số nhiều) và <b>the Hague</b> (tên thành phố có the, trường hợp ngoại lệ cần nhớ).","Chọn cặp đúng"),
+  C("He plays ___ guitar and ___ football in his free time.",["the / Ø","Ø / the","the / the","Ø / Ø"],"Nhạc cụ ⇒ the guitar. Thể thao ⇒ Ø football.","Chọn cặp đúng"),
+  C("We travelled to Hue ___ train.",["by","by the","with","in a"],"<b>by + phương tiện</b> không dùng mạo từ: by train / bus / car.","Chọn từ đúng"),
+  C("We usually have ___ at twelve, but ___ lunch we had yesterday was awful.",["Ø / the","the / the","Ø / Ø","a / the"],"Bữa ăn nói chung ⇒ Ø. Bữa ăn cụ thể (được xác định: we had yesterday) ⇒ the.","Chọn cặp đúng"),
+  C("Which sentence is correct?",["I listen to the radio and watch television.","I listen to radio and watch the television.","I listen to the radio and watch the television.","I listen to radio and watch television."],"Cụm cố định: <b>the radio</b> nhưng <b>television</b> (không the). Cần học thuộc.","Chọn câu đúng"),
+  C("He told us ___ unique story about ___ European tour.",["a / a","an / a","a / an","an / an"],"unique /juːˈniːk/ và European /ˌjʊərəˈpiːən/ đều bắt đầu âm /j/ (phụ âm) ⇒ a / a.","Chọn cặp đúng"),
+  C("The film lasts ___.",["half an hour","an half hour","a half of hour","half hour"],"Cụm đúng: <b>half an hour</b> (hoặc: an hour and a half). an đứng trước hour vì h câm.","Chọn cụm đúng"),
+  F("I go swimming once ___ week. (a / the)",["a"],"<b>once a week</b>: a = mỗi (đơn vị tần suất).","Điền mạo từ"),
+  F("She has ___ MBA from Harvard. (a / an)",["an"],"MBA đọc /ˌem biː ˈeɪ/ — âm đầu /e/ nguyên âm ⇒ an.","Điền mạo từ"),
+  C("___ more you practise, ___ better you get.",["The / the","A / a","The / a","Ø / the"],"Cấu trúc so sánh kép: <b>the + so sánh hơn, the + so sánh hơn</b>.","Chọn cặp đúng"),
+  C("She is ___ youngest in her family.",["the","a","an","Ø"],"So sánh nhất (youngest) ⇒ luôn có <b>the</b>.","Chọn mạo từ"),
+  C("___ Sun rises in ___ east.",["The / the","A / an","Ø / the","The / Ø"],"Vật duy nhất (the Sun) và phương hướng (the east / the west) ⇒ the / the.","Chọn cặp đúng"),
+  C("I'm looking for ___ job in ___ marketing.",["a / Ø","the / Ø","a / the","Ø / Ø"],"job đếm được số ít, chưa xác định ⇒ a job. marketing = lĩnh vực, không đếm được, nói chung ⇒ Ø.","Chọn cặp đúng")])
+]},
+/* ===== 4. POSSESSIVE ===== */
+{label:"④ Sở hữu cách",s:[
+ title("④","SỞ HỮU CÁCH","'s và of"),
+ MP('poss'),
+ {t:"cols",e:"Đối chiếu",title:"'s ⇄ of",
+  cs:[[`${R("'s")}: người · quốc gia · con vật · thời gian`,`the girl's clothes<small>not the clothes of the girl</small>`,`Britain's roads · a week's holiday · last year's brochure`,`the company's profits · the government's decision<small>(tổ chức, nhóm người)</small>`],
+      [`${G("of")}: đồ vật`,`the price of that holiday<small>not the holiday's price</small>`,`the door of the room · the end of the film`,`the roof of the house · the title of the book`]]},
+ {t:"rule",e:"Ghi nhớ",title:"Vị trí dấu nháy",html:`<div class="rw">my ${R("brother's")} friends = một anh · my ${G("brothers'")} friends = nhiều anh</div><div class="rw" style="margin-top:.4rem">${P("children's, women's, people's")} (số nhiều bất quy tắc + 's)</div><div class="rw" style="margin-top:.4rem">James's / James' · the Smiths' · the Joneses'</div>`},
+ {t:"prac",e:"🎯 Đoán: viết lại bằng sở hữu cách",items:[Gs("the toys of the children","the children's toys","Số nhiều bất quy tắc + 's."),Gs("the house of my parents","my parents' house","Số nhiều có -s ⇒ chỉ thêm '."),Gs("the book of Tom and Mary (cùng 1 quyển)","Tom and Mary's book","Sở hữu CHUNG: 's ở người cuối."),Gs("a book of Tom + a book of Mary (2 quyển)","Tom's and Mary's books","Sở hữu RIÊNG: cả hai đều 's."),Gs("the room of Tom and me (chung)","Tom's and my room","Với tính từ sở hữu: cả hai dạng sở hữu: Tom's and my."),Gs("Tom's room and my room (riêng)","Tom's room and mine","Dùng đại từ sở hữu thay cụm lặp."),Gs("a holiday of one week","a week's holiday","Thời gian + 's (two weeks' holiday)."),Gs("a walk of ten minutes","ten minutes' walk / a ten-minute walk","Dạng tính từ ghép KHÔNG s, số ít: ten-minute."),Gs("the decision of the Prime Minister of Canada","the Prime Minister of Canada's decision","'s gắn vào cuối cụm danh từ."),Gs("a friend who is one of Tom's friends","a friend of Tom's","Double genitive: of + 's.")]},
+ ...prac("'s hay of? · Cách nói tự nhiên nhất",[
+  C("Giá của kỳ nghỉ đó:",["the price of the holiday","the holiday's price"],"holiday là sự việc / đồ vật, không phải người ⇒ dùng <b>of</b>: the price of the holiday.","Chọn A hoặc B"),
+  C("Cái đuôi của con chó:",["the dog's tail","the tail of the dog"],"Con vật (đặc biệt vật nuôi thân thuộc) ⇒ dùng <b>'s</b>: the dog's tail.","Chọn A hoặc B"),
+  C("Những con đường của nước Anh:",["Britain's roads","the roads of Britain"],"Quốc gia, thành phố ⇒ thường dùng <b>'s</b>: Britain's roads, Vietnam's economy.","Chọn A hoặc B"),
+  C("Cánh cửa của căn phòng:",["the door of the room","the room's door"],"room là đồ vật / nơi chốn ⇒ <b>of</b>: the door of the room.","Chọn A hoặc B"),
+  C("Tập sách giới thiệu của năm ngoái:",["last year's brochure","the brochure of last year"],"Thời gian (today, yesterday, last year, a week) ⇒ <b>'s</b>: last year's brochure.","Chọn A hoặc B"),
+  C("Phần cuối của bộ phim:",["the end of the film","the film's end"],"<b>Phần của một vật</b> (the end, the beginning, the top, the middle of …) ⇒ of.","Chọn A hoặc B"),
+  C("Quần áo của cô gái:",["the girl's clothes","the clothes of the girl"],"Người ⇒ <b>'s</b>: the girl's clothes. Dùng 'of the girl' thì nghe cứng nhắc.","Chọn A hoặc B"),
+  C("Những cái chân của cái bàn:",["the legs of the table","the table's legs"],"Bộ phận của đồ vật ⇒ <b>of</b>: the legs of the table. (Cũng có thể nói 'table legs' dùng danh từ ghép.)","Chọn A hoặc B"),
+  C("Một kỳ nghỉ dài một tuần:",["a week's holiday","a holiday of a week"],"Khoảng thời gian ⇒ <b>'s</b>: a week's holiday, two weeks' holiday.","Chọn A hoặc B"),
+  C("Tên của cuốn sách:",["the title of the book","the book's title"],"Phần / thuộc tính của đồ vật ⇒ <b>of</b>: the title of the book.","Chọn A hoặc B"),
+  C("Lợi nhuận của công ty:",["the company's profits","the profits of the company"],"Tổ chức, nhóm người (company, government, team) được xem như 'người' ⇒ <b>'s</b> tự nhiên hơn.","Chọn A hoặc B"),
+  C("Mái của ngôi nhà:",["the roof of the house","the house's roof"],"Bộ phận của toà nhà ⇒ <b>of</b>: the roof of the house.","Chọn A hoặc B")]),
+ ...prac("Luyện tập 4",[
+  C("I stayed at ___ last weekend.",["my aunt's","my aunt","my aunts","aunt of mine's"],"Lược danh từ (house) ⇒ my aunt's.","Chọn từ đúng"),
+  C("The ___ toys are all over the floor.",["children's","childrens'","childrens","children"],"children là số nhiều bất quy tắc ⇒ children's.","Chọn từ đúng"),
+  C("My ___ friends are coming tonight. (I have two brothers.)",["brothers'","brother's","brothers's","brothers"],"Hai anh em ⇒ brothers'.","Chọn từ đúng"),
+  C("Tom and Mary have one flat together. It's ___ flat.",["Tom and Mary's","Tom's and Mary's","Tom and Mary","Tom's and Mary"],"Sở hữu chung ⇒ 's ở cuối.","Chọn cụm đúng"),
+  C("Tom and Mary each have a car. Their parents bought ___ cars.",["Tom's and Mary's","Tom and Mary's","Tom's and Mary","Tom and Mary"],"Sở hữu riêng ⇒ cả hai 's.","Chọn cụm đúng"),
+  C("The room belongs to Tom and me. It's ___ room.",["Tom's and my","Tom and my","Tom's and mine","Tom and mine"],"Chung + tính từ sở hữu ⇒ Tom's and my.","Chọn cụm đúng"),
+  C("We've booked ___ for the family.",["a two-week holiday","a two-weeks holiday","a two-weeks' holiday","two-week's holiday"],"Tính từ ghép: số ít, không s.","Chọn cụm đúng"),
+  C("It's only ___ from here to the station.",["ten minutes' walk","ten minute walk","ten minutes walk","a ten minutes' walk"],"ten minutes' walk.","Chọn cụm đúng"),
+  C("I could hear ___ in the garden.",["the woman next door's dog","the woman's next door dog","the woman next door dog's","the dog of woman next door"],"'s gắn vào cuối cụm.","Chọn cụm đúng"),
+  C("Which phrase is the most natural?",["the legs of the table","the table's legs","the legs table","the table legs's"],"Đồ vật ⇒ of.","Chọn cụm đúng"),
+  C("Which phrase is correct?",["the company's profits","the profits's company","the profits of company's","the company profits's"],"Công ty (tổ chức) dùng được 's.","Chọn cụm đúng"),
+  C("Which sentence is correct?",["That cat of Mary's is very lazy.","That cat of Mary is very lazy.","That Mary's cat of is very lazy.","That cat of Mary's is very lazy cat."],"Double genitive.","Chọn câu đúng"),
+  F("She is a friend of ___ . (my brother)",["my brother's"],"a friend of + 's.","Điền cụm"),
+  F("That's ___ newspaper. (yesterday)",["yesterday's"],"Thời gian + 's.","Điền 1 từ"),
+  F("I want to go on a ___ holiday. (one week, with 's)",["week's"],"a week's holiday.","Điền 1 từ")])
+]}
+];
+/* ---------- engine ---------- */
+let ti=0,si=0,pts=0,tot=0;const D={},GM={},ST={},PS={},WL={},WS={};
+const cur=()=>T[ti].s[si];
+const L=['A','B','C','D'];
+function chrome(){
+ tabs.innerHTML=T.map((x,i)=>`<button class="tab ${i==ti?'on':''}" onclick="setT(${i})">${x.label}</button>`).join('');
+ dots.innerHTML=T[ti].s.map((_,i)=>`<span class="dot ${i==si?'on':''}" onclick="si=${i};render()"></span>`).join('');
+ info.textContent=(si+1)+' / '+T[ti].s.length;
+}
+const NXT=(k,n,lbl)=>`<button class="btn lav" onclick="ST['${k}']=${n+1};render(false)">${lbl}</button>`;
+const hdr=(sl,b)=>`<div class="hd"><div><div class="eb">${sl.e||''}</div>${sl.title?`<h2 class="big">${sl.title}</h2>`:''}</div>${b?`<div class="hbtn">${b}</div>`:''}</div>`;
+function render(full=true){
+ const sl=cur(),k=ti+'-'+si;if(full)chrome();score.textContent='⭐ '+pts+' / '+tot;
+ let btn='';const H='@@H@@';let h='',foc=0;
+ if(sl.t=='title')h=`<div class="tt"><div class="n">${sl.n}</div><h2>${sl.title}</h2><p>${sl.sub}</p></div>`;
+ else if(sl.t=='rule')h=H+`<div class="box">${sl.html}</div>`;
+ else if(sl.t=='cols'){const cs=sl.cs,cls=sl.cls||['cl','cr','cp'],mx=Math.max(...cs.map(c=>c.length)),order=[];
+  for(let i=0;i<mx;i++)cs.forEach((c,j)=>{if(i<c.length)order.push(j+'-'+i)});
+  const n=ST[k]||0,shown=new Set(order.slice(0,n));
+  h=H+`<div class="c2" style="--n:${cs.length}">`+cs.map((c,j)=>`<div class="${cls[j]}">`+c.map((p,i)=>`<div class="pcs ${i==0?'ch':'rw'} ${shown.has(j+'-'+i)?'':'hid'}">${p}</div>`).join('')+`</div>`).join('')+`</div>`;btn=n<order.length?NXT(k,n,n==0?'▶ Bấm để bắt đầu':'▶ Hiện tiếp'):''}
+ else if(sl.t=='steps'){const n=ST[k]||0;btn=`<button class="btn lav" id="sbtn" onclick="sstep()" ${n>=sl.items.length?'disabled':''}>${n==0?'▶ Bấm để bắt đầu':'▶ Bấm để hiện tiếp'}</button>`;h=H+`<div class="stp" id="stp">${sl.items.slice(0,n).map(x=>`<div>${x}</div>`).join('')}</div>`}
+ else if(sl.t=='prac'){const n=sl.items.length,idx=PS[k]||0,it=sl.items[idx],kk=k+'.'+idx,d=D[kk];foc=it.t=='fill'&&!d;
+  let body=`<div class="pr">${it.q}</div>`;
+  if(it.t=='choice')body+=`<div class="opts">`+it.o.map((o,i)=>{let c='opt';if(d){c+=' d';if(i==it.c)c+=' c';else if(i==d.p)c+=' w'}return `<div class="${c}" onclick="pick(${i})"><b>${L[i]}</b>${o}</div>`}).join('')+`</div><div class="ex ${d?'show':''}">💡 ${it.x}</div>`;
+  else if(it.t=='fill')body+=`<div class="fi"><input id="fin" autocomplete="off" placeholder="Nhập đáp án…" class="${d?(d.ok?'good':'bad'):''}" value="${d?d.v:''}" ${d?'disabled':''} onkeydown="if(event.key=='Enter')chk()"></div><div class="ex ${d?'show':''}">${d?(d.ok?'✅ Đúng! ':'❌ ')+'Đáp án: <b>'+it.a[0]+'</b> — ':''}💡 ${it.x}</div>`;
+  else body+=`<div class="gans ${d?'show':''}"><span class="tg">${it.a}</span><div class="ex show" style="margin-top:.4rem">💡 ${it.x}</div></div>`;
+  const act=d?'':it.t=='fill'?`<button class="btn cor" onclick="chk()">Kiểm tra</button> <button class="btn lav" onclick="chk(1)">Hiện đáp án</button>`:it.t=='guess'?`<button class="btn cor" onclick="gshow()">👀 Hiện đáp án</button>`:`<button class="btn lav" onclick="pick(-1)">Hiện đáp án</button>`;
+  h=`<div class="eb">${sl.e} · Câu ${idx+1}/${n}</div>`+body+`<div class="pc"><button class="btn ghost" onclick="pnav(-1)" ${idx==0?'disabled':''}>◀ Câu trước</button><span>${act}</span><button class="btn mint" onclick="pnav(1)" ${idx==n-1?'disabled':''}>Câu tiếp ▶</button></div>`}
+ else if(sl.t=='map'){const lv=sl.prog?(ST[k]||1):sl.lv;btn=sl.prog&&lv<3?`<button class="btn lav" onclick="ST['${k}']=${lv+1};render(false)">▶ Mở nhánh tiếp theo</button>`:'';h=H+MAP(lv,sl.hl)}
+ else if(sl.t=='tbl'){const n=ST[k]||0;const hd=sl.head||`<tr>${sl.h.map(x=>`<th>${x}</th>`).join('')}</tr>`;h=H+`<table class="tb ${sl.cls||''}">${hd}${sl.rows.map((r,ri)=>`<tr class="${sl.step&&ri>=n?'hid':''}">${r.map((c,i)=>`<td class="${i==0&&sl.cls!='ct'?'t0':''}">${c}</td>`).join('')}</tr>`).join('')}</table>`;btn=sl.step&&n<sl.rows.length?NXT(k,n,n==0?'▶ Bấm để bắt đầu':'▶ Hiện dòng tiếp'):''}
+ else if(sl.t=='wb'){const on=WL[k];h=H+`<div class="wbg">`+sl.items.map((x,i)=>`<div class="wbi ${on?x[1]:''}"><span class="wn">${i+1}</span>${x[0]}${on?`<small>${x[1]=='n'?'NOUN':'PRONOUN'}</small>`:''}</div>`).join('')+`</div><div class="hint">✍️ Viết số thứ tự + N (Noun) hoặc P (Pronoun) lên bảng con</div>`;btn=on?'':`<button class="btn cor" onclick="WL['${k}']=1;render(false)">👀 Hiện đáp án</button>`}
+ else if(sl.t=='wlist'){const on=WL[k],di=sl.cols.map((c,i)=>c.def?i:-1).filter(i=>i>=0),d=di.length,s=ST[k]!=null?ST[k]:0,pool=d==0||s>d;
+  const lbl=s<d?`▶ Hiện định nghĩa: ${sl.cols[di[s]].n}`:'▶ Hiện bảng từ';
+  h=H+`<div class="wcols" style="grid-template-columns:repeat(${sl.cols.length},1fr)">`+sl.cols.map((c,i)=>{const q=di.indexOf(i);return `<div class="wc w${i}"><div class="wch">${c.h}</div>${q>=0&&q<s?`<div class="wdef">${c.def}</div>`:''}${on?`<div class="wwords">`+sl.words.filter(w=>w.c.includes(i)).map(w=>`<span class="wchip ${w.c.length>1?'both':''}">${w.w}</span>`).join('')+`</div>`:''}</div>`}).join('')+`</div>`+
+  (!pool?'':on?(sl.words.some(w=>w.c.length>1)?`<div class="hint" style="font-size:1.5rem">🟡 Từ màu vàng thuộc <b>cả hai</b> nhóm — nghĩa thay đổi!</div>`:''):`<div class="pool">`+(WS[k]||(WS[k]=sh(sl.words))).map(w=>`<span class="wchip">${w.w}</span>`).join('')+`</div>`);
+  btn=!pool?`<button class="btn lav" onclick="ST['${k}']=${s+1};render(false)">${lbl}</button>`:on?'':`<button class="btn cor" onclick="WL['${k}']=1;render(false)">👀 Hiện đáp án</button>`}
+ else if(sl.t=='game'){const g=GM[k]||(GM[k]={c:sh(sl.cards),i:-1,m:'show',pl:{},sub:0,vis:!sl.intro});const card=g.i>=0?g.c[g.i]:null;const done=g.i>=g.c.length-1&&g.m=='show';
+  const stage=g.m=='fly'?card[0]:(done?'🎉 Đã xếp xong!':g.i<0?'Bấm nút để hiện thẻ đầu tiên':'Bấm nút để hiện thẻ tiếp theo');
+  const lbl=!g.vis?sl.btn:g.m=='show'?(done?'🎉 Xong rồi!':g.i<0?'▶ Hiện thẻ đầu tiên':'▶ Hiện thẻ tiếp theo'):'✨ Bay về đúng ô!';
+  h=H+(g.vis?`<div class="stage"><div id="gst" class="${g.m=='fly'?'':'em'}">${stage}</div>`:`<div class="stage">`)+`<button class="btn ${g.m=='fly'?'cor':'lav'}" ${done?'disabled':''} onclick="gstep()">${lbl}</button></div>`+(g.vis?`<div class="bins" style="grid-template-columns:repeat(${sl.cols||2},1fr)">`+sl.bins.map(b=>`<div class="bin" id="bin-${b.k}"><div class="bl">${b.l}</div>${(g.pl[b.k]||[]).map((t,j)=>`<div class="chip ${g.nw==b.k+j?'nw':''}">${t}</div>`).join('')}</div>`).join('')+'</div>':'');g.nw=null}
+ h=h.replace('@@H@@',()=>hdr(sl,btn));
+ view.innerHTML=`<div class="slide ${full?'an':''}">${h}</div>`;
+ if(foc){const e=document.getElementById('fin');if(e)e.focus()}
+ if(!full&&sl.t=='tbl'&&sl.step){const rs=view.querySelectorAll('tr:not(.hid)');if(rs.length>1)rs[rs.length-1].scrollIntoView({block:'nearest',behavior:'smooth'})}
+}
+function sstep(){const sl=cur(),k=ti+'-'+si;const n=ST[k]||0;if(n>=sl.items.length)return;ST[k]=n+1;const d=document.createElement('div');d.innerHTML=sl.items[n];document.getElementById('stp').appendChild(d);d.scrollIntoView({block:'nearest',behavior:'smooth'});const b=document.getElementById('sbtn');if(n+1>=sl.items.length)b.disabled=true;else b.textContent='▶ Bấm để hiện tiếp'}
+const nm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/['?.!,]/g,'').replace(/\s+/g,' ').trim();
+const itm=()=>{const sl=cur();return sl.items[PS[ti+'-'+si]||0]},kk=()=>ti+'-'+si+'.'+(PS[ti+'-'+si]||0);
+function chk(show){const k=kk(),it=itm();if(D[k])return;const v=show?'':document.getElementById('fin').value;if(!show&&!v.trim())return;const ok=!show&&it.a.some(a=>nm(a)==nm(v));D[k]={ok,v:show?it.a[0]:v};tot++;if(ok)pts++;render(false)}
+function pick(i){const k=kk();if(D[k])return;D[k]={p:i};tot++;if(i==itm().c)pts++;render(false)}
+function gshow(){D[kk()]={g:1};render(false)}
+function pnav(d){const k=ti+'-'+si;PS[k]=Math.max(0,Math.min(cur().items.length-1,(PS[k]||0)+d));render(false)}
+function gstep(){const k=ti+'-'+si,g=GM[k];if(g.busy)return;
+ if(!g.vis){g.vis=1;render(false);return}
+ if(g.m=='show'){if(g.i>=g.c.length-1)return;g.i++;g.m='fly';render(false);return}
+ const card=g.c[g.i];
+ g.busy=1;const st=document.getElementById('gst').getBoundingClientRect(),b=document.getElementById('bin-'+card[1]).getBoundingClientRect();
+ const c=document.createElement('div');c.className='fc';c.innerHTML=card[0];c.style.cssText=`left:${st.left+st.width/2-170}px;top:${st.top}px;width:340px`;document.body.appendChild(c);
+ requestAnimationFrame(()=>{c.style.transition='all .85s cubic-bezier(.2,.8,.2,1)';c.style.left=b.left+b.width/2-170+'px';c.style.top=b.top+30+'px';c.style.transform='scale(.5) rotate(-6deg)';c.style.opacity='.6'});
+ setTimeout(()=>{c.remove();const a=g.pl[card[1]]=g.pl[card[1]]||[];a.push(card[2]||card[0]);g.nw=card[1]+(a.length-1);g.m='show';g.busy=0;render(false);const e=document.getElementById('bin-'+card[1]);if(e){e.classList.add('pulse');setTimeout(()=>e.classList.remove('pulse'),350)}},880)}
+function setT(i){ti=i;si=0;render()}
+function go(d){const n=T[ti].s.length;si+=d;if(si<0){if(ti>0){ti--;si=T[ti].s.length-1}else si=0}else if(si>=n){if(ti<T.length-1){ti++;si=0}else si=n-1}render()}
+function reset(){for(const o of [D,GM,ST,PS,WL,WS])for(const k in o)delete o[k];pts=tot=0;ti=si=0;render()}
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if((e.key==' '||e.key=='Enter')&&e.target.tagName!='BUTTON'){const b=document.querySelector('.hbtn .btn:not([disabled])');if(b){e.preventDefault();b.click();return}}if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)});
+render();
+</script>
+</body>
+</html>
