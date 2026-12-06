@@ -55,6 +55,13 @@ h1,h2,.d{font-family:'Baloo 2','Nunito','Segoe UI',Arial,sans-serif}
 .ct{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 .cb{font:700 1.4rem 'Baloo 2','Nunito','Segoe UI',Arial,sans-serif;border:0;border-radius:14px;padding:12px 22px;cursor:pointer;color:#fff;box-shadow:0 5px 14px rgba(90,70,140,.16)}
 .cb.p{background:var(--accent)}.cb.g{background:var(--ink);opacity:.78}.cb.sh{background:var(--dark)}
+#gate{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#FFEFF6,#FFEAF3);display:flex;align-items:center;justify-content:center;padding:20px}
+.gb{background:#fff;border-radius:28px;box-shadow:0 10px 30px rgba(90,70,140,.14);padding:28px;max-width:560px;width:100%;text-align:center;border-top:10px solid #F6A6C6}
+.gb h2{margin:6px 0 12px;font-size:2rem;color:#C1548A}#nm{width:100%;font:700 1.8rem 'Baloo 2',system-ui,sans-serif;border:3px solid #FFEAF3;border-radius:16px;padding:10px 16px;margin-bottom:14px;outline:0;color:var(--ink)}#ger{color:var(--bad);font-weight:800;min-height:1.4em;margin:8px 0 0}
+.gr{display:none;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.gl{font:700 1.3rem 'Baloo 2',system-ui,sans-serif;color:var(--soft)}
+.rb{background:var(--bg);border-radius:24px;padding:20px;text-align:center}.rn{font:800 clamp(1.8rem,5vw,3rem) 'Baloo 2',system-ui,sans-serif;color:var(--dk,var(--dark))}.rs{font:800 clamp(4rem,14vw,8rem)/1 'Baloo 2',system-ui,sans-serif;color:var(--dk,var(--dark))}.rs span{font-size:.45em;color:var(--soft)}.rt{font:700 clamp(1.3rem,3vw,2rem) 'Baloo 2',system-ui,sans-serif;color:var(--ink)}
+.rl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;font-weight:800;font-size:1.25rem}.rl span{background:var(--bg);border-radius:99px;padding:4px 14px}
+.hi{font:700 1.4rem 'Baloo 2',system-ui,sans-serif;padding:6px 14px;border-radius:12px;margin:4px 0}.hi.now{background:var(--bg);color:var(--dk,var(--dark))}
 footer{text-align:center;color:var(--soft);font-weight:800;margin-top:24px}
 @media(max-width:560px){.og{grid-template-columns:1fr}.mas{font-size:2.2rem}}
 
@@ -63,6 +70,7 @@ footer{text-align:center;color:var(--soft);font-weight:800;margin-top:24px}
 </style>
 </head>
 <body>
+<div id="gate"><div class="gb"><div style="font-size:3rem">🍬</div><h2>Nhập tên của em</h2><input id="nm" maxlength="40" placeholder="Họ và tên..." autocomplete="off"><br><button class="cb p" id="go" style="--accent:#F17FAE">Bắt đầu làm bài ▶</button><p id="ger"></p></div></div>
 <div class="hd"><div>❄️ 🍂 ☁️</div><h1>🍬 Module 11: Questions + Nouns (L4)</h1><p>Trung tâm tiếng Anh LIME · FCE – B2</p></div>
 <div class="tabbar" id="tabbar"></div>
 <div id="pc"></div>
@@ -83,13 +91,26 @@ sections.forEach((s,i)=>{
  <div class="pr"><div class="pp" id="pp${i}">Câu 1/${n}</div><div class="tr"><div class="tf" id="tf${i}"></div></div></div>
  <div class="qc"><div class="context-title" id="pt${i}" hidden></div><div class="qt" id="q${i}"></div>${['mcq','multi'].includes(s.type)?`<div class="og" id="o${i}"></div>`:''}</div>
  <details class="context" id="ctx${i}" hidden><summary>📖 Xem toàn bộ đoạn văn</summary><div class="passage" id="pass${i}"></div></details>
- <div class="rv" id="r${i}"><p class="ra" id="ra${i}"></p><p class="re" id="re${i}"></p></div>
+ <div class="rv" id="r${i}"><p class="ra" id="ra${i}"></p><p class="re" id="re${i}"></p><div class="gr" id="gr${i}"><span class="gl">Em tự chấm nhé:</span><button class="cb" data-n="ok" data-i="${i}" style="background:var(--ok)">✅ Em làm đúng</button><button class="cb" data-n="no" data-i="${i}" style="background:var(--bad)">❌ Em làm sai</button></div></div>
  <div class="nl">📝 Ghi chú</div><textarea class="nb" placeholder="Viết ghi chú ở đây..."></textarea>
  <div class="ct"><button class="cb g" data-n="prev" data-i="${i}">◀ Câu trước</button><button class="cb sh" data-n="shuf" data-i="${i}">🔀 Tráo câu</button>${s.type==='multi'?`<button class="cb p" data-n="check" data-i="${i}">✓ Kiểm tra</button>`:''}<button class="cb p" data-n="rev" data-i="${i}">👁 Xem đáp án</button><button class="cb g" data-n="next" data-i="${i}">Câu tiếp ▶</button></div>`;
  pc.appendChild(p);
  st[i]={order:[...Array(n).keys()],pos:0,done:false,sel:null};
 });
 const cur=i=>sections[i].data[st[i].order[st[i].pos]];
+const KA='m11_attempts',KP='m11_progress',KN='m11_name',RI=sections.length;
+const SEC=sections,LEN=x=>x.data.length,LAB=x=>x.tab;
+const oi=i=>st[i].order[st[i].pos];
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ld=()=>{try{return JSON.parse(localStorage.getItem(KA))||[]}catch(e){return[]}};
+const sa=A=>{try{localStorage.setItem(KA,JSON.stringify(A))}catch(e){}};
+let name='',res={},submitted=false,curId=null;
+SEC.forEach((_,i)=>res[i]={});
+const TOT=SEC.reduce((a,x)=>a+LEN(x),0);
+const cnt=()=>Object.values(res).reduce((a,o)=>a+Object.keys(o).length,0);
+function persist(){try{localStorage.setItem(KP,JSON.stringify({id:curId,n:name,res}));const A=ld(),x=A.find(y=>y.id==curId);if(x){x.done=cnt();sa(A)}}catch(e){}}
+const rec=(i,k,v)=>{if(!submitted&&!res[i][k]){res[i][k]=v;persist()}};
 function mood(i,m){const e=document.getElementById('m'+i);e.className='mas';void e.offsetWidth;if(m=='h'){e.textContent='😋';e.classList.add('b')}else if(m=='o'){e.textContent='😅';e.classList.add('s')}else e.textContent='🍬'}
 function render(i){
  const s=st[i],it=cur(i),n=s.order.length;s.done=false;s.sel=null;s.selected=new Set();
@@ -104,26 +125,63 @@ function render(i){
  document.getElementById('r'+i).classList.remove('show');mood(i,'n');
  if(['mcq','multi'].includes(sections[i].type)){const o=document.getElementById('o'+i);o.innerHTML='';
   it.opts.forEach((t,k)=>{const x=document.createElement('button');x.className='ob';x.innerHTML=`<span class="ol">${'ABCDE'[k]}</span><span>${t}</span>`;x.setAttribute("aria-pressed","false");x.onclick=()=>sections[i].type==='multi'?toggle(i,k,x):pick(i,k);o.appendChild(x)})}
+ const r=res[i][oi(i)];if(r){if(Array.isArray(r.sel))s.selected=new Set(r.sel);else if(r.sel!=null)s.sel=r.sel;reveal(i);if(sections[i].type=='mcq'&&r.sel!=null&&r.sel!=it.ans){const bs=document.querySelectorAll('#o'+i+' .ob');bs[r.sel].classList.remove('x');bs[r.sel].classList.add('w')}}
 }
 function toggle(i,k,b){const s=st[i];if(s.done)return;if(s.selected.has(k))s.selected.delete(k);else s.selected.add(k);b.classList.toggle('chosen',s.selected.has(k));b.setAttribute('aria-pressed',s.selected.has(k));}
-function multiReveal(i,check){const s=st[i],it=cur(i);if(s.done)return;if(check&&!s.selected.size){mood(i,'o');return;}s.done=true;const correct=new Set(it.ans);const ok=s.selected.size===correct.size&&[...s.selected].every(k=>correct.has(k));document.querySelectorAll('#o'+i+' .ob').forEach((b,j)=>{b.disabled=true;b.classList.remove('chosen');if(correct.has(j))b.classList.add('c');else if(s.selected.has(j))b.classList.add('w');else b.classList.add('x');});mood(i,check&&!ok?'o':'h');document.getElementById('ra'+i).innerHTML='✅ Đáp án: '+it.ans.map(k=>'ABCDE'[k]+'. '+it.opts[k]).join(' · ');document.getElementById('re'+i).innerHTML=it.ex;document.getElementById('r'+i).classList.add('show');}
-function pick(i,k){const s=st[i];if(s.done)return;s.sel=k;const it=cur(i);
+function multiReveal(i,check){const s=st[i],it=cur(i);if(s.done)return;if(check&&!s.selected.size){mood(i,'o');return;}s.done=true;const correct=new Set(it.ans);const ok=s.selected.size===correct.size&&[...s.selected].every(k=>correct.has(k));rec(i,oi(i),{ok,sel:[...s.selected]});document.querySelectorAll('#o'+i+' .ob').forEach((b,j)=>{b.disabled=true;b.classList.remove('chosen');if(correct.has(j))b.classList.add('c');else if(s.selected.has(j))b.classList.add('w');else b.classList.add('x');});mood(i,check&&!ok?'o':'h');document.getElementById('ra'+i).innerHTML='✅ Đáp án: '+it.ans.map(k=>'ABCDE'[k]+'. '+it.opts[k]).join(' · ');document.getElementById('re'+i).innerHTML=it.ex;document.getElementById('r'+i).classList.add('show');}
+function pick(i,k){const s=st[i];if(s.done)return;s.sel=k;const it=cur(i);rec(i,oi(i),{ok:k==it.ans,sel:k});
  document.querySelectorAll('#o'+i+' .ob').forEach((b,j)=>{b.classList.add('x');b.classList.add(j==it.ans?'c':j==k?'w':'x')});
  mood(i,k==it.ans?'h':'o');reveal(i)}
 function pickWord(i,k){const s=st[i],it=cur(i);if(s.done)return;s.sel=k;mood(i,k===it.wordIndex?'h':'o');reveal(i);}
-function reveal(i){if(sections[i].type==='multi'){multiReveal(i,false);return;}const s=st[i],it=cur(i),m=sections[i].type=='mcq';s.done=true;
+function reveal(i){if(sections[i].type==='multi'){multiReveal(i,false);return;}const s=st[i],it=cur(i),m=sections[i].type=='mcq';s.done=true;if(sections[i].type!='free')rec(i,oi(i),{ok:false,sel:null});
  document.getElementById('ra'+i).innerHTML='✅ Đáp án: '+(m?'<span>'+'ABCD'[it.ans]+'. </span>'+it.opts[it.ans]:sections[i].type==='word'?'<span>'+it.wrong+'</span><br>'+it.ans:it.ans);
  document.getElementById('re'+i).innerHTML=it.ex;document.getElementById('r'+i).classList.add('show');
  if(m)document.querySelectorAll('#o'+i+' .ob').forEach((b,j)=>{b.classList.add('x');if(j==it.ans)b.classList.add('c')});
  else if(sections[i].type==='word'){document.querySelectorAll('#q'+i+' .word').forEach((b,j)=>{b.disabled=true;if(j===it.wordIndex)b.classList.add('correct');else if(j===s.sel)b.classList.add('wrong')});if(s.sel===null)mood(i,'h')}
- else mood(i,'h')}
-pc.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const i=+b.dataset.i,s=st[i],n=s.order.length;
+ else mood(i,'h');
+ document.getElementById('gr'+i).style.display=(sections[i].type=='free'&&!res[i][oi(i)]&&!submitted)?'flex':'none'}
+pc.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const a=b.dataset.n;if(a=='sub')return submit();if(a=='redo')return redo();
+ if(a=='ok'||a=='no'){const i=+b.dataset.i;rec(i,oi(i),{ok:a=='ok'});document.getElementById('gr'+i).style.display='none';return}
+ const i=+b.dataset.i,s=st[i],n=s.order.length;
  if(b.dataset.n=='next'){s.pos=(s.pos+1)%n;render(i)}
  else if(b.dataset.n=='prev'){s.pos=(s.pos-1+n)%n;render(i)}
  else if(b.dataset.n=='shuf'){for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[s.order[k],s.order[j]]=[s.order[j],s.order[k]]}s.pos=0;render(i)}
  else if(b.dataset.n==='check')multiReveal(i,true);else reveal(i)});
-function act(k){sections.forEach((_,i)=>{document.getElementById('tab'+i).classList.toggle('active',i==k);document.getElementById('p'+i).classList.toggle('active',i==k)})}
-sections.forEach((_,i)=>render(i));act(0);
+const sty0='--accent:#F6A6C6;--bg:#FFEAF3;--dark:#C1548A';
+const b0=document.createElement('button');b0.className='tab';b0.id='tab'+RI;b0.style=sty0;b0.textContent='🏁 Nộp bài';b0.onclick=()=>act(RI);tb.appendChild(b0);
+const rp=document.createElement('section');rp.className='panel';rp.id='p'+RI;rp.style=sty0;pc.appendChild(rp);
+function act(k){for(let i=0;i<=RI;i++){document.getElementById('tab'+i).classList.toggle('active',i==k);document.getElementById('p'+i).classList.toggle('active',i==k)}if(k==RI)renderRes();scrollTo(0,0)}
+const tab0=()=>act(0);
+function resetUI(){sections.forEach((s,i)=>{const n=s.data.length;st[i]={order:[...Array(n).keys()],pos:0,done:false,sel:null};render(i)});act(0)}
+
+const fmt=t=>new Date(t).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const sameName=a=>a.filter(x=>x.n.trim().toLowerCase()==name.trim().toLowerCase());
+function renderRes(){
+ let h=`<div class="ph"><div><h2>🏁 Nộp bài & kết quả</h2></div></div>`;
+ if(!submitted)h+=`<div class="rb"><div class="rn">👩‍🎓 ${esc(name)}</div><p style="font-weight:700;font-size:1.3rem">Em đã làm <b>${cnt()}/${TOT}</b> câu. Làm xong tất cả các tab rồi bấm nộp bài nhé!</p><div class="ctl ct"><button class="cb p" data-n="sub">🏁 Nộp bài</button></div></div>`;
+ else{const H=sameName(ld()),k=H.findIndex(y=>y.id==curId)+1,L=H[k-1];
+  h+=`<div class="rb"><div class="rn">👩‍🎓 ${esc(name)}</div><div class="rs">${L.sc}<span>/${L.tot}</span></div><div class="rt">Lần ${k} · Thang điểm 10: <b>${(L.sc/L.tot*10).toFixed(1)}</b> · ${fmt(L.t)}</div></div>
+  <div class="rl">${L.secs.map(x=>`<span>${x[0]}: <b>${x[1]}/${x[2]}</b></span>`).join('')}</div>
+  <div class="nl">📜 Các lần làm của ${esc(name)}</div>${H.map((x,j)=>`<div class="hi${j==k-1?' now':''}">${x.sub?`Lần ${j+1}: <b>${x.sc}/${x.tot}</b> (${(x.sc/x.tot*10).toFixed(1)})`:`Lần ${j+1}: <b>chưa nộp</b> (làm ${x.done||0}/${x.tot})`} · ${fmt(x.t)}</div>`).join('')}
+  <p style="font-weight:700;font-size:1.3rem">📸 Chụp màn hình trang này gửi cho giáo viên nhé!</p><div class="ctl ct"><button class="cb sh" data-n="redo">🔁 Làm lại</button></div>`}
+ rp.innerHTML=h}
+function submit(){const d=cnt();if(d<TOT&&!confirm(`Em mới làm ${d}/${TOT} câu. Vẫn nộp bài?`))return;
+ const secs=SEC.map((x,i)=>[LAB(x),Object.values(res[i]).filter(v=>v.ok).length,LEN(x)]);
+ const A=ld();let x=A.find(y=>y.id==curId);if(!x){x={id:curId||Date.now(),n:name,tot:TOT};A.push(x)}curId=x.id;
+ Object.assign(x,{sc:secs.reduce((a,v)=>a+v[1],0),t:Date.now(),secs,sub:true,done:d});sa(A);try{localStorage.removeItem(KP)}catch(e){}
+ submitted=true;renderRes()}
+function redo(){res={};SEC.forEach((_,i)=>res[i]={});submitted=false;curId=null;openGate()}
+const gate=document.getElementById('gate'),nm=document.getElementById('nm');
+function openGate(){let v=name;if(!v)try{v=localStorage.getItem(KN)||''}catch(e){}nm.value=v;document.getElementById('ger').textContent='';gate.style.display='flex';tab0()}
+function go(){const v=nm.value.trim();if(!v){document.getElementById('ger').textContent='Em hãy nhập tên trước nhé 😊';return}
+ name=v;try{localStorage.setItem(KN,v)}catch(e){}
+ let P=null;try{P=JSON.parse(localStorage.getItem(KP))}catch(e){}
+ if(P&&P.n&&P.n.trim().toLowerCase()==v.toLowerCase()&&ld().some(y=>y.id==P.id&&!y.sub)){res=P.res;curId=P.id}
+ else{res={};SEC.forEach((_,i)=>res[i]={});curId=Date.now();const A=ld();A.push({id:curId,n:v,tot:TOT,t:curId,sub:false,done:0});sa(A);persist()}
+ resetUI();gate.style.display='none'}
+document.getElementById('go').onclick=go;nm.onkeydown=e=>{if(e.key=='Enter')go()};
+
+resetUI();openGate();
 </script>
 </body>
 </html>
