@@ -124,10 +124,19 @@ table.tb.sm td{font-size:1.15rem}table.tb.sm td.t0{font-size:1.3rem}
 .mp.hs .mn:not(.hl){opacity:.4}
 .mn.hl{background:#FFE08A;border-color:#E8A700;box-shadow:0 0 0 4px rgba(255,200,0,.35);font-size:1.4rem}
 @media(max-width:800px){.view{padding:.5rem .7rem}.nav{padding:.4rem .7rem .8rem}.opts,.c2,.wbg{grid-template-columns:1fr}.wcols{grid-template-columns:1fr!important}}
+#gate,#res{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(255,243,230,.97);overflow:auto}
+#gate{background:linear-gradient(160deg,#FFF3E6,#F3EEFF);display:flex}
+.gb{background:#fff;border-radius:1.4rem;box-shadow:0 14px 34px rgba(58,49,83,.16);padding:1.4rem;max-width:34rem;width:100%;text-align:center;border-top:.6rem solid var(--co)}
+.gb h2{margin:.2rem 0 .6rem;font-size:1.8rem;color:var(--cod)}#gname{width:100%;font:700 1.5rem 'Baloo 2',cursive;border:3px solid #EDE7FA;border-radius:1rem;padding:.4rem .9rem;margin-bottom:.8rem;outline:0;color:var(--ink)}#ger{color:#E8664A;font-weight:800;min-height:1.3em;margin:.4rem 0 0}
+.rn{font:800 1.8rem 'Baloo 2',cursive;color:var(--cod)}.rs{font:800 5rem/1 'Baloo 2',cursive;color:var(--cod)}.rs span{font-size:.45em;color:var(--so)}.rt{font:700 1.2rem 'Baloo 2',cursive}
+.rl{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:.6rem 0;font-weight:800;font-size:1rem}.rl span{background:#FFF3C4;border-radius:99px;padding:.15rem .8rem}
+.hi{font:700 1.1rem 'Baloo 2',cursive;padding:.2rem .8rem;border-radius:.7rem;margin:.2rem 0}.hi.now{background:#FFE7DA;color:var(--cod)}.rbt{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+#subb{font-size:1rem;padding:.1rem .9rem}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">● lime</div><div class="ttl">NOUNS &amp; PRONOUNS · Part 1: Nouns</div><div class="score" id="score"></div></div>
+<div id="gate"><div class="gb"><div style="font-size:2.6rem">🍬</div><h2>Nhập tên của em</h2><input id="gname" maxlength="40" placeholder="Họ và tên..." autocomplete="off"><br><button class="btn cor" id="gob">Bắt đầu học ▶</button><p id="ger"></p></div></div><div id="res"></div>
+<div class="top"><div class="logo">● lime</div><div class="ttl">NOUNS &amp; PRONOUNS · Part 1: Nouns</div><div class="score" id="score"></div><button class="btn lav" id="subb" onclick="showRes()">🏁 Nộp bài</button></div>
 <div class="tabs" id="tabs"></div>
 <div class="main">
 <div class="dots" id="dots"></div>
@@ -430,7 +439,7 @@ function render(full=true){
   const n=ST[k]||0,shown=new Set(order.slice(0,n));
   h=H+`<div class="c2" style="--n:${cs.length}">`+cs.map((c,j)=>`<div class="${cls[j]}">`+c.map((p,i)=>`<div class="pcs ${i==0?'ch':'rw'} ${shown.has(j+'-'+i)?'':'hid'}">${p}</div>`).join('')+`</div>`).join('')+`</div>`;btn=n<order.length?NXT(k,n,n==0?'▶ Bấm để bắt đầu':'▶ Hiện tiếp'):''}
  else if(sl.t=='steps'){const n=ST[k]||0;btn=`<button class="btn lav" id="sbtn" onclick="sstep()" ${n>=sl.items.length?'disabled':''}>${n==0?'▶ Bấm để bắt đầu':'▶ Bấm để hiện tiếp'}</button>`;h=H+`<div class="stp" id="stp">${sl.items.slice(0,n).map(x=>`<div>${x}</div>`).join('')}</div>`}
- else if(sl.t=='prac'){const n=sl.items.length,idx=PS[k]||0,it=sl.items[idx],kk=k+'.'+idx,d=D[kk];foc=it.t=='fill'&&!d;
+ else if(sl.t=='prac'){const n=sl.items.length,idx=PS[k]||0,it=sl.items[idx],kk=k+'.'+idx,d=rs(kk,it,k);foc=it.t=='fill'&&!d;
   let body=`<div class="pr">${it.q}</div>`;
   if(it.t=='choice')body+=`<div class="opts">`+it.o.map((o,i)=>{let c='opt';if(d){c+=' d';if(i==it.c)c+=' c';else if(i==d.p)c+=' w'}return `<div class="${c}" onclick="pick(${i})"><b>${L[i]}</b>${o}</div>`}).join('')+`</div><div class="ex ${d?'show':''}">💡 ${it.x}</div>`;
   else if(it.t=='fill')body+=`<div class="fi"><input id="fin" autocomplete="off" placeholder="Nhập đáp án…" class="${d?(d.ok?'good':'bad'):''}" value="${d?d.v:''}" ${d?'disabled':''} onkeydown="if(event.key=='Enter')chk()"></div><div class="ex ${d?'show':''}">${d?(d.ok?'✅ Đúng! ':'❌ ')+'Đáp án: <b>'+it.a[0]+'</b> — ':''}💡 ${it.x}</div>`;
@@ -457,8 +466,8 @@ function render(full=true){
 function sstep(){const sl=cur(),k=ti+'-'+si;const n=ST[k]||0;if(n>=sl.items.length)return;ST[k]=n+1;const d=document.createElement('div');d.innerHTML=sl.items[n];document.getElementById('stp').appendChild(d);d.scrollIntoView({block:'nearest',behavior:'smooth'});const b=document.getElementById('sbtn');if(n+1>=sl.items.length)b.disabled=true;else b.textContent='▶ Bấm để hiện tiếp'}
 const nm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/['?.!,]/g,'').replace(/\s+/g,' ').trim();
 const itm=()=>{const sl=cur();return sl.items[PS[ti+'-'+si]||0]},kk=()=>ti+'-'+si+'.'+(PS[ti+'-'+si]||0);
-function chk(show){const k=kk(),it=itm();if(D[k])return;const v=show?'':document.getElementById('fin').value;if(!show&&!v.trim())return;const ok=!show&&it.a.some(a=>nm(a)==nm(v));D[k]={ok,v:show?it.a[0]:v};tot++;if(ok)pts++;render(false)}
-function pick(i){const k=kk();if(D[k])return;D[k]={p:i};tot++;if(i==itm().c)pts++;render(false)}
+function chk(show){const k=kk(),it=itm();if(D[k])return;const v=show?'':document.getElementById('fin').value;if(!show&&!v.trim())return;const ok=!show&&it.a.some(a=>nm(a)==nm(v));D[k]={ok,v:show?it.a[0]:v};tot++;if(ok)pts++;sv(k,it);render(false)}
+function pick(i){const k=kk();if(D[k])return;D[k]={p:i};tot++;if(i==itm().c)pts++;sv(k,itm());render(false)}
 function gshow(){D[kk()]={g:1};render(false)}
 function pnav(d){const k=ti+'-'+si;PS[k]=Math.max(0,Math.min(cur().items.length-1,(PS[k]||0)+d));render(false)}
 function gstep(){const k=ti+'-'+si,g=GM[k];if(g.busy)return;
@@ -473,7 +482,45 @@ function setT(i){ti=i;si=0;render()}
 function go(d){const n=T[ti].s.length;si+=d;if(si<0){if(ti>0){ti--;si=T[ti].s.length-1}else si=0}else if(si>=n){if(ti<T.length-1){ti++;si=0}else si=n-1}render()}
 function reset(){for(const o of [D,GM,ST,PS,WL,WS])for(const k in o)delete o[k];pts=tot=0;ti=si=0;render()}
 document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if((e.key==' '||e.key=='Enter')&&e.target.tagName!='BUTTON'){const b=document.querySelector('.hbtn .btn:not([disabled])');if(b){e.preventDefault();b.click();return}}if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)});
-render();
+const KA='np1_attempts',KP='np1_progress',KN='np1_name';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ld=()=>{try{return JSON.parse(localStorage.getItem(KA))||[]}catch(e){return[]}};
+const sa=A=>{try{localStorage.setItem(KA,JSON.stringify(A))}catch(e){}};
+let uname='',submitted=false,curId=null,PR={};
+const GR=()=>{const a=[];T.forEach((x,ti)=>x.s.forEach((sl,si)=>{if(sl.t=='prac')sl.items.forEach((it,idx)=>{if(it.t!='guess')a.push([ti,ti+'-'+si+'.'+idx,it])})}));return a};
+const TOT=()=>GR().length;
+const dok=(d,it)=>!!d&&(it.t=='fill'?d.ok:d.p==it.c);
+function persist(){try{localStorage.setItem(KP,JSON.stringify({id:curId,n:uname,pr:PR}));const A=ld(),x=A.find(y=>y.id==curId);if(x){x.done=tot;sa(A)}}catch(e){}}
+function sv(kk,it){const d=D[kk];if(!d||submitted)return;PR[kk.split('.')[0]+'|'+it.q]=it.t=='fill'?{ok:d.ok,v:d.v}:{ok:d.p==it.c,pt:d.p>=0?it.o[d.p]:null};persist()}
+function rs(kk,it,k){if(!D[kk]&&it.t!='guess'){const p=PR[k+'|'+it.q];if(p){D[kk]=it.t=='fill'?{ok:p.ok,v:p.v}:{p:p.pt==null?-1:it.o.indexOf(p.pt)};tot++;if(p.ok)pts++}}return D[kk]}
+const fmt=t=>new Date(t).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const same=a=>a.filter(x=>x.n.trim().toLowerCase()==uname.trim().toLowerCase());
+function stats(){const s=T.map(x=>[x.label,0,0]);GR().forEach(([ti,kk,it])=>{s[ti][2]++;if(dok(D[kk],it))s[ti][1]++});return s.filter(x=>x[2])}
+function showRes(){let h;
+ if(!submitted)h=`<div class="gb"><h2>🏁 Nộp bài</h2><div class="rn">👩‍🎓 ${esc(uname)}</div><p style="font-weight:700;font-size:1.2rem">Em đã làm <b>${tot}/${TOT()}</b> câu luyện tập. Nộp bài bây giờ nhé?</p><div class="rbt"><button class="btn lav" onclick="closeRes()">◀ Làm tiếp</button><button class="btn cor" onclick="submit()">🏁 Nộp bài</button></div></div>`;
+ else{const H=same(ld()),k=H.findIndex(y=>y.id==curId)+1,L=H[k-1];
+  h=`<div class="gb"><div class="rn">👩‍🎓 ${esc(uname)}</div><div class="rs">${L.sc}<span>/${L.tot}</span></div><div class="rt">Lần ${k} · Thang điểm 10: <b>${(L.sc/L.tot*10).toFixed(1)}</b> · ${fmt(L.t)}</div>
+  <div class="rl">${L.secs.map(x=>`<span>${x[0]}: <b>${x[1]}/${x[2]}</b></span>`).join('')}</div>
+  <div class="rt" style="text-align:left">📜 Các lần làm của ${esc(uname)}</div>${H.map((x,j)=>`<div class="hi${j==k-1?' now':''}" style="text-align:left">${x.sub?`Lần ${j+1}: <b>${x.sc}/${x.tot}</b> (${(x.sc/x.tot*10).toFixed(1)})`:`Lần ${j+1}: <b>chưa nộp</b> (làm ${x.done||0}/${x.tot})`} · ${fmt(x.t)}</div>`).join('')}
+  <p style="font-weight:700">📸 Chụp màn hình trang này gửi cho giáo viên nhé!</p><div class="rbt"><button class="btn lav" onclick="closeRes()">👀 Xem lại bài</button><button class="btn cor" onclick="redo()">🔁 Làm lại</button></div></div>`}
+ const el=document.getElementById('res');el.innerHTML=h;el.style.display='flex'}
+function closeRes(){document.getElementById('res').style.display='none'}
+function submit(){const secs=stats(),A=ld();let x=A.find(y=>y.id==curId);if(!x){x={id:curId||Date.now(),n:uname,tot:TOT()};A.push(x)}curId=x.id;
+ Object.assign(x,{sc:secs.reduce((a,v)=>a+v[1],0),tot:TOT(),t:Date.now(),secs,sub:true,done:tot});sa(A);try{localStorage.removeItem(KP)}catch(e){}
+ submitted=true;document.getElementById('subb').textContent='📊 Kết quả';showRes()}
+function redo(){reset();PR={};submitted=false;curId=null;document.getElementById('subb').textContent='🏁 Nộp bài';closeRes();openGate()}
+const gateEl=document.getElementById('gate'),gname=document.getElementById('gname');
+function openGate(){let n=uname;if(!n)try{n=localStorage.getItem(KN)||''}catch(e){}gname.value=n;document.getElementById('ger').textContent='';gateEl.style.display='flex'}
+function startGo(){const n=gname.value.trim();if(!n){document.getElementById('ger').textContent='Em hãy nhập tên trước nhé 😊';return}
+ uname=n;try{localStorage.setItem(KN,n)}catch(e){}
+ let P=null;try{P=JSON.parse(localStorage.getItem(KP))}catch(e){}
+ if(P&&P.n&&P.n.trim().toLowerCase()==n.toLowerCase()&&ld().some(y=>y.id==P.id&&!y.sub)){PR=P.pr||{};curId=P.id}
+ else{PR={};curId=Date.now();const A=ld();A.push({id:curId,n,tot:TOT(),t:curId,sub:false,done:0});sa(A);persist()}
+ pts=tot=0;for(const k in D)delete D[k];
+ T.forEach((x,ti)=>x.s.forEach((sl,si)=>{if(sl.t=='prac')sl.items.forEach((it,idx)=>rs(ti+'-'+si+'.'+idx,it,ti+'-'+si))}));
+ gateEl.style.display='none';render()}
+document.getElementById('gob').onclick=startGo;gname.onkeydown=e=>{if(e.key=='Enter')startGo()};
+render();openGate();
 </script>
 </body>
 </html>
